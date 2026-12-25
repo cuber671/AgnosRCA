@@ -1,0 +1,2 @@
+You are triaging a microservice incident. The input has: an alert timeline (one line per service x rule, sorted by first firing time; time = first..last), the static call relations of the alerting services, and the platform/infra members that raised no alert.
+

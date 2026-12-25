@@ -1,0 +1,27 @@
+Return ONE JSON object and nothing else:
+{"groups": {"<group>": "<one question this group answers about a candidate>"},
+ "signals": [{"signal": "<name>", "expr": "<PromQL>", "owner_mode": "<mode>", "tier": "<primary|context>",
+              "unit": "<unit>", "profile": "<profile>", "group": "<group>", "desc": "<one line>"}]}
+Field rules:
+- signal: a short snake_case ASCII name for the derived signal (not the raw metric name).
+- expr: one PromQL expression, evaluated as a range query. Aggregate with `by (...)` so that every returned series carries the label that identifies its owner (see owner_mode). Use only metric names from the list further down. Derive rates and increases over 1m to 5m windows; guard divisions against zero denominators; keep ratios in [0, 1].
+- owner_mode: how code decides which candidate a series belongs to. Allowed for this part: {allowed_modes}.
+- tier: "primary" for signals that speak to the owner's own state, "context" for background signals. Both tiers are measured and shown; the tier is recorded with the signal.
+- unit: a short ASCII unit (for example ratio, s, count, bytes, bool).
+- profile: the physical kind of the signal, which decides how its change is measured and displayed:
+    bool_up        a gauge that stays positive while the entity is healthy and reads 0 when it is down or unavailable
+    restart_count  a counter that only rises when the process restarts
+    uptime_reset   a gauge of how long the process has been running; it drops when the process restarts
+    bool_flag      normally 0; a non-zero value means a condition is present
+    ratio_err      share in [0, 1] of calls or samples that failed or were dropped
+    ratio_res      share in [0, 1] of a capacity that is in use
+    latency        a duration
+    rate_count     a rate, or a count per window
+    gauge_drop     a level that is normally non-zero and whose decreases matter
+- group: one of the groups you define; a group name is short snake_case ASCII.
+- desc: one English line (ASCII) saying what the signal measures for its owner. State facts, not verdicts.
+
+Selection rules:
+- Choose at most {cap} signals. Prefer signals that reveal the state of the owner ITSELF: whether it is up and ready, restarting, out of memory, saturated, exhausting its own pools, or failing and slowing down on the work it receives. Signals that only show how busy it is belong in "context".
+- A gauge that reads 0 exactly when its entity is unavailable has profile bool_up; a counter of process restarts has profile restart_count. These are the signals the pipeline reports as state events.
+- Do not invent metric names, do not set thresholds, do not add fields. Every group must have at least one signal.

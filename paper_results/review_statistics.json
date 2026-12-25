@@ -1,0 +1,1264 @@
+{
+  "seed": 20261220,
+  "draws": 20000,
+  "clusters": 71,
+  "rank_bands": [
+    "1",
+    "2-3",
+    "4-5",
+    ">5 or absent"
+  ],
+  "statistical": {
+    "BARO": {
+      "ac1": 28.87323943661972,
+      "confirmed_ac1": 29.28571428571429,
+      "macro_type": 26.72413793103448,
+      "macro_family": 24.333333333333332,
+      "gateway_fpr": 11.538461538461538,
+      "gateway_precision": 21.05263157894737,
+      "gateway_recall": 33.33333333333333
+    },
+    "PyRCA": {
+      "ac1": 45.07042253521127,
+      "confirmed_ac1": 45.714285714285715,
+      "macro_type": 42.95977011494253,
+      "macro_family": 27.250000000000004,
+      "gateway_fpr": 3.076923076923077,
+      "gateway_precision": 50.0,
+      "gateway_recall": 33.33333333333333
+    },
+    "CausalRCA": {
+      "ac1": 4.225352112676056,
+      "confirmed_ac1": 4.285714285714286,
+      "macro_type": 5.747126436781609,
+      "macro_family": 2.5,
+      "gateway_fpr": 0.0,
+      "gateway_precision": null,
+      "gateway_recall": 0.0
+    },
+    "MicroRank": {
+      "ac1": 8.450704225352112,
+      "confirmed_ac1": 8.571428571428571,
+      "macro_type": 8.10344827586207,
+      "macro_family": 4.916666666666667,
+      "gateway_fpr": 64.61538461538461,
+      "gateway_precision": 6.666666666666667,
+      "gateway_recall": 50.0
+    },
+    "EasyRCA": {
+      "ac1": 4.225352112676056,
+      "confirmed_ac1": 4.285714285714286,
+      "macro_type": 5.747126436781609,
+      "macro_family": 2.5,
+      "gateway_fpr": 0.0,
+      "gateway_precision": null,
+      "gateway_recall": 0.0
+    },
+    "TraceRCA": {
+      "ac1": 15.492957746478872,
+      "confirmed_ac1": 15.0,
+      "macro_type": 11.724137931034482,
+      "macro_family": 10.0,
+      "gateway_fpr": 6.153846153846154,
+      "gateway_precision": 11.11111111111111,
+      "gateway_recall": 8.333333333333332
+    },
+    "Nezha": {
+      "ac1": 10.56338028169014,
+      "confirmed_ac1": 10.714285714285714,
+      "macro_type": 8.304597701149424,
+      "macro_family": 7.333333333333333,
+      "gateway_fpr": 52.307692307692314,
+      "gateway_precision": 4.225352112676056,
+      "gateway_recall": 25.0
+    },
+    "RCD": {
+      "ac1": 9.15492957746479,
+      "confirmed_ac1": 9.285714285714286,
+      "macro_type": 5.689655172413793,
+      "macro_family": 4.916666666666666,
+      "gateway_fpr": 1.5384615384615385,
+      "gateway_precision": 0.0,
+      "gateway_recall": 0.0
+    }
+  },
+  "backbones": {
+    "MiniMax-M3": {
+      "comparisons": {
+        "Zero-shot": {
+          "gap_pp": 33.274647887323944,
+          "ci95_pp": [
+            24.64788732394366,
+            42.07746478873239
+          ]
+        }
+      },
+      "transitions": {
+        "nofacts": [
+          [
+            69.75,
+            17.25,
+            14.25,
+            16.0
+          ],
+          [
+            4.75,
+            6.25,
+            1.75,
+            2.0
+          ],
+          [
+            1.5,
+            0.0,
+            1.0,
+            0.75
+          ],
+          [
+            0.0,
+            0.5,
+            0.0,
+            6.25
+          ]
+        ],
+        "raw_feed": [
+          [
+            79.0,
+            22.75,
+            8.0,
+            7.5
+          ],
+          [
+            6.25,
+            2.0,
+            1.0,
+            5.5
+          ],
+          [
+            1.5,
+            1.25,
+            0.0,
+            0.5
+          ],
+          [
+            0.25,
+            0.0,
+            0.0,
+            6.5
+          ]
+        ],
+        "bare_table": [
+          [
+            93.125,
+            16.75,
+            5.875,
+            1.5
+          ],
+          [
+            6.875,
+            4.625,
+            2.0,
+            1.25
+          ],
+          [
+            1.25,
+            0.75,
+            1.125,
+            0.125
+          ],
+          [
+            0.25,
+            0.375,
+            0.5,
+            5.625
+          ]
+        ]
+      },
+      "methods": {
+        "Zero-shot": {
+          "ac1": 49.29577464788733,
+          "confirmed_ac1": 50.0,
+          "macro_type": 44.2816091954023,
+          "macro_family": 36.166666666666664,
+          "gateway_fpr": 18.461538461538463,
+          "gateway_precision": 25.0,
+          "gateway_recall": 66.66666666666666
+        },
+        "CoT prompting": {
+          "ac1": 28.87323943661972,
+          "confirmed_ac1": 29.28571428571429,
+          "macro_type": 27.557471264367816,
+          "macro_family": 17.583333333333336,
+          "gateway_fpr": 22.30769230769231,
+          "gateway_precision": 25.641025641025642,
+          "gateway_recall": 83.33333333333334
+        },
+        "Few-shot": {
+          "ac1": 42.95774647887324,
+          "confirmed_ac1": 43.57142857142857,
+          "macro_type": 39.65517241379311,
+          "macro_family": 33.50000000000001,
+          "gateway_fpr": 23.846153846153847,
+          "gateway_precision": 24.390243902439025,
+          "gateway_recall": 83.33333333333334
+        },
+        "ReAct": {
+          "ac1": 39.436619718309856,
+          "confirmed_ac1": 39.285714285714285,
+          "macro_type": 29.597701149425287,
+          "macro_family": 23.916666666666668,
+          "gateway_fpr": 23.076923076923077,
+          "gateway_precision": 21.05263157894737,
+          "gateway_recall": 66.66666666666666
+        },
+        "mABC": {
+          "ac1": 35.2112676056338,
+          "confirmed_ac1": 35.714285714285715,
+          "macro_type": 34.367816091954026,
+          "macro_family": 38.0,
+          "gateway_fpr": 18.461538461538463,
+          "gateway_precision": 14.285714285714286,
+          "gateway_recall": 33.33333333333333
+        },
+        "MicroRCA-Agent": {
+          "ac1": 21.830985915492956,
+          "confirmed_ac1": 21.428571428571427,
+          "macro_type": 18.994252873563216,
+          "macro_family": 13.5,
+          "gateway_fpr": 41.53846153846154,
+          "gateway_precision": 12.903225806451612,
+          "gateway_recall": 66.66666666666666
+        },
+        "TrioXpert": {
+          "ac1": 37.32394366197183,
+          "confirmed_ac1": 37.857142857142854,
+          "macro_type": 39.6551724137931,
+          "macro_family": 28.666666666666668,
+          "gateway_fpr": 13.846153846153847,
+          "gateway_precision": 18.181818181818183,
+          "gateway_recall": 33.33333333333333
+        },
+        "DecompRCA": {
+          "ac1": 47.88732394366197,
+          "confirmed_ac1": 47.85714285714286,
+          "macro_type": 38.16091954022989,
+          "macro_family": 31.333333333333336,
+          "gateway_fpr": 9.230769230769232,
+          "gateway_precision": 36.8421052631579,
+          "gateway_recall": 58.333333333333336
+        },
+        "delta_rca": {
+          "ac1": 82.57042253521126,
+          "confirmed_ac1": 83.03571428571429,
+          "macro_type": 74.78448275862068,
+          "macro_family": 69.93749999999999,
+          "gateway_fpr": 10.192307692307692,
+          "gateway_precision": 47.0,
+          "gateway_recall": 97.91666666666666,
+          "pool_hits": 137,
+          "conditional_ac1": 85.58394160583941,
+          "first_eight_hits": 128,
+          "late_pool_top1_hits": 3.75,
+          "sd_hits": 2.753785273643051,
+          "state_event": {
+            "n": 77,
+            "ac1": 94.48051948051948,
+            "baseline_ac1": 70.12987012987013,
+            "strongest": [
+              "Zero-shot"
+            ]
+          },
+          "no_state_event": {
+            "n": 65,
+            "ac1": 68.46153846153847,
+            "baseline_ac1": 43.07692307692308,
+            "strongest": [
+              "DecompRCA"
+            ]
+          }
+        }
+      }
+    },
+    "MiniMax-M3.1-Flash": {
+      "comparisons": {
+        "Zero-shot": {
+          "gap_pp": 33.098591549295776,
+          "ci95_pp": [
+            23.239436619718308,
+            43.66197183098591
+          ]
+        }
+      },
+      "transitions": {
+        "nofacts": [
+          [
+            64.0,
+            20.0,
+            11.0,
+            19.0
+          ],
+          [
+            7.0,
+            5.0,
+            3.0,
+            0.0
+          ],
+          [
+            2.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          [
+            2.0,
+            1.0,
+            0.0,
+            7.0
+          ]
+        ],
+        "raw_feed": [
+          [
+            86.0,
+            16.0,
+            3.0,
+            9.0
+          ],
+          [
+            6.0,
+            6.0,
+            0.0,
+            3.0
+          ],
+          [
+            2.0,
+            1.0,
+            0.0,
+            0.0
+          ],
+          [
+            1.0,
+            1.0,
+            1.0,
+            7.0
+          ]
+        ],
+        "bare_table": [
+          [
+            82.0,
+            24.0,
+            8.0,
+            0.0
+          ],
+          [
+            7.0,
+            4.0,
+            4.0,
+            0.0
+          ],
+          [
+            1.0,
+            2.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            2.0,
+            1.0,
+            7.0
+          ]
+        ]
+      },
+      "methods": {
+        "Zero-shot": {
+          "ac1": 47.183098591549296,
+          "confirmed_ac1": 47.85714285714286,
+          "macro_type": 41.00574712643677,
+          "macro_family": 36.16666666666667,
+          "gateway_fpr": 20.76923076923077,
+          "gateway_precision": 22.857142857142858,
+          "gateway_recall": 66.66666666666666
+        },
+        "CoT prompting": {
+          "ac1": 26.056338028169012,
+          "confirmed_ac1": 26.42857142857143,
+          "macro_type": 24.626436781609197,
+          "macro_family": 16.666666666666664,
+          "gateway_fpr": 28.46153846153846,
+          "gateway_precision": 21.27659574468085,
+          "gateway_recall": 83.33333333333334
+        },
+        "Few-shot": {
+          "ac1": 34.50704225352113,
+          "confirmed_ac1": 35.0,
+          "macro_type": 31.7816091954023,
+          "macro_family": 28.333333333333332,
+          "gateway_fpr": 38.46153846153847,
+          "gateway_precision": 16.666666666666668,
+          "gateway_recall": 83.33333333333334
+        },
+        "ReAct": {
+          "ac1": 45.07042253521127,
+          "confirmed_ac1": 45.714285714285715,
+          "macro_type": 39.71264367816092,
+          "macro_family": 29.583333333333332,
+          "gateway_fpr": 27.692307692307693,
+          "gateway_precision": 23.404255319148938,
+          "gateway_recall": 91.66666666666666
+        },
+        "mABC": {
+          "ac1": 38.028169014084504,
+          "confirmed_ac1": 37.142857142857146,
+          "macro_type": 36.06321839080459,
+          "macro_family": 38.333333333333336,
+          "gateway_fpr": 22.30769230769231,
+          "gateway_precision": 14.705882352941176,
+          "gateway_recall": 41.66666666666667
+        },
+        "MicroRCA-Agent": {
+          "ac1": 25.352112676056336,
+          "confirmed_ac1": 24.285714285714285,
+          "macro_type": 24.741379310344826,
+          "macro_family": 20.583333333333332,
+          "gateway_fpr": 3.8461538461538463,
+          "gateway_precision": 44.44444444444444,
+          "gateway_recall": 33.33333333333333
+        },
+        "TrioXpert": {
+          "ac1": 38.732394366197184,
+          "confirmed_ac1": 39.285714285714285,
+          "macro_type": 40.316091954022994,
+          "macro_family": 29.416666666666664,
+          "gateway_fpr": 13.076923076923078,
+          "gateway_precision": 29.166666666666668,
+          "gateway_recall": 58.333333333333336
+        },
+        "DecompRCA": {
+          "ac1": 44.36619718309859,
+          "confirmed_ac1": 45.0,
+          "macro_type": 36.522988505747136,
+          "macro_family": 28.166666666666668,
+          "gateway_fpr": 11.538461538461538,
+          "gateway_precision": 21.05263157894737,
+          "gateway_recall": 33.33333333333333
+        },
+        "delta_rca": {
+          "ac1": 80.28169014084507,
+          "confirmed_ac1": 80.71428571428572,
+          "macro_type": 72.98850574712642,
+          "macro_family": 74.25,
+          "gateway_fpr": 10.0,
+          "gateway_precision": 48.0,
+          "gateway_recall": 100.0,
+          "pool_hits": 137,
+          "conditional_ac1": 83.21167883211679,
+          "first_eight_hits": 126,
+          "late_pool_top1_hits": 7.0,
+          "sd_hits": null,
+          "state_event": {
+            "n": 77,
+            "ac1": 94.8051948051948,
+            "baseline_ac1": 63.63636363636363,
+            "strongest": [
+              "Zero-shot"
+            ]
+          },
+          "no_state_event": {
+            "n": 65,
+            "ac1": 63.07692307692307,
+            "baseline_ac1": 36.92307692307693,
+            "strongest": [
+              "DecompRCA"
+            ]
+          }
+        }
+      }
+    },
+    "DeepSeek-V4.1-Flash": {
+      "comparisons": {
+        "Zero-shot": {
+          "gap_pp": 21.12676056338028,
+          "ci95_pp": [
+            11.795774647887324,
+            30.814260563379896
+          ]
+        }
+      },
+      "transitions": {
+        "nofacts": [
+          [
+            71.25,
+            18.75,
+            6.0,
+            17.0
+          ],
+          [
+            2.75,
+            7.5,
+            5.25,
+            2.25
+          ],
+          [
+            0.0,
+            0.75,
+            3.75,
+            1.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            5.75
+          ]
+        ],
+        "raw_feed": [
+          [
+            83.0,
+            21.0,
+            5.0,
+            4.0
+          ],
+          [
+            5.25,
+            4.25,
+            1.0,
+            7.25
+          ],
+          [
+            2.75,
+            0.75,
+            1.0,
+            1.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            5.75
+          ]
+        ],
+        "bare_table": [
+          [
+            98.75,
+            8.25,
+            4.0,
+            2.0
+          ],
+          [
+            5.5,
+            8.75,
+            1.125,
+            2.375
+          ],
+          [
+            1.75,
+            0.0,
+            2.375,
+            1.375
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            5.75
+          ]
+        ]
+      },
+      "methods": {
+        "Zero-shot": {
+          "ac1": 58.45070422535211,
+          "confirmed_ac1": 59.285714285714285,
+          "macro_type": 50.17241379310345,
+          "macro_family": 42.666666666666664,
+          "gateway_fpr": 14.615384615384617,
+          "gateway_precision": 29.62962962962963,
+          "gateway_recall": 66.66666666666666
+        },
+        "CoT prompting": {
+          "ac1": 46.478873239436616,
+          "confirmed_ac1": 47.14285714285714,
+          "macro_type": 41.89655172413793,
+          "macro_family": 38.083333333333336,
+          "gateway_fpr": 19.230769230769234,
+          "gateway_precision": 28.571428571428573,
+          "gateway_recall": 83.33333333333334
+        },
+        "Few-shot": {
+          "ac1": 47.183098591549296,
+          "confirmed_ac1": 47.85714285714286,
+          "macro_type": 38.735632183908045,
+          "macro_family": 44.08333333333333,
+          "gateway_fpr": 12.307692307692308,
+          "gateway_precision": 27.272727272727273,
+          "gateway_recall": 50.0
+        },
+        "ReAct": {
+          "ac1": 39.436619718309856,
+          "confirmed_ac1": 39.285714285714285,
+          "macro_type": 32.61494252873563,
+          "macro_family": 25.833333333333336,
+          "gateway_fpr": 28.46153846153846,
+          "gateway_precision": 15.909090909090908,
+          "gateway_recall": 58.333333333333336
+        },
+        "mABC": {
+          "ac1": 51.40845070422535,
+          "confirmed_ac1": 52.142857142857146,
+          "macro_type": 44.137931034482754,
+          "macro_family": 38.33333333333333,
+          "gateway_fpr": 19.230769230769234,
+          "gateway_precision": 30.555555555555557,
+          "gateway_recall": 91.66666666666666
+        },
+        "MicroRCA-Agent": {
+          "ac1": 26.056338028169012,
+          "confirmed_ac1": 25.71428571428571,
+          "macro_type": 22.06896551724138,
+          "macro_family": 16.916666666666664,
+          "gateway_fpr": 5.384615384615385,
+          "gateway_precision": 46.15384615384615,
+          "gateway_recall": 50.0
+        },
+        "TrioXpert": {
+          "ac1": 31.690140845070424,
+          "confirmed_ac1": 32.142857142857146,
+          "macro_type": 31.206896551724135,
+          "macro_family": 25.75,
+          "gateway_fpr": 16.153846153846153,
+          "gateway_precision": 25.0,
+          "gateway_recall": 58.333333333333336
+        },
+        "DecompRCA": {
+          "ac1": 47.183098591549296,
+          "confirmed_ac1": 47.14285714285714,
+          "macro_type": 39.396551724137936,
+          "macro_family": 34.75,
+          "gateway_fpr": 7.6923076923076925,
+          "gateway_precision": 33.333333333333336,
+          "gateway_recall": 41.66666666666667
+        },
+        "delta_rca": {
+          "ac1": 79.5774647887324,
+          "confirmed_ac1": 80.0,
+          "macro_type": 69.32471264367817,
+          "macro_family": 68.875,
+          "gateway_fpr": 9.038461538461538,
+          "gateway_precision": 48.35164835164835,
+          "gateway_recall": 91.66666666666666,
+          "pool_hits": 139,
+          "conditional_ac1": 81.29496402877699,
+          "first_eight_hits": 126,
+          "late_pool_top1_hits": 4.0,
+          "sd_hits": 0.816496580927726,
+          "state_event": {
+            "n": 77,
+            "ac1": 87.01298701298701,
+            "baseline_ac1": 76.62337662337663,
+            "strongest": [
+              "Zero-shot"
+            ]
+          },
+          "no_state_event": {
+            "n": 65,
+            "ac1": 70.76923076923077,
+            "baseline_ac1": 41.53846153846154,
+            "strongest": [
+              "DecompRCA"
+            ]
+          }
+        }
+      }
+    },
+    "Qwen3.5-Plus": {
+      "comparisons": {
+        "ReAct": {
+          "gap_pp": 25.704225352112676,
+          "ci95_pp": [
+            16.02112676056338,
+            35.2112676056338
+          ]
+        }
+      },
+      "transitions": {
+        "nofacts": [
+          [
+            61.25,
+            19.75,
+            9.5,
+            16.0
+          ],
+          [
+            11.5,
+            5.0,
+            3.75,
+            1.0
+          ],
+          [
+            1.25,
+            1.25,
+            2.5,
+            0.75
+          ],
+          [
+            0.0,
+            0.0,
+            1.25,
+            7.25
+          ]
+        ],
+        "raw_feed": [
+          [
+            72.0,
+            21.5,
+            7.25,
+            5.75
+          ],
+          [
+            8.5,
+            6.75,
+            3.25,
+            2.75
+          ],
+          [
+            1.5,
+            2.5,
+            1.5,
+            0.25
+          ],
+          [
+            0.0,
+            0.25,
+            1.0,
+            7.25
+          ]
+        ],
+        "bare_table": [
+          [
+            91.625,
+            6.875,
+            5.25,
+            2.75
+          ],
+          [
+            11.0,
+            5.375,
+            3.25,
+            1.625
+          ],
+          [
+            0.25,
+            3.125,
+            1.25,
+            1.125
+          ],
+          [
+            0.625,
+            2.125,
+            0.75,
+            5.0
+          ]
+        ]
+      },
+      "methods": {
+        "Zero-shot": {
+          "ac1": 41.54929577464789,
+          "confirmed_ac1": 42.142857142857146,
+          "macro_type": 40.258620689655174,
+          "macro_family": 36.416666666666664,
+          "gateway_fpr": 19.230769230769234,
+          "gateway_precision": 21.875,
+          "gateway_recall": 58.333333333333336
+        },
+        "CoT prompting": {
+          "ac1": 17.6056338028169,
+          "confirmed_ac1": 17.857142857142858,
+          "macro_type": 18.448275862068968,
+          "macro_family": 22.166666666666668,
+          "gateway_fpr": 34.61538461538461,
+          "gateway_precision": 16.666666666666668,
+          "gateway_recall": 75.0
+        },
+        "Few-shot": {
+          "ac1": 14.788732394366196,
+          "confirmed_ac1": 15.0,
+          "macro_type": 15.11494252873563,
+          "macro_family": 10.166666666666666,
+          "gateway_fpr": 5.384615384615385,
+          "gateway_precision": 22.22222222222222,
+          "gateway_recall": 16.666666666666664
+        },
+        "ReAct": {
+          "ac1": 49.29577464788733,
+          "confirmed_ac1": 50.0,
+          "macro_type": 42.58620689655173,
+          "macro_family": 40.416666666666664,
+          "gateway_fpr": 23.846153846153847,
+          "gateway_precision": 27.906976744186046,
+          "gateway_recall": 100.0
+        },
+        "mABC": {
+          "ac1": 36.61971830985916,
+          "confirmed_ac1": 37.142857142857146,
+          "macro_type": 34.109195402298845,
+          "macro_family": 33.833333333333336,
+          "gateway_fpr": 24.615384615384617,
+          "gateway_precision": 20.0,
+          "gateway_recall": 66.66666666666666
+        },
+        "MicroRCA-Agent": {
+          "ac1": 14.788732394366196,
+          "confirmed_ac1": 15.0,
+          "macro_type": 17.758620689655174,
+          "macro_family": 10.166666666666666,
+          "gateway_fpr": 0.7692307692307693,
+          "gateway_precision": 66.66666666666667,
+          "gateway_recall": 16.666666666666664
+        },
+        "TrioXpert": {
+          "ac1": 36.61971830985916,
+          "confirmed_ac1": 37.142857142857146,
+          "macro_type": 37.47126436781609,
+          "macro_family": 28.499999999999996,
+          "gateway_fpr": 14.615384615384617,
+          "gateway_precision": 24.0,
+          "gateway_recall": 50.0
+        },
+        "DecompRCA": {
+          "ac1": 48.59154929577465,
+          "confirmed_ac1": 48.57142857142857,
+          "macro_type": 42.1264367816092,
+          "macro_family": 35.416666666666664,
+          "gateway_fpr": 9.230769230769232,
+          "gateway_precision": 33.333333333333336,
+          "gateway_recall": 50.0
+        },
+        "delta_rca": {
+          "ac1": 75.0,
+          "confirmed_ac1": 75.35714285714286,
+          "macro_type": 68.71408045977012,
+          "macro_family": 74.45833333333333,
+          "gateway_fpr": 10.576923076923077,
+          "gateway_precision": 46.601941747572816,
+          "gateway_recall": 100.0,
+          "pool_hits": 138,
+          "conditional_ac1": 77.17391304347827,
+          "first_eight_hits": 129,
+          "late_pool_top1_hits": 5.0,
+          "sd_hits": 1.7320508075688772,
+          "state_event": {
+            "n": 77,
+            "ac1": 88.31168831168831,
+            "baseline_ac1": 62.33766233766234,
+            "strongest": [
+              "ReAct"
+            ]
+          },
+          "no_state_event": {
+            "n": 65,
+            "ac1": 59.23076923076923,
+            "baseline_ac1": 46.15384615384615,
+            "strongest": [
+              "DecompRCA"
+            ]
+          }
+        }
+      }
+    },
+    "Qwen3.5-Flash": {
+      "comparisons": {
+        "PyRCA": {
+          "gap_pp": 32.394366197183096,
+          "ci95_pp": [
+            22.535211267605632,
+            42.25352112676056
+          ]
+        },
+        "DecompRCA": {
+          "gap_pp": 32.394366197183096,
+          "ci95_pp": [
+            21.830985915492956,
+            42.95774647887324
+          ]
+        }
+      },
+      "transitions": {
+        "nofacts": [
+          [
+            68.0,
+            19.0,
+            9.0,
+            14.0
+          ],
+          [
+            6.0,
+            5.0,
+            3.0,
+            4.0
+          ],
+          [
+            0.0,
+            2.0,
+            2.0,
+            1.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            9.0
+          ]
+        ],
+        "raw_feed": [
+          [
+            68.0,
+            10.0,
+            14.0,
+            18.0
+          ],
+          [
+            9.0,
+            3.0,
+            4.0,
+            2.0
+          ],
+          [
+            0.0,
+            0.0,
+            2.0,
+            3.0
+          ],
+          [
+            0.0,
+            0.0,
+            1.0,
+            8.0
+          ]
+        ],
+        "bare_table": [
+          [
+            95.0,
+            10.0,
+            1.0,
+            4.0
+          ],
+          [
+            5.0,
+            10.0,
+            2.0,
+            1.0
+          ],
+          [
+            0.0,
+            1.0,
+            2.0,
+            2.0
+          ],
+          [
+            1.0,
+            0.0,
+            0.0,
+            8.0
+          ]
+        ]
+      },
+      "methods": {
+        "Zero-shot": {
+          "ac1": 26.76056338028169,
+          "confirmed_ac1": 27.142857142857142,
+          "macro_type": 27.873563218390807,
+          "macro_family": 36.416666666666664,
+          "gateway_fpr": 33.07692307692307,
+          "gateway_precision": 12.244897959183673,
+          "gateway_recall": 50.0
+        },
+        "CoT prompting": {
+          "ac1": 10.56338028169014,
+          "confirmed_ac1": 10.714285714285714,
+          "macro_type": 11.091954022988507,
+          "macro_family": 14.666666666666666,
+          "gateway_fpr": 32.30769230769231,
+          "gateway_precision": 17.647058823529413,
+          "gateway_recall": 75.0
+        },
+        "Few-shot": {
+          "ac1": 34.50704225352113,
+          "confirmed_ac1": 35.0,
+          "macro_type": 34.33908045977011,
+          "macro_family": 28.499999999999996,
+          "gateway_fpr": 13.846153846153847,
+          "gateway_precision": 21.73913043478261,
+          "gateway_recall": 41.66666666666667
+        },
+        "ReAct": {
+          "ac1": 23.239436619718308,
+          "confirmed_ac1": 23.57142857142857,
+          "macro_type": 23.247126436781613,
+          "macro_family": 24.16666666666667,
+          "gateway_fpr": 43.07692307692308,
+          "gateway_precision": 15.151515151515152,
+          "gateway_recall": 83.33333333333334
+        },
+        "mABC": {
+          "ac1": 21.830985915492956,
+          "confirmed_ac1": 22.142857142857142,
+          "macro_type": 23.70689655172414,
+          "macro_family": 32.5,
+          "gateway_fpr": 31.538461538461537,
+          "gateway_precision": 12.76595744680851,
+          "gateway_recall": 50.0
+        },
+        "MicroRCA-Agent": {
+          "ac1": 32.3943661971831,
+          "confirmed_ac1": 32.857142857142854,
+          "macro_type": 28.706896551724135,
+          "macro_family": 21.583333333333332,
+          "gateway_fpr": 17.692307692307693,
+          "gateway_precision": 17.857142857142858,
+          "gateway_recall": 41.66666666666667
+        },
+        "TrioXpert": {
+          "ac1": 30.28169014084507,
+          "confirmed_ac1": 30.714285714285715,
+          "macro_type": 31.982758620689655,
+          "macro_family": 26.75,
+          "gateway_fpr": 12.307692307692308,
+          "gateway_precision": 20.0,
+          "gateway_recall": 33.33333333333333
+        },
+        "DecompRCA": {
+          "ac1": 45.07042253521127,
+          "confirmed_ac1": 45.714285714285715,
+          "macro_type": 35.40229885057471,
+          "macro_family": 28.500000000000004,
+          "gateway_fpr": 10.76923076923077,
+          "gateway_precision": 30.0,
+          "gateway_recall": 50.0
+        },
+        "delta_rca": {
+          "ac1": 77.46478873239437,
+          "confirmed_ac1": 78.57142857142857,
+          "macro_type": 73.2183908045977,
+          "macro_family": 75.58333333333334,
+          "gateway_fpr": 6.153846153846154,
+          "gateway_precision": 60.0,
+          "gateway_recall": 100.0,
+          "pool_hits": 136,
+          "conditional_ac1": 80.88235294117648,
+          "first_eight_hits": 126,
+          "late_pool_top1_hits": 8.0,
+          "sd_hits": null,
+          "state_event": {
+            "n": 77,
+            "ac1": 83.11688311688312,
+            "baseline_ac1": 55.84415584415584,
+            "strongest": [
+              "PyRCA"
+            ]
+          },
+          "no_state_event": {
+            "n": 65,
+            "ac1": 70.76923076923077,
+            "baseline_ac1": 46.15384615384615,
+            "strongest": [
+              "DecompRCA"
+            ]
+          }
+        }
+      }
+    },
+    "GPT-5.6-Terra": {
+      "comparisons": {
+        "ReAct": {
+          "gap_pp": 27.464788732394368,
+          "ci95_pp": [
+            16.197183098591548,
+            38.028169014084504
+          ]
+        }
+      },
+      "transitions": {
+        "nofacts": [
+          [
+            63.0,
+            23.0,
+            9.0,
+            16.0
+          ],
+          [
+            9.0,
+            1.0,
+            4.0,
+            3.0
+          ],
+          [
+            2.0,
+            1.0,
+            1.0,
+            3.0
+          ],
+          [
+            0.0,
+            0.0,
+            1.0,
+            6.0
+          ]
+        ],
+        "raw_feed": [
+          [
+            83.0,
+            20.0,
+            2.0,
+            6.0
+          ],
+          [
+            6.0,
+            6.0,
+            0.0,
+            5.0
+          ],
+          [
+            6.0,
+            1.0,
+            0.0,
+            0.0
+          ],
+          [
+            1.0,
+            0.0,
+            0.0,
+            6.0
+          ]
+        ],
+        "bare_table": [
+          [
+            86.0,
+            19.0,
+            4.0,
+            2.0
+          ],
+          [
+            4.0,
+            9.0,
+            2.0,
+            2.0
+          ],
+          [
+            0.0,
+            4.0,
+            3.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            7.0
+          ]
+        ]
+      },
+      "methods": {
+        "Zero-shot": {
+          "ac1": 35.91549295774648,
+          "confirmed_ac1": 35.714285714285715,
+          "macro_type": 31.264367816091955,
+          "macro_family": 23.25,
+          "gateway_fpr": 27.692307692307693,
+          "gateway_precision": 18.181818181818183,
+          "gateway_recall": 66.66666666666666
+        },
+        "CoT prompting": {
+          "ac1": 35.2112676056338,
+          "confirmed_ac1": 35.714285714285715,
+          "macro_type": 32.55747126436781,
+          "macro_family": 28.000000000000004,
+          "gateway_fpr": 11.538461538461538,
+          "gateway_precision": 37.5,
+          "gateway_recall": 75.0
+        },
+        "Few-shot": {
+          "ac1": 34.50704225352113,
+          "confirmed_ac1": 35.0,
+          "macro_type": 28.735632183908045,
+          "macro_family": 21.583333333333332,
+          "gateway_fpr": 33.07692307692307,
+          "gateway_precision": 17.307692307692307,
+          "gateway_recall": 75.0
+        },
+        "ReAct": {
+          "ac1": 50.70422535211267,
+          "confirmed_ac1": 51.42857142857142,
+          "macro_type": 45.0,
+          "macro_family": 39.0,
+          "gateway_fpr": 21.53846153846154,
+          "gateway_precision": 26.31578947368421,
+          "gateway_recall": 83.33333333333334
+        },
+        "mABC": {
+          "ac1": 46.478873239436616,
+          "confirmed_ac1": 47.14285714285714,
+          "macro_type": 41.37931034482759,
+          "macro_family": 44.833333333333336,
+          "gateway_fpr": 26.923076923076923,
+          "gateway_precision": 23.91304347826087,
+          "gateway_recall": 91.66666666666666
+        },
+        "MicroRCA-Agent": {
+          "ac1": 41.54929577464789,
+          "confirmed_ac1": 40.714285714285715,
+          "macro_type": 37.87356321839081,
+          "macro_family": 27.250000000000004,
+          "gateway_fpr": 8.461538461538462,
+          "gateway_precision": 35.294117647058826,
+          "gateway_recall": 50.0
+        },
+        "TrioXpert": {
+          "ac1": 40.140845070422536,
+          "confirmed_ac1": 40.714285714285715,
+          "macro_type": 41.89655172413793,
+          "macro_family": 34.333333333333336,
+          "gateway_fpr": 15.384615384615385,
+          "gateway_precision": 23.076923076923077,
+          "gateway_recall": 50.0
+        },
+        "DecompRCA": {
+          "ac1": 36.267605633802816,
+          "confirmed_ac1": 36.07142857142857,
+          "macro_type": 31.29310344827586,
+          "macro_family": 26.166666666666664,
+          "gateway_fpr": 10.76923076923077,
+          "gateway_precision": 22.22222222222222,
+          "gateway_recall": 33.33333333333333
+        },
+        "delta_rca": {
+          "ac1": 78.16901408450704,
+          "confirmed_ac1": 78.57142857142857,
+          "macro_type": 74.45402298850574,
+          "macro_family": 72.16666666666667,
+          "gateway_fpr": 10.0,
+          "gateway_precision": 43.47826086956522,
+          "gateway_recall": 83.33333333333334,
+          "pool_hits": 137,
+          "conditional_ac1": 81.02189781021897,
+          "first_eight_hits": 127,
+          "late_pool_top1_hits": 6.0,
+          "sd_hits": null,
+          "state_event": {
+            "n": 77,
+            "ac1": 89.6103896103896,
+            "baseline_ac1": 72.72727272727273,
+            "strongest": [
+              "ReAct"
+            ]
+          },
+          "no_state_event": {
+            "n": 65,
+            "ac1": 64.61538461538461,
+            "baseline_ac1": 33.84615384615385,
+            "strongest": [
+              "TrioXpert"
+            ]
+          }
+        }
+      }
+    }
+  }
+}

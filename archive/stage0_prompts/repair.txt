@@ -1,0 +1,7 @@
+
+
+Validation rejected your previous output. Fix it and return the corrected JSON object only, under the same rules as above.
+Validation error:
+{error}
+Your previous output:
+{previous}

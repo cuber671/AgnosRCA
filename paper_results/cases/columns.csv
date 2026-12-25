@@ -1,0 +1,108 @@
+column,part,block,method,registry_key,run_dir,run_index,runs_in_cell
+统计方法/BARO,main,统计方法,BARO,baseline_stat_baro,eval-baseline-baro-142,1,1
+统计方法/PyRCA,main,统计方法,PyRCA,baseline_stat_pyrca,eval-baseline-pyrca-142,1,1
+统计方法/CausalRCA,main,统计方法,CausalRCA,baseline_stat_causalrca,eval-baseline-causalrca-142,1,1
+统计方法/MicroRank,main,统计方法,MicroRank,baseline_stat_microrank,eval-baseline-microrank-142,1,1
+统计方法/EasyRCA,main,统计方法,EasyRCA,baseline_stat_easyrca,eval-baseline-easyrca-142,1,1
+统计方法/TraceRCA,main,统计方法,TraceRCA,baseline_stat_tracerca,eval-baseline-tracerca-142,1,1
+统计方法/Nezha,main,统计方法,Nezha,baseline_stat_nezha,eval-baseline-nezha-142,1,1
+统计方法/RCD,main,统计方法,RCD,baseline_stat_rcd,eval-baseline-rcd-142,1,1
+MiniMax-M3/Zero-shot,main,MiniMax-M3,Zero-shot,baseline_m3_zeroshot,eval-baseline-zeroshot,1,1
+MiniMax-M3/CoT prompting,main,MiniMax-M3,CoT prompting,baseline_m3_cot,eval-baseline-cot-142,1,1
+MiniMax-M3/Few-shot,main,MiniMax-M3,Few-shot,think_m3_fewshot_low,eval-baseline-fewshot-m3off-142,1,1
+MiniMax-M3/ReAct,main,MiniMax-M3,ReAct,baseline_m3_react,eval-baseline-react-142,1,1
+MiniMax-M3/mABC,main,MiniMax-M3,mABC,baseline_m3_mabc,eval-baseline-mabc-142,1,1
+MiniMax-M3/MicroRCA-Agent,main,MiniMax-M3,MicroRCA-Agent,baseline_m3_microrca_agent,eval-baseline-microrca-agent-142,1,1
+MiniMax-M3/TrioXpert,main,MiniMax-M3,TrioXpert,baseline_m3_trioxpert,eval-baseline-trioxpert,1,1
+MiniMax-M3/DecompRCA,main,MiniMax-M3,DecompRCA,baseline_m3_decoprca,eval-baseline-decoprca-142,1,1
+MiniMax-M3/delta_rca/r1,main,MiniMax-M3,delta_rca,v8_m3_mm_modelselect_kmax10,stage3_m3_synth_v8_multimodal_v9_modelselect_kmax10,1,4
+MiniMax-M3/delta_rca/r2,main,MiniMax-M3,delta_rca,v8_m3_mm_modelselect_kmax10,stage3_m3_synth_v8_multimodal_v9_modelselect_kmax10_r2,2,4
+MiniMax-M3/delta_rca/r3,main,MiniMax-M3,delta_rca,v8_m3_mm_modelselect_kmax10,stage3_m3_synth_v8_multimodal_v9_modelselect_kmax10_r3,3,4
+MiniMax-M3/delta_rca/r4,main,MiniMax-M3,delta_rca,v8_m3_mm_modelselect_kmax10,stage3_m3_synth_v8_multimodal_v9_modelselect_kmax10_r4,4,4
+MiniMax-M3.1-Flash/Zero-shot,main,MiniMax-M3.1-Flash,Zero-shot,baseline_m3_1_flash_zeroshot_low,eval-baseline-zeroshot-m31flow-142,1,1
+MiniMax-M3.1-Flash/CoT prompting,main,MiniMax-M3.1-Flash,CoT prompting,think_m3_1_flash_cot_low,eval-baseline-cot-m31flow-142,1,1
+MiniMax-M3.1-Flash/Few-shot,main,MiniMax-M3.1-Flash,Few-shot,think_m3_1_flash_fewshot_low,eval-baseline-fewshot-m31flow-142,1,1
+MiniMax-M3.1-Flash/ReAct,main,MiniMax-M3.1-Flash,ReAct,think_m3_1_flash_react_low,eval-baseline-react-m31flow-142,1,1
+MiniMax-M3.1-Flash/mABC,main,MiniMax-M3.1-Flash,mABC,baseline_m3_1_flash_mabc_low,eval-baseline-mabc-m31flow-142,1,1
+MiniMax-M3.1-Flash/MicroRCA-Agent,main,MiniMax-M3.1-Flash,MicroRCA-Agent,baseline_m3_1_flash_microrca_agent_low,eval-baseline-microrca-agent-m31flow-142,1,1
+MiniMax-M3.1-Flash/TrioXpert,main,MiniMax-M3.1-Flash,TrioXpert,baseline_m3_1_flash_trioxpert_low,eval-baseline-trioxpert-m31flow-142,1,1
+MiniMax-M3.1-Flash/DecompRCA,main,MiniMax-M3.1-Flash,DecompRCA,baseline_m31flash_decoprca,eval-baseline-decoprca-m31flash-low-142,1,1
+MiniMax-M3.1-Flash/delta_rca,main,MiniMax-M3.1-Flash,delta_rca,v8_m31flash_mm_modelselect_kmax10,stage3_m31flash_synth_v8_multimodal_v9_modelselect_kmax10,1,1
+DeepSeek-V4.1-Flash/Zero-shot,main,DeepSeek-V4.1-Flash,Zero-shot,baseline_ds_zeroshot,eval-baseline-zeroshot-dsflash-142,1,1
+DeepSeek-V4.1-Flash/CoT prompting,main,DeepSeek-V4.1-Flash,CoT prompting,baseline_dsflash_cot,eval-baseline-cot-dsflash-142,1,1
+DeepSeek-V4.1-Flash/Few-shot,main,DeepSeek-V4.1-Flash,Few-shot,think_dsflash_fewshot_low,eval-baseline-fewshot-dsflash-142,1,1
+DeepSeek-V4.1-Flash/ReAct,main,DeepSeek-V4.1-Flash,ReAct,baseline_dsflash_react,eval-baseline-react-dsflash-142,1,1
+DeepSeek-V4.1-Flash/mABC,main,DeepSeek-V4.1-Flash,mABC,baseline_dsflash_mabc,eval-baseline-mabc-dsflash-142,1,1
+DeepSeek-V4.1-Flash/MicroRCA-Agent,main,DeepSeek-V4.1-Flash,MicroRCA-Agent,baseline_dsflash_microrca_agent,eval-baseline-microrca-agent-dsflash-142,1,1
+DeepSeek-V4.1-Flash/TrioXpert,main,DeepSeek-V4.1-Flash,TrioXpert,baseline_dsflash_trioxpert,eval-baseline-trioxpert-dsflash-142,1,1
+DeepSeek-V4.1-Flash/DecompRCA,main,DeepSeek-V4.1-Flash,DecompRCA,baseline_dsflash_decoprca,eval-baseline-decoprca-dsflash-142,1,1
+DeepSeek-V4.1-Flash/delta_rca/r1,main,DeepSeek-V4.1-Flash,delta_rca,v8_ds_flash_mm_modelselect_kmax10,stage3_ds_synth_v8_multimodal_v9_modelselect_kmax10,1,4
+DeepSeek-V4.1-Flash/delta_rca/r2,main,DeepSeek-V4.1-Flash,delta_rca,v8_ds_flash_mm_modelselect_kmax10,stage3_ds_synth_v8_multimodal_v9_modelselect_kmax10_r2,2,4
+DeepSeek-V4.1-Flash/delta_rca/r3,main,DeepSeek-V4.1-Flash,delta_rca,v8_ds_flash_mm_modelselect_kmax10,stage3_ds_synth_v8_multimodal_v9_modelselect_kmax10_r3,3,4
+DeepSeek-V4.1-Flash/delta_rca/r4,main,DeepSeek-V4.1-Flash,delta_rca,v8_ds_flash_mm_modelselect_kmax10,stage3_ds_synth_v8_multimodal_v9_modelselect_kmax10_r4,4,4
+Qwen3.5-Plus/Zero-shot,main,Qwen3.5-Plus,Zero-shot,baseline_qwen_zeroshot,eval-baseline-zeroshot-qwen35plus-142,1,1
+Qwen3.5-Plus/CoT prompting,main,Qwen3.5-Plus,CoT prompting,baseline_qwen_cot,eval-baseline-cot-qwen35plus-142,1,1
+Qwen3.5-Plus/Few-shot,main,Qwen3.5-Plus,Few-shot,baseline_qwen_fewshot,eval-baseline-fewshot-qwen35plus-142,1,1
+Qwen3.5-Plus/ReAct,main,Qwen3.5-Plus,ReAct,baseline_qwen_react,eval-baseline-react-qwen35plus-142,1,1
+Qwen3.5-Plus/mABC,main,Qwen3.5-Plus,mABC,baseline_qwen_mabc,eval-baseline-mabc-qwen35plus-142,1,1
+Qwen3.5-Plus/MicroRCA-Agent,main,Qwen3.5-Plus,MicroRCA-Agent,baseline_qwen_microrca,eval-baseline-mra-qwen35plus-142,1,1
+Qwen3.5-Plus/TrioXpert,main,Qwen3.5-Plus,TrioXpert,baseline_qwen_trioxpert,eval-baseline-trioxpert-qwen35plus-142,1,1
+Qwen3.5-Plus/DecompRCA,main,Qwen3.5-Plus,DecompRCA,baseline_qwen35plus_decoprca,eval-baseline-decoprca-qwen35plus-142,1,1
+Qwen3.5-Plus/delta_rca/r1,main,Qwen3.5-Plus,delta_rca,v8_qwen_plus_mm_modelselect_kmax10,stage3_qwen_synth_v8_multimodal_v9_modelselect_kmax10,1,4
+Qwen3.5-Plus/delta_rca/r2,main,Qwen3.5-Plus,delta_rca,v8_qwen_plus_mm_modelselect_kmax10,stage3_qwen_synth_v8_multimodal_v9_modelselect_kmax10_r2,2,4
+Qwen3.5-Plus/delta_rca/r3,main,Qwen3.5-Plus,delta_rca,v8_qwen_plus_mm_modelselect_kmax10,stage3_qwen_synth_v8_multimodal_v9_modelselect_kmax10_r3,3,4
+Qwen3.5-Plus/delta_rca/r4,main,Qwen3.5-Plus,delta_rca,v8_qwen_plus_mm_modelselect_kmax10,stage3_qwen_synth_v8_multimodal_v9_modelselect_kmax10_r4,4,4
+Qwen3.5-Flash/Zero-shot,main,Qwen3.5-Flash,Zero-shot,baseline_qwen35flash_zeroshot,eval-baseline-zeroshot-qwen35flash-142,1,1
+Qwen3.5-Flash/CoT prompting,main,Qwen3.5-Flash,CoT prompting,baseline_qwen35flash_cot,eval-baseline-cot-qwen35flash-142,1,1
+Qwen3.5-Flash/Few-shot,main,Qwen3.5-Flash,Few-shot,baseline_qwen35flash_fewshot,eval-baseline-fewshot-qwen35flash-142,1,1
+Qwen3.5-Flash/ReAct,main,Qwen3.5-Flash,ReAct,baseline_qwen35flash_react,eval-baseline-react-qwen35flash-142,1,1
+Qwen3.5-Flash/mABC,main,Qwen3.5-Flash,mABC,baseline_qwen35flash_mabc,eval-baseline-mabc-qwen35flash-142,1,1
+Qwen3.5-Flash/MicroRCA-Agent,main,Qwen3.5-Flash,MicroRCA-Agent,baseline_qwen35flash_microrca_agent,eval-baseline-mra-qwen35flash-142,1,1
+Qwen3.5-Flash/TrioXpert,main,Qwen3.5-Flash,TrioXpert,baseline_qwen35flash_trioxpert,eval-baseline-trioxpert-qwen35flash-142,1,1
+Qwen3.5-Flash/DecompRCA,main,Qwen3.5-Flash,DecompRCA,baseline_qwen35flash_decoprca,eval-baseline-decoprca-qwen35flash-142,1,1
+Qwen3.5-Flash/delta_rca,main,Qwen3.5-Flash,delta_rca,v8_qwen35flash_mm_modelselect_kmax10,stage3_qwen35flash_synth_v8_multimodal_v9_modelselect_kmax10,1,1
+GPT-5.6-Terra/Zero-shot,main,GPT-5.6-Terra,Zero-shot,baseline_gpt_zeroshot,eval-baseline-zeroshot-terra-suppress,1,1
+GPT-5.6-Terra/CoT prompting,main,GPT-5.6-Terra,CoT prompting,baseline_terra_cot,eval-baseline-cot-terra-suppress,1,1
+GPT-5.6-Terra/Few-shot,main,GPT-5.6-Terra,Few-shot,think_terra_fewshot_low,eval-baseline-fewshot-terra-suppress,1,1
+GPT-5.6-Terra/ReAct,main,GPT-5.6-Terra,ReAct,baseline_terra_react,eval-baseline-react-terra-suppress,1,1
+GPT-5.6-Terra/mABC,main,GPT-5.6-Terra,mABC,baseline_terra_mabc,eval-baseline-mabc-terra-suppress3,1,1
+GPT-5.6-Terra/MicroRCA-Agent,main,GPT-5.6-Terra,MicroRCA-Agent,baseline_terra_microrca_agent,eval-baseline-microrca-agent-terra-142,1,1
+GPT-5.6-Terra/TrioXpert,main,GPT-5.6-Terra,TrioXpert,baseline_terra_trioxpert,eval-baseline-trioxpert-terra-142,1,1
+GPT-5.6-Terra/DecompRCA/r1,main,GPT-5.6-Terra,DecompRCA,baseline_terra_decoprca,eval-baseline-decoprca-terra-suppress,1,2
+GPT-5.6-Terra/DecompRCA/r2,main,GPT-5.6-Terra,DecompRCA,baseline_terra_decoprca,eval-baseline-decoprca-terra-suppress2-142,2,2
+GPT-5.6-Terra/delta_rca,main,GPT-5.6-Terra,delta_rca,v8_gpt_terra_mm_modelselect_kmax10,stage3_gpt56_synth_v8_multimodal_v9_modelselect_kmax10,1,1
+MiniMax-M3/去模型读表判读（零 LLM）,ablation,MiniMax-M3,去模型读表判读（零 LLM）,ablation_nofacts,ablation_nofacts_ms4_m3,1,1
+MiniMax-M3/原始序列直喂,ablation,MiniMax-M3,原始序列直喂,ablation_raw_feed,ablation_rawfeed_ms4_m3,1,1
+MiniMax-M3/裸表排序/r1,ablation,MiniMax-M3,裸表排序,ablation_bare_table,ablation_baretable_ms4_m3,1,2
+MiniMax-M3/裸表排序/r2,ablation,MiniMax-M3,裸表排序,ablation_bare_table,ablation_bare_table_ms4_m3_r2,2,2
+MiniMax-M3/重读（带第一遍答案）/r1,ablation,MiniMax-M3,重读（带第一遍答案）,ablation_reread,ablation_reread_ms4_m3,1,3
+MiniMax-M3/重读（带第一遍答案）/r2,ablation,MiniMax-M3,重读（带第一遍答案）,ablation_reread,ablation_reread_ms4_m3_r2,2,3
+MiniMax-M3/重读（带第一遍答案）/r3,ablation,MiniMax-M3,重读（带第一遍答案）,ablation_reread,ablation_reread_ms4_m3_r3,3,3
+MiniMax-M3.1-Flash/去模型读表判读（零 LLM）,ablation,MiniMax-M3.1-Flash,去模型读表判读（零 LLM）,ablation_nofacts_m31flash,ablation_nofacts_m31flash_ms4,1,1
+MiniMax-M3.1-Flash/原始序列直喂,ablation,MiniMax-M3.1-Flash,原始序列直喂,ablation_raw_feed_m31flash,ablation_raw_feed_m31flash_ms4,1,1
+MiniMax-M3.1-Flash/裸表排序,ablation,MiniMax-M3.1-Flash,裸表排序,ablation_bare_table_m31flash,ablation_bare_table_m31flash_ms4,1,1
+MiniMax-M3.1-Flash/重读（带第一遍答案）,ablation,MiniMax-M3.1-Flash,重读（带第一遍答案）,ablation_reread_m31flash,ablation_reread_m31flash_ms4,1,1
+DeepSeek-V4.1-Flash/去模型读表判读（零 LLM）,ablation,DeepSeek-V4.1-Flash,去模型读表判读（零 LLM）,ablation_nofacts_ds,ablation_nofacts_ds_ms4,1,1
+DeepSeek-V4.1-Flash/原始序列直喂,ablation,DeepSeek-V4.1-Flash,原始序列直喂,ablation_raw_feed_ds,ablation_rawfeed_ds_ms4,1,1
+DeepSeek-V4.1-Flash/裸表排序/r1,ablation,DeepSeek-V4.1-Flash,裸表排序,ablation_bare_table_ds,ablation_bare_table_ds_ms4,1,2
+DeepSeek-V4.1-Flash/裸表排序/r2,ablation,DeepSeek-V4.1-Flash,裸表排序,ablation_bare_table_ds,ablation_bare_table_ds_ms4_r2,2,2
+DeepSeek-V4.1-Flash/重读（带第一遍答案）/r1,ablation,DeepSeek-V4.1-Flash,重读（带第一遍答案）,ablation_reread_ds,ablation_reread_ds_ms4,1,3
+DeepSeek-V4.1-Flash/重读（带第一遍答案）/r2,ablation,DeepSeek-V4.1-Flash,重读（带第一遍答案）,ablation_reread_ds,ablation_reread_ds_ms4_r2,2,3
+DeepSeek-V4.1-Flash/重读（带第一遍答案）/r3,ablation,DeepSeek-V4.1-Flash,重读（带第一遍答案）,ablation_reread_ds,ablation_reread_ds_ms4_r3,3,3
+Qwen3.5-Plus/去模型读表判读（零 LLM）,ablation,Qwen3.5-Plus,去模型读表判读（零 LLM）,ablation_nofacts_qwen,ablation_nofacts_qwen_ms4,1,1
+Qwen3.5-Plus/原始序列直喂,ablation,Qwen3.5-Plus,原始序列直喂,ablation_raw_feed_qwen,ablation_rawfeed_qwen_ms4,1,1
+Qwen3.5-Plus/裸表排序/r1,ablation,Qwen3.5-Plus,裸表排序,ablation_bare_table_qwen,ablation_bare_table_qwen_ms4,1,2
+Qwen3.5-Plus/裸表排序/r2,ablation,Qwen3.5-Plus,裸表排序,ablation_bare_table_qwen,ablation_bare_table_qwen_ms4_r2,2,2
+Qwen3.5-Plus/重读（带第一遍答案）/r1,ablation,Qwen3.5-Plus,重读（带第一遍答案）,ablation_reread_qwen,ablation_reread_qwen_ms4,1,3
+Qwen3.5-Plus/重读（带第一遍答案）/r2,ablation,Qwen3.5-Plus,重读（带第一遍答案）,ablation_reread_qwen,ablation_reread_qwen_ms4_r2,2,3
+Qwen3.5-Plus/重读（带第一遍答案）/r3,ablation,Qwen3.5-Plus,重读（带第一遍答案）,ablation_reread_qwen,ablation_reread_qwen_ms4_r3,3,3
+Qwen3.5-Flash/去模型读表判读（零 LLM）,ablation,Qwen3.5-Flash,去模型读表判读（零 LLM）,ablation_nofacts_qwen35flash,ablation_nofacts_qwen35flash_ms4,1,1
+Qwen3.5-Flash/原始序列直喂,ablation,Qwen3.5-Flash,原始序列直喂,ablation_raw_feed_qwen35flash,ablation_raw_feed_qwen35flash_ms4,1,1
+Qwen3.5-Flash/裸表排序,ablation,Qwen3.5-Flash,裸表排序,ablation_bare_table_qwen35flash,ablation_bare_table_qwen35flash_ms4,1,1
+Qwen3.5-Flash/重读（带第一遍答案）,ablation,Qwen3.5-Flash,重读（带第一遍答案）,ablation_reread_qwen35flash,ablation_reread_qwen35flash_ms4,1,1
+GPT-5.6-Terra/去模型读表判读（零 LLM）,ablation,GPT-5.6-Terra,去模型读表判读（零 LLM）,ablation_nofacts_gpt56,ablation_nofacts_gpt56_ms4,1,1
+GPT-5.6-Terra/原始序列直喂,ablation,GPT-5.6-Terra,原始序列直喂,ablation_raw_feed_gpt56,ablation_rawfeed_gpt56_ms4,1,1
+GPT-5.6-Terra/裸表排序,ablation,GPT-5.6-Terra,裸表排序,ablation_bare_table_gpt56,ablation_bare_table_gpt56_ms4,1,1
+GPT-5.6-Terra/重读（带第一遍答案）/r1,ablation,GPT-5.6-Terra,重读（带第一遍答案）,ablation_reread_gpt56,ablation_reread_gpt56_ms4,1,3
+GPT-5.6-Terra/重读（带第一遍答案）/r2,ablation,GPT-5.6-Terra,重读（带第一遍答案）,ablation_reread_gpt56,ablation_reread_gpt56_ms4_r2,2,3
+GPT-5.6-Terra/重读（带第一遍答案）/r3,ablation,GPT-5.6-Terra,重读（带第一遍答案）,ablation_reread_gpt56,ablation_reread_gpt56_ms4_r3,3,3

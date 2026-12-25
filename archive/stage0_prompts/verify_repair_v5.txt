@@ -1,0 +1,11 @@
+
+
+Execution check rejected some of the signals in your previous output; each rejected signal is listed below with the reason. Return a corrected JSON object in the same format and under the same rules as above. Keep every signal that passed exactly as it is and replace only the rejected ones (a replacement may use another expression, owner_mode or profile, or be a different signal built from the metrics listed above); if a rejected signal cannot be fixed, leave it out. Requirements:
+- every returned series must carry the label that identifies its owner (see owner_mode); when the raw metric uses another label, copy it with label_replace before aggregating; an own signal must return exactly one series per owner (aggregate away every other label), and a measurement of the calls the owner makes to others is not an own signal of the owner (declare it as a call edge, or leave it out);
+- profile restart_count must count restarts: the raw cumulative restart counter itself, or a windowed count of restarts or resets. Never derive it from how much another quantity (such as uptime) grew;
+- profile uptime_reset must be the process-uptime gauge itself (how long the process has been running); the pipeline reports only its drop at a restart and never lists the rising value, so use the raw gauge rather than a flag or a timestamp;
+- clamp_min(x, lo) raises x to at least lo and clamp_max(x, hi) lowers x to at most hi: a bound that the inner expression never reaches leaves the signal equal to that bound (check the direction and the size of every clamp you write).
+Rejected signals:
+{rejected}
+Your previous output:
+{previous}

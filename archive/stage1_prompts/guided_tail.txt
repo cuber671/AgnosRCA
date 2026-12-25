@@ -1,0 +1,4 @@
+
+
+Nominate up to 5 candidate services that may be the ROOT CAUSE, most likely first (list 5 whenever at least 5 names appear above). Recall matters most: cover every plausible suspect, not only the obvious one. The first service to alarm is often a downstream victim; a called dependency of an early victim that raised no alert is a prime suspect. Use only service names that appear in the input.
+Reply with strict JSON only, no explanations: {"candidates": ["<service>", "<service>", ...]}

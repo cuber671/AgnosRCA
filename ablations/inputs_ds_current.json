@@ -1,0 +1,82 @@
+{
+ "frozen_at": "2026-12-12",
+ "schema": "delta_rca.ablations.frozen_inputs@v1",
+ "n_cases": 142,
+ "stage2_dir": "delta_rca/outputs/stage2_ds_synth_v8_kmax10",
+ "runs": [
+  "delta_rca/outputs/stage3_ds_synth_v8_multimodal_v9_modelselect_kmax10",
+  "delta_rca/outputs/stage3_ds_synth_v8_multimodal_v9_modelselect_kmax10_r2",
+  "delta_rca/outputs/stage3_ds_synth_v8_multimodal_v9_modelselect_kmax10_r3",
+  "delta_rca/outputs/stage3_ds_synth_v8_multimodal_v9_modelselect_kmax10_r4"
+ ],
+ "adapter_path": "delta_rca/configs/gen3_adapter_synth_v8.yaml",
+ "sessions_dir": "data/sessions",
+ "run_config": {
+  "mode": "llm",
+  "model": "deepseek-flash/none",
+  "variant": "listwise",
+  "table_order": "pool",
+  "route_policy": "model_select",
+  "sweep_dedup": "catalog",
+  "k": 5
+ },
+ "split": {
+  "state_event": 77,
+  "no_state_event": 65
+ },
+ "prompt_chars_total": 2484305,
+ "table_chars_total": 2233249,
+ "adapter_fingerprint": "7199e0f69acc",
+ "text_fingerprints": {
+  "rules": "510785099694",
+  "reply_tail": "b0703e2a0296",
+  "rule_legend": "7eaa3a9aa488",
+  "multimodal_legend": "0cc357e746f2",
+  "sweep_legend": "b538ece3d470",
+  "log_legend": "75fb67f0fc98"
+ },
+ "digests": {
+  "stage2_docs": "223a8de98cc7e855d6ebce85fabe8b56fa791b0929dfb767332d57e450998571",
+  "branch_cells": "13d67767cb6e31b19a2c40ea07c5bcaf52116e541f774804a856586bcba7ea33",
+  "alert_bundles": "b7670565e13aa8a1b8ee408656d1b18f27983fa7c661da5b0d61c41b438c199d",
+  "adapter_yaml": "00677f1989d66f5f961f435271ccc83a4b6079bb6eb7bfefd450e0f9312d9a6e",
+  "plumbing_yaml": "979c091b0b6145cd5b65031021ec50e9bc78b20d583812087afc51addac43c13",
+  "code": {
+   "delta_rca/adapter.py": "2566e9731a2911189dca6c945e09187276e399b1e027c5c2917a9d42fde0628d",
+   "delta_rca/policy.py": "792a0466d4ee477a878d369f074443bdbc93f163577b53e1af2bddb659ba37a7",
+   "delta_rca/stage1_nomination/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "delta_rca/stage1_nomination/compress.py": "58e157dd6e606a4274b59123384989eebea418d2bb58442b404a05679e46590c",
+   "delta_rca/stage1_nomination/contract.py": "11ef1da283f6ec3c7ca779abb30e615b005d0d553c6df6795be1059b861c08b5",
+   "delta_rca/stage1_nomination/fuse.py": "db83f210b9408dc85924c86595960156c7818e64361ce625c52e7f497735dbdb",
+   "delta_rca/stage1_nomination/run_stage1.py": "06121f2bab339d5740d01169e16c0c3fad9c94505b5123df422e9c1075d8b3f6",
+   "delta_rca/stage1_nomination/semantic.py": "cd82f1fd06c95a3acf62cacbbd13e3a47fe8d8774783b91bd2c6e6e8b9eb175e",
+   "delta_rca/stage1_nomination/statistical.py": "4dc7c19b42129d546c850a56e20b4d949edda3f8a6a2e089b9e952d9fe17abba",
+   "delta_rca/stage1_nomination/topological.py": "e3dd1869940027f712c44ee8b59b96b3342691864de6f15dbd4d4391dd8394f7",
+   "delta_rca/stage2_distill/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "delta_rca/stage2_distill/contract.py": "59c4cfd7f6658d0a6b0483f43cd09e7527d41974460b3e4bc69e84e0f601d583",
+   "delta_rca/stage2_distill/delta.py": "192dc59460de07ab9631088b562f2e654fca6f425b1172476721ba0139b86fae",
+   "delta_rca/stage2_distill/distill.py": "85162a18087d251afff6a9f888b047d202a68c003c3e88b306f95f6549cba439",
+   "delta_rca/stage2_distill/fetch.py": "328cdeb010f286681421f224ad3bd3691c7dfc0f241c8f2cd2d5fdf997c517ab",
+   "delta_rca/stage2_distill/run_stage2.py": "e17922f415445083270b8e9421d22786783ff238b0a459c174f3ef52588a94f0",
+   "delta_rca/stage2_distill/signals.py": "bc2c9a385b6998ab1c69929220ab64bf20296b5f9848ac0b01b0c4ac2553714b",
+   "delta_rca/stage2_distill/table.py": "10903656f39964c1d4855e4300c0a068dbd619e5213573815d8618ad285e26fd",
+   "delta_rca/stage3_rerank/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "delta_rca/stage3_rerank/content_table.py": "054fa251813b482555bc3d9ff785fbf0b61613047965378a0946e3c4947fc77c",
+   "delta_rca/stage3_rerank/contract.py": "ce351627e23c4f86ef39c3517dae960cbf4ce2895fb9a68bddd15c3c40bb397f",
+   "delta_rca/stage3_rerank/digest.py": "519acc4b16ca58399232f8ffbd4978ab0ac3c1930ed60c5b051536a4e24b0870",
+   "delta_rca/stage3_rerank/log_summary.py": "263ad43e6d4040a585375b224941e62735ccf8c8676ff910206b801f24641b81",
+   "delta_rca/stage3_rerank/menu_rerank.py": "0676a5c77f6825a12e164669d47dd9f4fa0f23d52083cc0997ad5a76df388859",
+   "delta_rca/stage3_rerank/metric_sweep.py": "609094a046b1ca47f97a11a6968f1bb744985c7e7f4ac70dabc0da19151d5e86",
+   "delta_rca/stage3_rerank/probed_rerank.py": "66c031bccb1e6673b5273fab115c94afdad8418ff15d3670f339fe6c0862381a",
+   "delta_rca/stage3_rerank/probes.py": "66e0634d31cd869d9bae39c42c67c919187e6bc545bfe9c049dfdfd8501912ba",
+   "delta_rca/stage3_rerank/prompt.py": "3a7589d9f24937d81b3a6155cb7ed56f9d778b5cdb9d08746dd56e443e304819",
+   "delta_rca/stage3_rerank/rerank.py": "4f9843392ab23e656dac5b45dfab77b883cecc6ba6cced7d0506ec7968a06c8c",
+   "delta_rca/stage3_rerank/routing.py": "ea9749815065e7477f37eb1d596e36e961c4e5a1ecca926c80dd171ef8d4a08e",
+   "delta_rca/stage3_rerank/run_stage3.py": "f50ec0e16ae4098cd4e7f8febe214142bc7c1779f4ce7cdceab7d0dbf4c53648"
+  },
+  "upstream": {
+   "stage1_dir": "09fa87426b19268d100f7851e249e2978a5a5e3be8bd9ef0f6069ce304acec77",
+   "telemetry_cache": "15188c08f5c1f352d439be3fd2cf34332a70150ee5cf4ffcedd99332177684c4"
+  }
+ }
+}

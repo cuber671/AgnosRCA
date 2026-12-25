@@ -1,0 +1,849 @@
+# Synthesized evidence catalog (delta_rca stage 0). metric_groups and metrics were written by a model from the system's own declarations and verified against the live system; connection and schema facts are copied from the plumbing file. Do not hand-edit: re-run run_stage0.py instead.
+schema: delta_rca.adapter@v2
+system_name: gen3-supply-chain-finance
+inventory_path: configs/inventories/gen3-supply-chain-finance.yaml
+prometheus:
+  default_endpoint: http://localhost:19090
+  pod_info_query: kube_pod_info{namespace="supply-chain-finance"}
+  job_aliases:
+    coredns: cluster-dns
+    node-exporter: 172.18.0.2:9100
+    redis-exporter: redis
+    mysqld-exporter: mysql
+elasticsearch:
+  logs_index: fisco-logs-otlp-*
+  traces_index: fisco-traces-*
+  schema:
+    duration_divisor_to_ms: 1000.0
+    error_trace_status: 2
+    service_field: Resource.service.name.keyword
+    span_name_field: Name.keyword
+    span_kind_field: Kind.keyword
+    client_kind_value: SPAN_KIND_CLIENT
+    peer_address_fields:
+    - Attributes.server.address.keyword
+    - Attributes.network.peer.address.keyword
+    target_service_field: Attributes.targetService.keyword
+    db_system_field: Attributes.db.system.keyword
+    trace_error_fields:
+      http_status: Attributes.http.response.status_code
+      error_type: Attributes.otel_error_type.keyword
+      exception_type: Attributes.exception_type.keyword
+    log_error_attrs:
+    - exception_type
+    - error_type
+    - error_code
+    - revert_reason
+    log_http_status_attr: http_status
+    log_target_attr: targetService
+  dep_traces:
+  - service: fisco-bcos
+    match_type: span_prefix
+    value: bc.contract.
+  - service: mysql
+    match_type: db_system
+    value: mysql
+  - service: redis
+    match_type: db_system
+    value: redis
+  platform_log_stems:
+    mysql:
+    - mysql
+    - jdbc
+    - sql
+    - hikari
+    - database
+    - db
+    redis:
+    - redis
+    - lettuce
+    - jedis
+    - cache
+    fisco-bcos:
+    - fisco
+    - bcos
+    - chain
+    - contract
+    - blockchain
+    - consensus
+    - rpc
+    cluster-dns:
+    - dns
+    - unknownhost
+    - resolve
+    nacos:
+    - nacos
+    - naming
+    - registry
+    - discovery
+alerts:
+  bundle_suffix: .alert-bundle.json
+  alerts_field: alerts
+  window_start_field: observation_window.start
+  service_fields:
+  - labels.service
+  - entities[].service
+  - entities[].name
+  - entities[].entity
+  - entities[]
+  name_prefix: service-
+  rule_field: rule_id
+  fired_at_field: fired_at
+  resolved_at_field: resolved_at
+  severity_field: severity
+  severity_rank:
+    critical: 3
+    warning: 2
+    info: 1
+  observed_value_field: signal.observed_value
+  operator_field: signal.operator
+  threshold_field: signal.threshold
+  unit_field: signal.unit
+  layer_field: layer
+  signal_name_field: signal.signal_name
+metric_groups:
+  availability: Is the candidate up and serving its role?
+  restart: Has the candidate's process restarted?
+  error_rate: Is the candidate failing its own work?
+  latency: Is the candidate slow at its own work?
+  resource_pressure: Is the candidate running out of a bounded resource?
+  saturation: Is the candidate's work queue or pool saturated?
+  restarts: Has the pod's process restarted recently?
+  resources: How much of its CPU and memory limits is the pod using?
+  pressure: Is the pod experiencing CPU, memory, or IO congestion?
+  network: Is the pod's network traffic showing errors or drops?
+  capacity: How much of mysql's configured connection and buffer capacity is in use?
+  workload: How much query and transaction work is mysql doing, and how much of it is slow or blocked?
+  errors: How many connection and statement errors is mysql producing?
+  persistence: Is redis persistence (RDB/AOF) healthy and keeping up?
+  replication: Is redis replication healthy and connected to its replicas?
+  load: How busy is redis with commands, clients, and network traffic?
+  io_health: Is the node's disk and network I/O showing errors, drops or stalls?
+  process_health: Is the exporter process itself healthy in terms of goroutines, GC and scrape success?
+  dns_health: Is cluster-dns answering DNS requests successfully and promptly?
+  forwarding: Is cluster-dns able to forward queries to upstreams?
+  runtime: How is the JVM and thread pool behaving for nacos?
+  registry: Is nacos's registry/monitor subsystem healthy?
+  pipeline_health: Is the collector accepting and forwarding telemetry without errors or drops?
+  throughput: How much telemetry is the collector receiving, processing and exporting?
+metrics:
+- signal: up
+  expr: max by (application) (label_replace(up{job=~"api-gateway|auth-service|blockchain-gateway|credit-service|enterprise-service|finance-service|logistics-service|warehouse-service"}, "application", "$1", "job", "(.+)"))
+  owner_mode: application
+  tier: primary
+  unit: bool
+  profile: bool_up
+  group: availability
+  desc: Scrape target is reachable and answering.
+- signal: process_uptime_seconds
+  expr: max by (application) (process_uptime_seconds{job=~"api-gateway|auth-service|blockchain-gateway|credit-service|enterprise-service|finance-service|logistics-service|warehouse-service"})
+  owner_mode: application
+  tier: primary
+  unit: s
+  profile: uptime_reset
+  group: restart
+  desc: JVM process uptime; a drop indicates a restart.
+- signal: http_server_error_ratio
+  expr: sum by (application) (rate(http_server_requests_seconds_count{job=~"api-gateway|auth-service|blockchain-gateway|credit-service|enterprise-service|finance-service|logistics-service|warehouse-service", outcome=~"SERVER_ERROR|CLIENT_ERROR"}[1m])) / clamp_min(sum by (application) (rate(http_server_requests_seconds_count{job=~"api-gateway|auth-service|blockchain-gateway|credit-service|enterprise-service|finance-service|logistics-service|warehouse-service"}[1m])), 1e-9)
+  owner_mode: application
+  tier: primary
+  unit: ratio
+  profile: ratio_err
+  group: error_rate
+  desc: Share of the candidate's own HTTP server requests that returned an error.
+- signal: http_server_latency_p95
+  expr: histogram_quantile(0.95, sum by (application, le) (rate(http_server_requests_seconds_bucket{job=~"api-gateway|auth-service|blockchain-gateway|credit-service|enterprise-service|finance-service|logistics-service|warehouse-service"}[1m])))
+  owner_mode: application
+  tier: primary
+  unit: s
+  profile: latency
+  group: latency
+  desc: 95th percentile latency of the candidate's own HTTP server requests.
+- signal: jvm_heap_used_ratio
+  expr: sum by (application) (jvm_memory_used_bytes{job=~"api-gateway|auth-service|blockchain-gateway|credit-service|enterprise-service|finance-service|logistics-service|warehouse-service", area="heap"}) / clamp_min(sum by (application) (jvm_memory_max_bytes{job=~"api-gateway|auth-service|blockchain-gateway|credit-service|enterprise-service|finance-service|logistics-service|warehouse-service", area="heap"}), 1e-9)
+  owner_mode: application
+  tier: primary
+  unit: ratio
+  profile: ratio_res
+  group: resource_pressure
+  desc: Share of the JVM heap maximum that is in use.
+- signal: hikaricp_pool_used_ratio
+  expr: sum by (application) (hikaricp_connections_active{job=~"api-gateway|auth-service|blockchain-gateway|credit-service|enterprise-service|finance-service|logistics-service|warehouse-service"}) / clamp_min(sum by (application) (hikaricp_connections_max{job=~"api-gateway|auth-service|blockchain-gateway|credit-service|enterprise-service|finance-service|logistics-service|warehouse-service"}), 1e-9)
+  owner_mode: application
+  tier: primary
+  unit: ratio
+  profile: ratio_res
+  group: resource_pressure
+  desc: Share of the JDBC connection pool maximum that is in use.
+- signal: executor_queue_used_ratio
+  expr: sum by (application) (executor_queued_tasks{job=~"api-gateway|auth-service|blockchain-gateway|credit-service|enterprise-service|finance-service|logistics-service|warehouse-service"}) / clamp_min(sum by (application) (executor_queue_remaining_tasks{job=~"api-gateway|auth-service|blockchain-gateway|credit-service|enterprise-service|finance-service|logistics-service|warehouse-service"} + executor_queued_tasks{job=~"api-gateway|auth-service|blockchain-gateway|credit-service|enterprise-service|finance-service|logistics-service|warehouse-service"}), 1e-9)
+  owner_mode: application
+  tier: primary
+  unit: ratio
+  profile: ratio_res
+  group: saturation
+  desc: Share of the executor queue capacity that is occupied.
+- signal: process_open_files_ratio
+  expr: sum by (application) (process_files_open_files{job=~"api-gateway|auth-service|blockchain-gateway|credit-service|enterprise-service|finance-service|logistics-service|warehouse-service"}) / clamp_min(sum by (application) (process_files_max_files{job=~"api-gateway|auth-service|blockchain-gateway|credit-service|enterprise-service|finance-service|logistics-service|warehouse-service"}), 1e-9)
+  owner_mode: application
+  tier: context
+  unit: ratio
+  profile: ratio_res
+  group: resource_pressure
+  desc: Share of the process file descriptor maximum that is in use.
+- signal: jvm_gc_pause_rate
+  expr: sum by (application) (rate(jvm_gc_pause_seconds_sum{job=~"api-gateway|auth-service|blockchain-gateway|credit-service|enterprise-service|finance-service|logistics-service|warehouse-service"}[1m]))
+  owner_mode: application
+  tier: context
+  unit: s
+  profile: rate_count
+  group: latency
+  desc: Time per second spent in JVM GC pauses.
+- signal: logback_error_rate
+  expr: sum by (application) (rate(logback_events_total{job=~"api-gateway|auth-service|blockchain-gateway|credit-service|enterprise-service|finance-service|logistics-service|warehouse-service", level="error"}[1m]))
+  owner_mode: application
+  tier: context
+  unit: count
+  profile: rate_count
+  group: error_rate
+  desc: Rate of error-level log events emitted by the candidate.
+- signal: pod_ready
+  expr: max by (pod) (kube_pod_status_ready{condition="true", namespace="supply-chain-finance"})
+  owner_mode: pod
+  tier: primary
+  unit: bool
+  profile: bool_up
+  group: availability
+  desc: Whether the pod is ready to serve requests.
+- signal: container_ready
+  expr: min by (pod) (kube_pod_container_status_ready{namespace="supply-chain-finance"})
+  owner_mode: pod
+  tier: primary
+  unit: bool
+  profile: bool_up
+  group: availability
+  desc: Whether all containers in the pod pass their readiness checks.
+- signal: container_restarts
+  expr: sum by (pod) (increase(kube_pod_container_status_restarts_total{namespace="supply-chain-finance"}[1m]))
+  owner_mode: pod
+  tier: primary
+  unit: count
+  profile: restart_count
+  group: restarts
+  desc: Container restarts in the last minute for the pod.
+- signal: cpu_limit_usage
+  expr: sum by (pod) (rate(container_cpu_usage_seconds_total{namespace="supply-chain-finance", container!=""}[1m])) / clamp_min(sum by (pod) (kube_pod_container_resource_limits{namespace="supply-chain-finance", resource="cpu"}), 1e-9)
+  owner_mode: pod
+  tier: primary
+  unit: ratio
+  profile: ratio_res
+  group: resources
+  desc: CPU usage as a share of the pod's CPU limit.
+- signal: memory_limit_usage
+  expr: sum by (pod) (container_memory_working_set_bytes{namespace="supply-chain-finance", container!=""}) / clamp_min(sum by (pod) (kube_pod_container_resource_limits{namespace="supply-chain-finance", resource="memory"}), 1)
+  owner_mode: pod
+  tier: primary
+  unit: ratio
+  profile: ratio_res
+  group: resources
+  desc: Working-set memory as a share of the pod's memory limit.
+- signal: cpu_throttled
+  expr: sum by (pod) (rate(container_cpu_cfs_throttled_periods_total{namespace="supply-chain-finance"}[1m])) / clamp_min(sum by (pod) (rate(container_cpu_cfs_periods_total{namespace="supply-chain-finance"}[1m])), 1e-9)
+  owner_mode: pod
+  tier: context
+  unit: ratio
+  profile: ratio_err
+  group: pressure
+  desc: Share of CPU CFS periods throttled for the pod.
+- signal: memory_pressure_waiting
+  expr: sum by (pod) (rate(container_pressure_memory_waiting_seconds_total{namespace="supply-chain-finance"}[1m]))
+  owner_mode: pod
+  tier: context
+  unit: s
+  profile: rate_count
+  group: pressure
+  desc: Rate of time tasks in the pod waited on memory congestion.
+- signal: io_pressure_waiting
+  expr: sum by (pod) (rate(container_pressure_io_waiting_seconds_total{namespace="supply-chain-finance"}[1m]))
+  owner_mode: pod
+  tier: context
+  unit: s
+  profile: rate_count
+  group: pressure
+  desc: Rate of time tasks in the pod waited on IO congestion.
+- signal: net_receive_errors
+  expr: sum by (pod) (rate(container_network_receive_errors_total{namespace="supply-chain-finance"}[1m]))
+  owner_mode: pod
+  tier: context
+  unit: count
+  profile: rate_count
+  group: network
+  desc: Rate of network receive errors for the pod.
+- signal: net_transmit_drops
+  expr: sum by (pod) (rate(container_network_transmit_packets_dropped_total{namespace="supply-chain-finance"}[1m]))
+  owner_mode: pod
+  tier: context
+  unit: count
+  profile: rate_count
+  group: network
+  desc: Rate of network transmit packet drops for the pod.
+- signal: mysql_up
+  expr: max by (job) (mysql_up{job="mysqld-exporter"})
+  owner_mode: fixed:mysql
+  tier: primary
+  unit: bool
+  profile: bool_up
+  group: availability
+  desc: Whether the MySQL server answers the exporter's health probe.
+- signal: mysql_uptime
+  expr: max by (job) (mysql_global_status_uptime{job="mysqld-exporter"})
+  owner_mode: fixed:mysql
+  tier: primary
+  unit: s
+  profile: uptime_reset
+  group: availability
+  desc: Seconds the MySQL server process has been running.
+- signal: connections_used_ratio
+  expr: clamp_max(max by (job) (mysql_global_status_threads_connected{job="mysqld-exporter"}) / clamp_min(max by (job) (mysql_global_variables_max_connections{job="mysqld-exporter"}), 1), 1)
+  owner_mode: fixed:mysql
+  tier: primary
+  unit: ratio
+  profile: ratio_res
+  group: capacity
+  desc: Share of max_connections currently used by connected threads.
+- signal: buffer_pool_used_ratio
+  expr: clamp_max(max by (job) (mysql_global_status_innodb_buffer_pool_bytes_data{job="mysqld-exporter"}) / clamp_min(max by (job) (mysql_global_variables_innodb_buffer_pool_size{job="mysqld-exporter"}), 1), 1)
+  owner_mode: fixed:mysql
+  tier: primary
+  unit: ratio
+  profile: ratio_res
+  group: capacity
+  desc: Share of the configured InnoDB buffer pool holding data pages.
+- signal: queries_rate
+  expr: sum by (job) (rate(mysql_global_status_queries{job="mysqld-exporter"}[1m]))
+  owner_mode: fixed:mysql
+  tier: primary
+  unit: count
+  profile: rate_count
+  group: workload
+  desc: Queries per second executed by the MySQL server.
+- signal: slow_queries_rate
+  expr: sum by (job) (rate(mysql_global_status_slow_queries{job="mysqld-exporter"}[1m]))
+  owner_mode: fixed:mysql
+  tier: primary
+  unit: count
+  profile: rate_count
+  group: workload
+  desc: Slow queries per second counted by the MySQL server.
+- signal: row_lock_waits_rate
+  expr: sum by (job) (rate(mysql_global_status_innodb_row_lock_waits{job="mysqld-exporter"}[1m]))
+  owner_mode: fixed:mysql
+  tier: primary
+  unit: count
+  profile: rate_count
+  group: workload
+  desc: InnoDB row lock waits per second.
+- signal: connection_errors_rate
+  expr: sum by (job) (rate(mysql_global_status_connection_errors_total{job="mysqld-exporter"}[1m]))
+  owner_mode: fixed:mysql
+  tier: primary
+  unit: count
+  profile: rate_count
+  group: errors
+  desc: MySQL connection errors per second across all error types.
+- signal: aborted_connects_rate
+  expr: sum by (job) (rate(mysql_global_status_aborted_connects{job="mysqld-exporter"}[1m]))
+  owner_mode: fixed:mysql
+  tier: primary
+  unit: count
+  profile: rate_count
+  group: errors
+  desc: Connections aborted before completing the handshake per second.
+- signal: exporter_collector_success_ratio
+  expr: clamp_max(sum by (job) (mysql_exporter_collector_success{job="mysqld-exporter"}) / clamp_min(count by (job) (mysql_exporter_collector_success{job="mysqld-exporter"}), 1), 1)
+  owner_mode: fixed:mysql
+  tier: context
+  unit: ratio
+  profile: ratio_res
+  group: availability
+  desc: Share of mysqld_exporter collectors that succeeded on the last scrape.
+- signal: redis_up
+  expr: max by (job) (redis_up)
+  owner_mode: fixed:redis
+  tier: primary
+  unit: bool
+  profile: bool_up
+  group: availability
+  desc: Whether the redis instance answers the exporter as up (1) or down (0).
+- signal: redis_uptime_reset
+  expr: max by (job) (redis_uptime_in_seconds)
+  owner_mode: fixed:redis
+  tier: primary
+  unit: s
+  profile: uptime_reset
+  group: availability
+  desc: Uptime of the redis process in seconds; a drop indicates a restart.
+- signal: redis_memory_used_ratio
+  expr: max by (job) (clamp_min(redis_memory_used_bytes / clamp_min(redis_memory_max_bytes, 1), 0))
+  owner_mode: fixed:redis
+  tier: primary
+  unit: ratio
+  profile: ratio_res
+  group: capacity
+  desc: Share of the configured maxmemory that redis currently uses.
+- signal: redis_clients_ratio
+  expr: max by (job) (clamp_min(redis_connected_clients / clamp_min(redis_config_maxclients, 1), 0))
+  owner_mode: fixed:redis
+  tier: primary
+  unit: ratio
+  profile: ratio_res
+  group: capacity
+  desc: Share of the configured maxclients limit that is currently connected.
+- signal: redis_command_error_ratio
+  expr: max by (job) (clamp_min(sum(rate(redis_commands_failed_calls_total[1m])) / clamp_min(sum(rate(redis_commands_total[1m])), 1e-9), 0))
+  owner_mode: fixed:redis
+  tier: primary
+  unit: ratio
+  profile: ratio_err
+  group: errors
+  desc: Share of redis command calls that failed before execution.
+- signal: redis_rejected_connections_rate
+  expr: max by (job) (rate(redis_rejected_connections_total[1m]))
+  owner_mode: fixed:redis
+  tier: primary
+  unit: count
+  profile: rate_count
+  group: errors
+  desc: Rate of client connections rejected by redis.
+- signal: redis_rdb_last_bgsave_status
+  expr: max by (job) (redis_rdb_last_bgsave_status)
+  owner_mode: fixed:redis
+  tier: primary
+  unit: bool
+  profile: bool_flag
+  group: persistence
+  desc: Status of the last RDB background save (1 ok, 0 failed).
+- signal: redis_aof_last_write_status
+  expr: max by (job) (redis_aof_last_write_status)
+  owner_mode: fixed:redis
+  tier: primary
+  unit: bool
+  profile: bool_flag
+  group: persistence
+  desc: Status of the last AOF write (1 ok, 0 failed).
+- signal: redis_connected_slaves
+  expr: max by (job) (redis_connected_slaves)
+  owner_mode: fixed:redis
+  tier: primary
+  unit: count
+  profile: gauge_drop
+  group: replication
+  desc: Number of replicas currently connected to redis.
+- signal: redis_commands_processed_rate
+  expr: max by (job) (rate(redis_commands_processed_total[1m]))
+  owner_mode: fixed:redis
+  tier: context
+  unit: count
+  profile: rate_count
+  group: load
+  desc: Rate of commands processed by redis.
+- signal: redis_net_input_rate
+  expr: max by (job) (rate(redis_net_input_bytes_total[1m]))
+  owner_mode: fixed:redis
+  tier: context
+  unit: bytes
+  profile: rate_count
+  group: load
+  desc: Rate of bytes received by redis over the network.
+- signal: exporter_up
+  expr: max by (instance) (up{job="node-exporter"})
+  owner_mode: fixed:172.18.0.2:9100
+  tier: primary
+  unit: bool
+  profile: bool_up
+  group: availability
+  desc: Whether the node-exporter scrape target is reachable and answering.
+- signal: exporter_restarts
+  expr: max by (instance) (resets(process_start_time_seconds{job="node-exporter"}[1m]))
+  owner_mode: fixed:172.18.0.2:9100
+  tier: primary
+  unit: count
+  profile: restart_count
+  group: availability
+  desc: Number of times the node-exporter process start time reset in the last minute.
+- signal: cpu_utilisation
+  expr: max by (instance) (instance:node_cpu:ratio{job="node-exporter"})
+  owner_mode: fixed:172.18.0.2:9100
+  tier: primary
+  unit: ratio
+  profile: ratio_res
+  group: resource_pressure
+  desc: Share of node CPU capacity currently in use.
+- signal: memory_utilisation
+  expr: max by (instance) (instance:node_memory_utilisation:ratio{job="node-exporter"})
+  owner_mode: fixed:172.18.0.2:9100
+  tier: primary
+  unit: ratio
+  profile: ratio_res
+  group: resource_pressure
+  desc: Share of node memory capacity currently in use.
+- signal: load1_per_cpu
+  expr: max by (instance) (instance:node_load1_per_cpu:ratio{job="node-exporter"})
+  owner_mode: fixed:172.18.0.2:9100
+  tier: primary
+  unit: ratio
+  profile: ratio_res
+  group: resource_pressure
+  desc: One-minute load average normalised by the number of CPUs.
+- signal: filesystem_used_ratio
+  expr: max by (instance) (clamp_max(1 - (node_filesystem_avail_bytes{job="node-exporter"} / clamp_min(node_filesystem_size_bytes{job="node-exporter"}, 1)), 1))
+  owner_mode: fixed:172.18.0.2:9100
+  tier: primary
+  unit: ratio
+  profile: ratio_res
+  group: resource_pressure
+  desc: Share of filesystem capacity in use, worst mountpoint.
+- signal: fd_used_ratio
+  expr: max by (instance) (clamp_max(process_open_fds{job="node-exporter"} / clamp_min(process_max_fds{job="node-exporter"}, 1), 1))
+  owner_mode: fixed:172.18.0.2:9100
+  tier: primary
+  unit: ratio
+  profile: ratio_res
+  group: resource_pressure
+  desc: Share of the process file-descriptor limit currently in use.
+- signal: disk_io_time_rate
+  expr: max by (instance) (instance_device:node_disk_io_time_seconds:rate5m{job="node-exporter"})
+  owner_mode: fixed:172.18.0.2:9100
+  tier: primary
+  unit: ratio
+  profile: ratio_res
+  group: io_health
+  desc: Share of wall time the busiest disk spent doing I/O.
+- signal: network_receive_drop_rate
+  expr: max by (instance) (instance:node_network_receive_drop_excluding_lo:rate5m{job="node-exporter"})
+  owner_mode: fixed:172.18.0.2:9100
+  tier: primary
+  unit: count
+  profile: rate_count
+  group: io_health
+  desc: Rate of dropped received packets on non-loopback interfaces.
+- signal: network_transmit_drop_rate
+  expr: max by (instance) (instance:node_network_transmit_drop_excluding_lo:rate5m{job="node-exporter"})
+  owner_mode: fixed:172.18.0.2:9100
+  tier: primary
+  unit: count
+  profile: rate_count
+  group: io_health
+  desc: Rate of dropped transmitted packets on non-loopback interfaces.
+- signal: oom_kills
+  expr: max by (instance) (increase(node_vmstat_oom_kill{job="node-exporter"}[1m]))
+  owner_mode: fixed:172.18.0.2:9100
+  tier: primary
+  unit: count
+  profile: rate_count
+  group: io_health
+  desc: Number of OOM kills on the node in the last minute.
+- signal: goroutines
+  expr: max by (instance) (go_goroutines{job="node-exporter"})
+  owner_mode: fixed:172.18.0.2:9100
+  tier: context
+  unit: count
+  profile: gauge_drop
+  group: process_health
+  desc: Number of goroutines currently running in the exporter process.
+- signal: gc_pause_rate
+  expr: max by (instance) (rate(go_gc_duration_seconds_sum{job="node-exporter"}[1m]) / clamp_min(rate(go_gc_duration_seconds_count{job="node-exporter"}[1m]), 1))
+  owner_mode: fixed:172.18.0.2:9100
+  tier: context
+  unit: s
+  profile: latency
+  group: process_health
+  desc: Average GC pause duration per collection cycle in the exporter.
+- signal: scrape_duration
+  expr: max by (instance) (scrape_duration_seconds{job="node-exporter"})
+  owner_mode: fixed:172.18.0.2:9100
+  tier: context
+  unit: s
+  profile: latency
+  group: process_health
+  desc: Duration of the last scrape of the node-exporter target.
+- signal: collector_failure_ratio
+  expr: max by (instance) (1 - (sum by (instance) (node_scrape_collector_success{job="node-exporter"}) / clamp_min(count by (instance) (node_scrape_collector_success{job="node-exporter"}), 1)))
+  owner_mode: fixed:172.18.0.2:9100
+  tier: context
+  unit: ratio
+  profile: ratio_err
+  group: process_health
+  desc: Share of node-exporter collectors that failed on the last scrape.
+- signal: dns_up
+  expr: max by (job) (up{job="coredns"})
+  owner_mode: fixed:cluster-dns
+  tier: primary
+  unit: bool
+  profile: bool_up
+  group: availability
+  desc: Whether the cluster-dns scrape target is reachable and up.
+- signal: dns_process_uptime_seconds
+  expr: max by (job) (time() - process_start_time_seconds{job="coredns"})
+  owner_mode: fixed:cluster-dns
+  tier: primary
+  unit: s
+  profile: uptime_reset
+  group: restarts
+  desc: How long the cluster-dns process has been running since its last start.
+- signal: dns_response_error_ratio
+  expr: clamp_max(sum by (job) (rate(coredns_dns_responses_total{job="coredns",rcode!="NOERROR"}[1m])) / clamp_min(sum by (job) (rate(coredns_dns_responses_total{job="coredns"}[1m])), 1e-9), 1)
+  owner_mode: fixed:cluster-dns
+  tier: primary
+  unit: ratio
+  profile: ratio_err
+  group: dns_health
+  desc: Share of DNS responses returned with a non-NOERROR rcode.
+- signal: dns_request_latency_seconds
+  expr: sum by (job) (rate(coredns_dns_request_duration_seconds_sum{job="coredns"}[1m])) / clamp_min(sum by (job) (rate(coredns_dns_request_duration_seconds_count{job="coredns"}[1m])), 1e-9)
+  owner_mode: fixed:cluster-dns
+  tier: primary
+  unit: s
+  profile: latency
+  group: dns_health
+  desc: Mean DNS request handling duration observed by cluster-dns.
+- signal: health_check_failure_rate
+  expr: sum by (job) (rate(coredns_health_request_failures_total{job="coredns"}[1m]))
+  owner_mode: fixed:cluster-dns
+  tier: primary
+  unit: count
+  profile: rate_count
+  group: dns_health
+  desc: Rate of failed cluster-dns health checks.
+- signal: forward_healthcheck_broken_rate
+  expr: sum by (job) (rate(coredns_forward_healthcheck_broken_total{job="coredns"}[1m]))
+  owner_mode: fixed:cluster-dns
+  tier: primary
+  unit: count
+  profile: rate_count
+  group: forwarding
+  desc: Rate of complete upstream healthcheck failures seen by cluster-dns.
+- signal: forward_concurrent_reject_rate
+  expr: sum by (job) (rate(coredns_forward_max_concurrent_rejects_total{job="coredns"}[1m]))
+  owner_mode: fixed:cluster-dns
+  tier: primary
+  unit: count
+  profile: rate_count
+  group: forwarding
+  desc: Rate of queries rejected because concurrent forwards were at maximum.
+- signal: panics_rate
+  expr: sum by (job) (rate(coredns_panics_total{job="coredns"}[1m]))
+  owner_mode: fixed:cluster-dns
+  tier: primary
+  unit: count
+  profile: rate_count
+  group: dns_health
+  desc: Rate of panics recorded by cluster-dns.
+- signal: reload_failed_rate
+  expr: sum by (job) (rate(coredns_reload_failed_total{job="coredns"}[1m]))
+  owner_mode: fixed:cluster-dns
+  tier: context
+  unit: count
+  profile: rate_count
+  group: dns_health
+  desc: Rate of failed configuration reload attempts.
+- signal: fd_usage_ratio
+  expr: clamp_max(sum by (job) (process_open_fds{job="coredns"}) / clamp_min(sum by (job) (process_max_fds{job="coredns"}), 1e-9), 1)
+  owner_mode: fixed:cluster-dns
+  tier: primary
+  unit: ratio
+  profile: ratio_res
+  group: resources
+  desc: Share of the process file-descriptor limit currently in use.
+- signal: virtual_memory_usage_ratio
+  expr: clamp_max(sum by (job) (process_virtual_memory_bytes{job="coredns"}) / clamp_min(sum by (job) (process_virtual_memory_max_bytes{job="coredns"}), 1e-9), 1)
+  owner_mode: fixed:cluster-dns
+  tier: context
+  unit: ratio
+  profile: ratio_res
+  group: resources
+  desc: Share of the process virtual-memory maximum currently in use.
+- signal: dns_goroutines
+  expr: sum by (job) (go_goroutines{job="coredns"})
+  owner_mode: fixed:cluster-dns
+  tier: context
+  unit: count
+  profile: gauge_drop
+  group: resources
+  desc: Number of goroutines currently running in cluster-dns.
+- signal: nacos_up
+  expr: max by (job) (up{job="nacos"})
+  owner_mode: fixed:nacos
+  tier: primary
+  unit: bool
+  profile: bool_up
+  group: availability
+  desc: Whether the nacos scrape target is reachable and answering.
+- signal: nacos_uptime
+  expr: max by (job) (process_uptime_seconds{job="nacos"})
+  owner_mode: fixed:nacos
+  tier: primary
+  unit: s
+  profile: uptime_reset
+  group: availability
+  desc: Uptime of the nacos JVM process; drops when it restarts.
+- signal: nacos_heap_used_ratio
+  expr: max by (job) (clamp_max(sum by (job) (jvm_memory_used_bytes{job="nacos",area="heap"}) / clamp_min(sum by (job) (jvm_memory_max_bytes{job="nacos",area="heap"}), 1), 1))
+  owner_mode: fixed:nacos
+  tier: primary
+  unit: ratio
+  profile: ratio_res
+  group: capacity
+  desc: Share of the JVM heap maximum that nacos is currently using.
+- signal: nacos_fd_used_ratio
+  expr: max by (job) (clamp_max(max by (job) (process_files_open_files{job="nacos"}) / clamp_min(max by (job) (process_files_max_files{job="nacos"}), 1), 1))
+  owner_mode: fixed:nacos
+  tier: primary
+  unit: ratio
+  profile: ratio_res
+  group: capacity
+  desc: Share of the process file descriptor maximum that nacos has open.
+- signal: nacos_tomcat_threads_ratio
+  expr: max by (job) (clamp_max(max by (job) (tomcat_threads_busy_threads{job="nacos"}) / clamp_min(max by (job) (tomcat_threads_config_max_threads{job="nacos"}), 1), 1))
+  owner_mode: fixed:nacos
+  tier: primary
+  unit: ratio
+  profile: ratio_res
+  group: capacity
+  desc: Share of the Tomcat worker thread maximum that is busy.
+- signal: nacos_http_request_rate
+  expr: sum by (job) (rate(http_server_requests_seconds_count{job="nacos"}[1m]))
+  owner_mode: fixed:nacos
+  tier: context
+  unit: count
+  profile: rate_count
+  group: workload
+  desc: Rate of HTTP server requests handled by nacos.
+- signal: nacos_http_latency_p_max
+  expr: max by (job) (http_server_requests_seconds_max{job="nacos"})
+  owner_mode: fixed:nacos
+  tier: context
+  unit: s
+  profile: latency
+  group: workload
+  desc: Maximum observed HTTP server request duration for nacos.
+- signal: nacos_gc_pause_rate
+  expr: sum by (job) (rate(jvm_gc_pause_seconds_sum{job="nacos"}[1m]))
+  owner_mode: fixed:nacos
+  tier: context
+  unit: s
+  profile: rate_count
+  group: runtime
+  desc: Rate of time spent in JVM GC pauses by nacos.
+- signal: nacos_log_error_rate
+  expr: sum by (job) (rate(logback_events_total{job="nacos",level="error"}[1m]))
+  owner_mode: fixed:nacos
+  tier: context
+  unit: count
+  profile: rate_count
+  group: runtime
+  desc: Rate of error-level log events emitted by nacos.
+- signal: nacos_config_count
+  expr: max by (job) (nacos_monitor{job="nacos",name="configCount"})
+  owner_mode: fixed:nacos
+  tier: context
+  unit: count
+  profile: gauge_drop
+  group: registry
+  desc: Number of configurations held by the nacos registry.
+- signal: nacos_tomcat_error_rate
+  expr: sum by (job) (rate(tomcat_global_error_total{job="nacos"}[1m]))
+  owner_mode: fixed:nacos
+  tier: primary
+  unit: count
+  profile: rate_count
+  group: registry
+  desc: Rate of Tomcat global errors reported by nacos.
+- signal: collector_up
+  expr: max by (job) (up{job="otel-collector"})
+  owner_mode: fixed:otel-collector
+  tier: primary
+  unit: bool
+  profile: bool_up
+  group: availability
+  desc: Whether the otel-collector scrape target is reachable and up.
+- signal: uptime_seconds
+  expr: max by (job) (otelcol_process_uptime_seconds_total{job="otel-collector"})
+  owner_mode: fixed:otel-collector
+  tier: primary
+  unit: s
+  profile: uptime_reset
+  group: availability
+  desc: Uptime of the otel-collector process; a drop indicates a restart.
+- signal: receiver_refused_ratio
+  expr: clamp_max(sum by (job) (rate(otelcol_receiver_refused_spans_total{job="otel-collector"}[1m])) / clamp_min(sum by (job) (rate(otelcol_receiver_refused_spans_total{job="otel-collector"}[1m])) + sum by (job) (rate(otelcol_receiver_accepted_spans_total{job="otel-collector"}[1m])), 1e-9), 1)
+  owner_mode: fixed:otel-collector
+  tier: primary
+  unit: ratio
+  profile: ratio_err
+  group: pipeline_health
+  desc: Share of received spans that the collector refused.
+- signal: exporter_failed_ratio
+  expr: clamp_max(sum by (job) (rate(otelcol_exporter_send_failed_spans_total{job="otel-collector"}[1m])) / clamp_min(sum by (job) (rate(otelcol_exporter_send_failed_spans_total{job="otel-collector"}[1m])) + sum by (job) (rate(otelcol_exporter_sent_spans_total{job="otel-collector"}[1m])), 1e-9), 1)
+  owner_mode: fixed:otel-collector
+  tier: primary
+  unit: ratio
+  profile: ratio_err
+  group: pipeline_health
+  desc: Share of span export attempts that failed.
+- signal: sampling_policy_errors
+  expr: sum by (job) (rate(otelcol_processor_tail_sampling_sampling_policy_evaluation_error_total{job="otel-collector"}[1m]))
+  owner_mode: fixed:otel-collector
+  tier: primary
+  unit: count
+  profile: rate_count
+  group: pipeline_health
+  desc: Rate of tail-sampling policy evaluation errors.
+- signal: traces_dropped_too_early
+  expr: sum by (job) (rate(otelcol_processor_tail_sampling_sampling_trace_dropped_too_early_total{job="otel-collector"}[1m]))
+  owner_mode: fixed:otel-collector
+  tier: primary
+  unit: count
+  profile: rate_count
+  group: pipeline_health
+  desc: Rate of traces dropped before the configured wait time.
+- signal: exporter_queue_usage
+  expr: clamp_max(sum by (job) (otelcol_exporter_queue_size{job="otel-collector"}) / clamp_min(sum by (job) (otelcol_exporter_queue_capacity{job="otel-collector"}), 1e-9), 1)
+  owner_mode: fixed:otel-collector
+  tier: primary
+  unit: ratio
+  profile: ratio_res
+  group: resource_pressure
+  desc: Share of the exporter retry queue capacity currently in use.
+- signal: memory_rss_bytes
+  expr: max by (job) (otelcol_process_memory_rss_bytes{job="otel-collector"})
+  owner_mode: fixed:otel-collector
+  tier: context
+  unit: bytes
+  profile: gauge_drop
+  group: resource_pressure
+  desc: Resident set size of the otel-collector process.
+- signal: cpu_seconds_rate
+  expr: sum by (job) (rate(otelcol_process_cpu_seconds_total{job="otel-collector"}[1m]))
+  owner_mode: fixed:otel-collector
+  tier: context
+  unit: s
+  profile: rate_count
+  group: resource_pressure
+  desc: CPU seconds consumed per second by the otel-collector process.
+- signal: spans_accepted_rate
+  expr: sum by (job) (rate(otelcol_receiver_accepted_spans_total{job="otel-collector"}[1m]))
+  owner_mode: fixed:otel-collector
+  tier: context
+  unit: count
+  profile: rate_count
+  group: throughput
+  desc: Rate of spans accepted by the collector's receivers.
+- signal: spans_sent_rate
+  expr: sum by (job) (rate(otelcol_exporter_sent_spans_total{job="otel-collector"}[1m]))
+  owner_mode: fixed:otel-collector
+  tier: context
+  unit: count
+  profile: rate_count
+  group: throughput
+  desc: Rate of spans successfully exported by the collector.

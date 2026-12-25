@@ -1,0 +1,179 @@
+# 接入事实文件 v4（delta_rca 第 0 步 v7；批 delta-stage0-v7-general-rules）。
+# 与 gen3_plumbing_v3.yaml 的全部系统接入事实（连接、索引、字段映射、参考时刻与验证窗口、选择器、各族定位 / 归属说明 / 名额）逐字相同，
+# 只在 synthesis 下多声明两个管线事实：comparison_window（第二层前后两个对比窗各多长）与 rate_window（速率窗口上限，提示词 v7 与体检 v7 用）。
+# 名额是栏预算的旋钮（第 6 列每行只有几百字符），不是按某一份手写目录的规模定的。
+schema: delta_rca.adapter@v2
+system_name: gen3-supply-chain-finance
+inventory_path: configs/inventories/gen3-supply-chain-finance.yaml
+prometheus:
+  default_endpoint: http://localhost:19090
+  pod_info_query: kube_pod_info{namespace="supply-chain-finance"}
+  job_aliases:
+    coredns: cluster-dns
+    node-exporter: 172.18.0.2:9100
+    redis-exporter: redis
+elasticsearch:
+  logs_index: fisco-logs-otlp-*
+  traces_index: fisco-traces-*
+  schema:
+    duration_divisor_to_ms: 1000.0
+    error_trace_status: 2
+    service_field: Resource.service.name.keyword
+    span_name_field: Name.keyword
+    span_kind_field: Kind.keyword
+    client_kind_value: SPAN_KIND_CLIENT
+    peer_address_fields:
+    - Attributes.server.address.keyword
+    - Attributes.network.peer.address.keyword
+    target_service_field: Attributes.targetService.keyword
+    db_system_field: Attributes.db.system.keyword
+    trace_error_fields:
+      http_status: Attributes.http.response.status_code
+      error_type: Attributes.otel_error_type.keyword
+      exception_type: Attributes.exception_type.keyword
+    log_error_attrs:
+    - exception_type
+    - error_type
+    - error_code
+    - revert_reason
+    log_http_status_attr: http_status
+    log_target_attr: targetService
+  dep_traces:
+  - service: fisco-bcos
+    match_type: span_prefix
+    value: bc.contract.
+  - service: mysql
+    match_type: db_system
+    value: mysql
+  - service: redis
+    match_type: db_system
+    value: redis
+  platform_log_stems:
+    mysql:
+    - mysql
+    - jdbc
+    - sql
+    - hikari
+    - database
+    - db
+    redis:
+    - redis
+    - lettuce
+    - jedis
+    - cache
+    fisco-bcos:
+    - fisco
+    - bcos
+    - chain
+    - contract
+    - blockchain
+    - consensus
+    - rpc
+    cluster-dns:
+    - dns
+    - unknownhost
+    - resolve
+    nacos:
+    - nacos
+    - naming
+    - registry
+    - discovery
+alerts:
+  bundle_suffix: .alert-bundle.json
+  alerts_field: alerts
+  window_start_field: observation_window.start
+  service_fields:
+  - labels.service
+  - entities[].service
+  - entities[].name
+  - entities[].entity
+  - entities[]
+  name_prefix: service-
+  rule_field: rule_id
+  fired_at_field: fired_at
+  resolved_at_field: resolved_at
+  severity_field: severity
+  severity_rank:
+    critical: 3
+    warning: 2
+    info: 1
+  observed_value_field: signal.observed_value
+  operator_field: signal.operator
+  threshold_field: signal.threshold
+  unit_field: signal.unit
+  layer_field: layer
+  signal_name_field: signal.signal_name
+synthesis:
+  reference_time: "2026-11-10T16:08:00Z"
+  verify_window: {start: "2026-11-10T15:58:00Z", end: "2026-11-10T16:17:00Z"}
+  comparison_window: 5m        # 第二层的基线窗与故障窗各约 5 分钟（来自告警包的观测窗）
+  rate_window: 1m              # 速率窗口上限：平滑窗口要短于对比窗口，否则小幅漂移显得显著
+  no_availability: [fisco-bcos]  # 没有可用性类指标的成员（它没有自己的抓取目标，只经由调用方导出交易计数）：状态事件覆盖检查对它们不作要求
+  families:
+  - name: application
+    role: 'metrics exported by the application services themselves: their own runtime, the requests they serve, and their outbound calls as seen by their own client'
+    matches:
+    - '{job=~"api-gateway|auth-service|blockchain-gateway|credit-service|enterprise-service|finance-service|logistics-service|warehouse-service"}'
+    allowed_owner_modes:
+    - application
+    - edge:service->host
+    - fixed:fisco-bcos
+    owner_notes: 'The owner is the value of the `application` label. If a metric carries no `application` label but has a per-service label such as `service`, copy it into `application` with label_replace. For per-peer client metrics that carry `service` (the caller) and `host` (the peer), owner_mode edge:service->host attributes the series to the call from caller to peer. Metrics about chain transactions describe the blockchain platform member `fisco-bcos` rather than the gateway service: attribute those with owner_mode fixed:fisco-bcos.'
+    cap: 14
+  - name: pod
+    role: Kubernetes state of the namespace's pods and the resource use of their containers
+    matches:
+    - '{job="kube-state-metrics", namespace="supply-chain-finance"}'
+    - '{job="kubelet", namespace="supply-chain-finance"}'
+    allowed_owner_modes:
+    - pod
+    owner_notes: 'The owner is the pod: a pod name begins with the service name, followed by a deployment or statefulset suffix. Aggregate `by (pod)`.'
+    cap: 12
+  - name: database
+    role: the relational database server, as exported by its exporter
+    matches:
+    - '{job="mysqld-exporter"}'
+    allowed_owner_modes:
+    - fixed:mysql
+    owner_notes: 'Every series describes the database server itself, the candidate service `mysql`: use owner_mode fixed:mysql.'
+    cap: 8
+  - name: cache
+    role: the in-memory data store, as exported by its exporter
+    matches:
+    - '{job="redis-exporter"}'
+    allowed_owner_modes:
+    - fixed:redis
+    owner_notes: 'Every series describes the data store itself, the candidate service `redis`: use owner_mode fixed:redis.'
+    cap: 6
+  - name: node
+    role: the host node that runs the pods, as exported by its node exporter
+    matches:
+    - '{job="node-exporter"}'
+    allowed_owner_modes:
+    - fixed:172.18.0.2:9100
+    owner_notes: 'Every series describes the host node itself, the candidate `172.18.0.2:9100`: use that fixed owner.'
+    cap: 6
+  - name: dns
+    role: the cluster DNS server, as exported by itself
+    matches:
+    - '{job="coredns"}'
+    allowed_owner_modes:
+    - fixed:cluster-dns
+    owner_notes: 'Every series describes the DNS server itself, the candidate service `cluster-dns`: use owner_mode fixed:cluster-dns.'
+    cap: 4
+  - name: registry
+    role: the service registry, as exported by itself
+    matches:
+    - '{job="nacos"}'
+    allowed_owner_modes:
+    - fixed:nacos
+    owner_notes: 'Every series describes the registry itself, the candidate service `nacos`: use owner_mode fixed:nacos.'
+    cap: 3
+  - name: collector
+    role: the telemetry collector that receives the traces and logs, as exported by itself
+    matches:
+    - '{job="otel-collector"}'
+    allowed_owner_modes:
+    - fixed:otel-collector
+    owner_notes: 'Every series describes the collector itself, the candidate service `otel-collector`: use owner_mode fixed:otel-collector.'
+    cap: 3

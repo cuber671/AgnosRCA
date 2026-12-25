@@ -1,0 +1,1449 @@
+{
+ "run": "delta_rca/outputs/stage3_m3_synth_v8_multimodal_v9_llm_valclock",
+ "stage2": "delta_rca/outputs/stage2_m3_synth_v8",
+ "sweep_dedup": "catalog",
+ "archived_sweep_dedup": "catalog",
+ "n": 142,
+ "by_enrichment": {
+  "alert_rules": 77,
+  "multimodal": 65
+ },
+ "columns": {
+  "rule_cells": {
+   "same": 77,
+   "n": 77
+  },
+  "sweep_cells": {
+   "same": 65,
+   "n": 65
+  },
+  "log_cells": {
+   "same": 65,
+   "n": 65
+  },
+  "call_cells": {
+   "same": 65,
+   "n": 65
+  }
+ },
+ "cases_all_columns_same": 142,
+ "cases_prompt_same": 142,
+ "mismatch_sessions": [],
+ "row_mode_vs_current": {
+  "n_cases": 0,
+  "cases_sweep_differs": 0,
+  "rows_sweep_differs": 0,
+  "cases_prompt_differs": 0
+ },
+ "elapsed_s": 238.4,
+ "cases": [
+  {
+   "session_id": "session-000001",
+   "enrichment": "alert_rules",
+   "columns": {
+    "rule_cells": true
+   },
+   "columns_all_same": true,
+   "prompt_same": true
+  },
+  {
+   "session_id": "session-000002",
+   "enrichment": "alert_rules",
+   "columns": {
+    "rule_cells": true
+   },
+   "columns_all_same": true,
+   "prompt_same": true
+  },
+  {
+   "session_id": "session-000003",
+   "enrichment": "multimodal",
+   "columns": {
+    "sweep_cells": true,
+    "log_cells": true,
+    "call_cells": true
+   },
+   "columns_all_same": true,
+   "prompt_same": true
+  },
+  {
+   "session_id": "session-000004",
+   "enrichment": "multimodal",
+   "columns": {
+    "sweep_cells": true,
+    "log_cells": true,
+    "call_cells": true
+   },
+   "columns_all_same": true,
+   "prompt_same": true
+  },
+  {
+   "session_id": "session-000005",
+   "enrichment": "multimodal",
+   "columns": {
+    "sweep_cells": true,
+    "log_cells": true,
+    "call_cells": true
+   },
+   "columns_all_same": true,
+   "prompt_same": true
+  },
+  {
+   "session_id": "session-000006",
+   "enrichment": "alert_rules",
+   "columns": {
+    "rule_cells": true
+   },
+   "columns_all_same": true,
+   "prompt_same": true
+  },
+  {
+   "session_id": "session-000007",
+   "enrichment": "alert_rules",
+   "columns": {
+    "rule_cells": true
+   },
+   "columns_all_same": true,
+   "prompt_same": true
+  },
+  {
+   "session_id": "session-000008",
+   "enrichment": "alert_rules",
+   "columns": {
+    "rule_cells": true
+   },
+   "columns_all_same": true,
+   "prompt_same": true
+  },
+  {
+   "session_id": "session-000009",
+   "enrichment": "alert_rules",
+   "columns": {
+    "rule_cells": true
+   },
+   "columns_all_same": true,
+   "prompt_same": true
+  },
+  {
+   "session_id": "session-000010",
+   "enrichment": "alert_rules",
+   "columns": {
+    "rule_cells": true
+   },
+   "columns_all_same": true,
+   "prompt_same": true
+  },
+  {
+   "session_id": "session-000011",
+   "enrichment": "alert_rules",
+   "columns": {
+    "rule_cells": true
+   },
+   "columns_all_same": true,
+   "prompt_same": true
+  },
+  {
+   "session_id": "session-000012",
+   "enrichment": "alert_rules",
+   "columns": {
+    "rule_cells": true
+   },
+   "columns_all_same": true,
+   "prompt_same": true
+  },
+  {
+   "session_id": "session-000013",
+   "enrichment": "alert_rules",
+   "columns": {
+    "rule_cells": true
+   },
+   "columns_all_same": true,
+   "prompt_same": true
+  },
+  {
+   "session_id": "session-000014",
+   "enrichment": "alert_rules",
+   "columns": {
+    "rule_cells": true
+   },
+   "columns_all_same": true,
+   "prompt_same": true
+  },
+  {
+   "session_id": "session-000015",
+   "enrichment": "multimodal",
+   "columns": {
+    "sweep_cells": true,
+    "log_cells": true,
+    "call_cells": true
+   },
+   "columns_all_same": true,
+   "prompt_same": true
+  },
+  {
+   "session_id": "session-000016",
+   "enrichment": "multimodal",
+   "columns": {
+    "sweep_cells": true,
+    "log_cells": true,
+    "call_cells": true
+   },
+   "columns_all_same": true,
+   "prompt_same": true
+  },
+  {
+   "session_id": "session-000017",
+   "enrichment": "multimodal",
+   "columns": {
+    "sweep_cells": true,
+    "log_cells": true,
+    "call_cells": true
+   },
+   "columns_all_same": true,
+   "prompt_same": true
+  },
+  {
+   "session_id": "session-000018",
+   "enrichment": "multimodal",
+   "columns": {
+    "sweep_cells": true,
+    "log_cells": true,
+    "call_cells": true
+   },
+   "columns_all_same": true,
+   "prompt_same": true
+  },
+  {
+   "session_id": "session-000019",
+   "enrichment": "alert_rules",
+   "columns": {
+    "rule_cells": true
+   },
+   "columns_all_same": true,
+   "prompt_same": true
+  },
+  {
+   "session_id": "session-000020",
+   "enrichment": "multimodal",
+   "columns": {
+    "sweep_cells": true,
+    "log_cells": true,
+    "call_cells": true
+   },
+   "columns_all_same": true,
+   "prompt_same": true
+  },
+  {
+   "session_id": "session-000021",
+   "enrichment": "multimodal",
+   "columns": {
+    "sweep_cells": true,
+    "log_cells": true,
+    "call_cells": true
+   },
+   "columns_all_same": true,
+   "prompt_same": true
+  },
+  {
+   "session_id": "session-000022",
+   "enrichment": "multimodal",
+   "columns": {
+    "sweep_cells": true,
+    "log_cells": true,
+    "call_cells": true
+   },
+   "columns_all_same": true,
+   "prompt_same": true
+  },
+  {
+   "session_id": "session-000023",
+   "enrichment": "multimodal",
+   "columns": {
+    "sweep_cells": true,
+    "log_cells": true,
+    "call_cells": true
+   },
+   "columns_all_same": true,
+   "prompt_same": true
+  },
+  {
+   "session_id": "session-000024",
+   "enrichment": "multimodal",
+   "columns": {
+    "sweep_cells": true,
+    "log_cells": true,
+    "call_cells": true
+   },
+   "columns_all_same": true,
+   "prompt_same": true
+  },
+  {
+   "session_id": "session-000025",
+   "enrichment": "alert_rules",
+   "columns": {
+    "rule_cells": true
+   },
+   "columns_all_same": true,
+   "prompt_same": true
+  },
+  {
+   "session_id": "session-000026",
+   "enrichment": "alert_rules",
+   "columns": {
+    "rule_cells": true
+   },
+   "columns_all_same": true,
+   "prompt_same": true
+  },
+  {
+   "session_id": "session-000027",
+   "enrichment": "alert_rules",
+   "columns": {
+    "rule_cells": true
+   },
+   "columns_all_same": true,
+   "prompt_same": true
+  },
+  {
+   "session_id": "session-000028",
+   "enrichment": "multimodal",
+   "columns": {
+    "sweep_cells": true,
+    "log_cells": true,
+    "call_cells": true
+   },
+   "columns_all_same": true,
+   "prompt_same": true
+  },
+  {
+   "session_id": "session-000029",
+   "enrichment": "alert_rules",
+   "columns": {
+    "rule_cells": true
+   },
+   "columns_all_same": true,
+   "prompt_same": true
+  },
+  {
+   "session_id": "session-000030",
+   "enrichment": "alert_rules",
+   "columns": {
+    "rule_cells": true
+   },
+   "columns_all_same": true,
+   "prompt_same": true
+  },
+  {
+   "session_id": "session-000031",
+   "enrichment": "alert_rules",
+   "columns": {
+    "rule_cells": true
+   },
+   "columns_all_same": true,
+   "prompt_same": true
+  },
+  {
+   "session_id": "session-000032",
+   "enrichment": "multimodal",
+   "columns": {
+    "sweep_cells": true,
+    "log_cells": true,
+    "call_cells": true
+   },
+   "columns_all_same": true,
+   "prompt_same": true
+  },
+  {
+   "session_id": "session-000033",
+   "enrichment": "multimodal",
+   "columns": {
+    "sweep_cells": true,
+    "log_cells": true,
+    "call_cells": true
+   },
+   "columns_all_same": true,
+   "prompt_same": true
+  },
+  {
+   "session_id": "session-000034",
+   "enrichment": "alert_rules",
+   "columns": {
+    "rule_cells": true
+   },
+   "columns_all_same": true,
+   "prompt_same": true
+  },
+  {
+   "session_id": "session-000035",
+   "enrichment": "multimodal",
+   "columns": {
+    "sweep_cells": true,
+    "log_cells": true,
+    "call_cells": true
+   },
+   "columns_all_same": true,
+   "prompt_same": true
+  },
+  {
+   "session_id": "session-000036",
+   "enrichment": "multimodal",
+   "columns": {
+    "sweep_cells": true,
+    "log_cells": true,
+    "call_cells": true
+   },
+   "columns_all_same": true,
+   "prompt_same": true
+  },
+  {
+   "session_id": "session-000037",
+   "enrichment": "multimodal",
+   "columns": {
+    "sweep_cells": true,
+    "log_cells": true,
+    "call_cells": true
+   },
+   "columns_all_same": true,
+   "prompt_same": true
+  },
+  {
+   "session_id": "session-000038",
+   "enrichment": "multimodal",
+   "columns": {
+    "sweep_cells": true,
+    "log_cells": true,
+    "call_cells": true
+   },
+   "columns_all_same": true,
+   "prompt_same": true
+  },
+  {
+   "session_id": "session-000039",
+   "enrichment": "alert_rules",
+   "columns": {
+    "rule_cells": true
+   },
+   "columns_all_same": true,
+   "prompt_same": true
+  },
+  {
+   "session_id": "session-000040",
+   "enrichment": "multimodal",
+   "columns": {
+    "sweep_cells": true,
+    "log_cells": true,
+    "call_cells": true
+   },
+   "columns_all_same": true,
+   "prompt_same": true
+  },
+  {
+   "session_id": "session-000041",
+   "enrichment": "multimodal",
+   "columns": {
+    "sweep_cells": true,
+    "log_cells": true,
+    "call_cells": true
+   },
+   "columns_all_same": true,
+   "prompt_same": true
+  },
+  {
+   "session_id": "session-000042",
+   "enrichment": "multimodal",
+   "columns": {
+    "sweep_cells": true,
+    "log_cells": true,
+    "call_cells": true
+   },
+   "columns_all_same": true,
+   "prompt_same": true
+  },
+  {
+   "session_id": "session-000043",
+   "enrichment": "multimodal",
+   "columns": {
+    "sweep_cells": true,
+    "log_cells": true,
+    "call_cells": true
+   },
+   "columns_all_same": true,
+   "prompt_same": true
+  },
+  {
+   "session_id": "session-000044",
+   "enrichment": "multimodal",
+   "columns": {
+    "sweep_cells": true,
+    "log_cells": true,
+    "call_cells": true
+   },
+   "columns_all_same": true,
+   "prompt_same": true
+  },
+  {
+   "session_id": "session-000045",
+   "enrichment": "alert_rules",
+   "columns": {
+    "rule_cells": true
+   },
+   "columns_all_same": true,
+   "prompt_same": true
+  },
+  {
+   "session_id": "session-000046",
+   "enrichment": "alert_rules",
+   "columns": {
+    "rule_cells": true
+   },
+   "columns_all_same": true,
+   "prompt_same": true
+  },
+  {
+   "session_id": "session-000047",
+   "enrichment": "multimodal",
+   "columns": {
+    "sweep_cells": true,
+    "log_cells": true,
+    "call_cells": true
+   },
+   "columns_all_same": true,
+   "prompt_same": true
+  },
+  {
+   "session_id": "session-000048",
+   "enrichment": "alert_rules",
+   "columns": {
+    "rule_cells": true
+   },
+   "columns_all_same": true,
+   "prompt_same": true
+  },
+  {
+   "session_id": "session-000049",
+   "enrichment": "multimodal",
+   "columns": {
+    "sweep_cells": true,
+    "log_cells": true,
+    "call_cells": true
+   },
+   "columns_all_same": true,
+   "prompt_same": true
+  },
+  {
+   "session_id": "session-000050",
+   "enrichment": "multimodal",
+   "columns": {
+    "sweep_cells": true,
+    "log_cells": true,
+    "call_cells": true
+   },
+   "columns_all_same": true,
+   "prompt_same": true
+  },
+  {
+   "session_id": "session-000051",
+   "enrichment": "alert_rules",
+   "columns": {
+    "rule_cells": true
+   },
+   "columns_all_same": true,
+   "prompt_same": true
+  },
+  {
+   "session_id": "session-000052",
+   "enrichment": "multimodal",
+   "columns": {
+    "sweep_cells": true,
+    "log_cells": true,
+    "call_cells": true
+   },
+   "columns_all_same": true,
+   "prompt_same": true
+  },
+  {
+   "session_id": "session-000053",
+   "enrichment": "multimodal",
+   "columns": {
+    "sweep_cells": true,
+    "log_cells": true,
+    "call_cells": true
+   },
+   "columns_all_same": true,
+   "prompt_same": true
+  },
+  {
+   "session_id": "session-000054",
+   "enrichment": "alert_rules",
+   "columns": {
+    "rule_cells": true
+   },
+   "columns_all_same": true,
+   "prompt_same": true
+  },
+  {
+   "session_id": "session-000055",
+   "enrichment": "multimodal",
+   "columns": {
+    "sweep_cells": true,
+    "log_cells": true,
+    "call_cells": true
+   },
+   "columns_all_same": true,
+   "prompt_same": true
+  },
+  {
+   "session_id": "session-000056",
+   "enrichment": "alert_rules",
+   "columns": {
+    "rule_cells": true
+   },
+   "columns_all_same": true,
+   "prompt_same": true
+  },
+  {
+   "session_id": "session-000057",
+   "enrichment": "alert_rules",
+   "columns": {
+    "rule_cells": true
+   },
+   "columns_all_same": true,
+   "prompt_same": true
+  },
+  {
+   "session_id": "session-000058",
+   "enrichment": "multimodal",
+   "columns": {
+    "sweep_cells": true,
+    "log_cells": true,
+    "call_cells": true
+   },
+   "columns_all_same": true,
+   "prompt_same": true
+  },
+  {
+   "session_id": "session-000059",
+   "enrichment": "alert_rules",
+   "columns": {
+    "rule_cells": true
+   },
+   "columns_all_same": true,
+   "prompt_same": true
+  },
+  {
+   "session_id": "session-000060",
+   "enrichment": "alert_rules",
+   "columns": {
+    "rule_cells": true
+   },
+   "columns_all_same": true,
+   "prompt_same": true
+  },
+  {
+   "session_id": "session-000061",
+   "enrichment": "multimodal",
+   "columns": {
+    "sweep_cells": true,
+    "log_cells": true,
+    "call_cells": true
+   },
+   "columns_all_same": true,
+   "prompt_same": true
+  },
+  {
+   "session_id": "session-000062",
+   "enrichment": "multimodal",
+   "columns": {
+    "sweep_cells": true,
+    "log_cells": true,
+    "call_cells": true
+   },
+   "columns_all_same": true,
+   "prompt_same": true
+  },
+  {
+   "session_id": "session-000063",
+   "enrichment": "alert_rules",
+   "columns": {
+    "rule_cells": true
+   },
+   "columns_all_same": true,
+   "prompt_same": true
+  },
+  {
+   "session_id": "session-000064",
+   "enrichment": "alert_rules",
+   "columns": {
+    "rule_cells": true
+   },
+   "columns_all_same": true,
+   "prompt_same": true
+  },
+  {
+   "session_id": "session-000065",
+   "enrichment": "alert_rules",
+   "columns": {
+    "rule_cells": true
+   },
+   "columns_all_same": true,
+   "prompt_same": true
+  },
+  {
+   "session_id": "session-000066",
+   "enrichment": "alert_rules",
+   "columns": {
+    "rule_cells": true
+   },
+   "columns_all_same": true,
+   "prompt_same": true
+  },
+  {
+   "session_id": "session-000067",
+   "enrichment": "alert_rules",
+   "columns": {
+    "rule_cells": true
+   },
+   "columns_all_same": true,
+   "prompt_same": true
+  },
+  {
+   "session_id": "session-000068",
+   "enrichment": "alert_rules",
+   "columns": {
+    "rule_cells": true
+   },
+   "columns_all_same": true,
+   "prompt_same": true
+  },
+  {
+   "session_id": "session-000069",
+   "enrichment": "alert_rules",
+   "columns": {
+    "rule_cells": true
+   },
+   "columns_all_same": true,
+   "prompt_same": true
+  },
+  {
+   "session_id": "session-000070",
+   "enrichment": "alert_rules",
+   "columns": {
+    "rule_cells": true
+   },
+   "columns_all_same": true,
+   "prompt_same": true
+  },
+  {
+   "session_id": "session-000071",
+   "enrichment": "alert_rules",
+   "columns": {
+    "rule_cells": true
+   },
+   "columns_all_same": true,
+   "prompt_same": true
+  },
+  {
+   "session_id": "session-000100",
+   "enrichment": "multimodal",
+   "columns": {
+    "sweep_cells": true,
+    "log_cells": true,
+    "call_cells": true
+   },
+   "columns_all_same": true,
+   "prompt_same": true
+  },
+  {
+   "session_id": "session-000101",
+   "enrichment": "multimodal",
+   "columns": {
+    "sweep_cells": true,
+    "log_cells": true,
+    "call_cells": true
+   },
+   "columns_all_same": true,
+   "prompt_same": true
+  },
+  {
+   "session_id": "session-000102",
+   "enrichment": "multimodal",
+   "columns": {
+    "sweep_cells": true,
+    "log_cells": true,
+    "call_cells": true
+   },
+   "columns_all_same": true,
+   "prompt_same": true
+  },
+  {
+   "session_id": "session-000103",
+   "enrichment": "multimodal",
+   "columns": {
+    "sweep_cells": true,
+    "log_cells": true,
+    "call_cells": true
+   },
+   "columns_all_same": true,
+   "prompt_same": true
+  },
+  {
+   "session_id": "session-000104",
+   "enrichment": "multimodal",
+   "columns": {
+    "sweep_cells": true,
+    "log_cells": true,
+    "call_cells": true
+   },
+   "columns_all_same": true,
+   "prompt_same": true
+  },
+  {
+   "session_id": "session-000105",
+   "enrichment": "multimodal",
+   "columns": {
+    "sweep_cells": true,
+    "log_cells": true,
+    "call_cells": true
+   },
+   "columns_all_same": true,
+   "prompt_same": true
+  },
+  {
+   "session_id": "session-000106",
+   "enrichment": "multimodal",
+   "columns": {
+    "sweep_cells": true,
+    "log_cells": true,
+    "call_cells": true
+   },
+   "columns_all_same": true,
+   "prompt_same": true
+  },
+  {
+   "session_id": "session-000107",
+   "enrichment": "multimodal",
+   "columns": {
+    "sweep_cells": true,
+    "log_cells": true,
+    "call_cells": true
+   },
+   "columns_all_same": true,
+   "prompt_same": true
+  },
+  {
+   "session_id": "session-000108",
+   "enrichment": "alert_rules",
+   "columns": {
+    "rule_cells": true
+   },
+   "columns_all_same": true,
+   "prompt_same": true
+  },
+  {
+   "session_id": "session-000109",
+   "enrichment": "alert_rules",
+   "columns": {
+    "rule_cells": true
+   },
+   "columns_all_same": true,
+   "prompt_same": true
+  },
+  {
+   "session_id": "session-000110",
+   "enrichment": "multimodal",
+   "columns": {
+    "sweep_cells": true,
+    "log_cells": true,
+    "call_cells": true
+   },
+   "columns_all_same": true,
+   "prompt_same": true
+  },
+  {
+   "session_id": "session-000111",
+   "enrichment": "multimodal",
+   "columns": {
+    "sweep_cells": true,
+    "log_cells": true,
+    "call_cells": true
+   },
+   "columns_all_same": true,
+   "prompt_same": true
+  },
+  {
+   "session_id": "session-000112",
+   "enrichment": "alert_rules",
+   "columns": {
+    "rule_cells": true
+   },
+   "columns_all_same": true,
+   "prompt_same": true
+  },
+  {
+   "session_id": "session-000113",
+   "enrichment": "alert_rules",
+   "columns": {
+    "rule_cells": true
+   },
+   "columns_all_same": true,
+   "prompt_same": true
+  },
+  {
+   "session_id": "session-000114",
+   "enrichment": "multimodal",
+   "columns": {
+    "sweep_cells": true,
+    "log_cells": true,
+    "call_cells": true
+   },
+   "columns_all_same": true,
+   "prompt_same": true
+  },
+  {
+   "session_id": "session-000115",
+   "enrichment": "alert_rules",
+   "columns": {
+    "rule_cells": true
+   },
+   "columns_all_same": true,
+   "prompt_same": true
+  },
+  {
+   "session_id": "session-000116",
+   "enrichment": "alert_rules",
+   "columns": {
+    "rule_cells": true
+   },
+   "columns_all_same": true,
+   "prompt_same": true
+  },
+  {
+   "session_id": "session-000117",
+   "enrichment": "alert_rules",
+   "columns": {
+    "rule_cells": true
+   },
+   "columns_all_same": true,
+   "prompt_same": true
+  },
+  {
+   "session_id": "session-000118",
+   "enrichment": "alert_rules",
+   "columns": {
+    "rule_cells": true
+   },
+   "columns_all_same": true,
+   "prompt_same": true
+  },
+  {
+   "session_id": "session-000119",
+   "enrichment": "alert_rules",
+   "columns": {
+    "rule_cells": true
+   },
+   "columns_all_same": true,
+   "prompt_same": true
+  },
+  {
+   "session_id": "session-000120",
+   "enrichment": "multimodal",
+   "columns": {
+    "sweep_cells": true,
+    "log_cells": true,
+    "call_cells": true
+   },
+   "columns_all_same": true,
+   "prompt_same": true
+  },
+  {
+   "session_id": "session-000121",
+   "enrichment": "alert_rules",
+   "columns": {
+    "rule_cells": true
+   },
+   "columns_all_same": true,
+   "prompt_same": true
+  },
+  {
+   "session_id": "session-000122",
+   "enrichment": "multimodal",
+   "columns": {
+    "sweep_cells": true,
+    "log_cells": true,
+    "call_cells": true
+   },
+   "columns_all_same": true,
+   "prompt_same": true
+  },
+  {
+   "session_id": "session-000123",
+   "enrichment": "multimodal",
+   "columns": {
+    "sweep_cells": true,
+    "log_cells": true,
+    "call_cells": true
+   },
+   "columns_all_same": true,
+   "prompt_same": true
+  },
+  {
+   "session_id": "session-000124",
+   "enrichment": "alert_rules",
+   "columns": {
+    "rule_cells": true
+   },
+   "columns_all_same": true,
+   "prompt_same": true
+  },
+  {
+   "session_id": "session-000125",
+   "enrichment": "multimodal",
+   "columns": {
+    "sweep_cells": true,
+    "log_cells": true,
+    "call_cells": true
+   },
+   "columns_all_same": true,
+   "prompt_same": true
+  },
+  {
+   "session_id": "session-000126",
+   "enrichment": "multimodal",
+   "columns": {
+    "sweep_cells": true,
+    "log_cells": true,
+    "call_cells": true
+   },
+   "columns_all_same": true,
+   "prompt_same": true
+  },
+  {
+   "session_id": "session-000127",
+   "enrichment": "multimodal",
+   "columns": {
+    "sweep_cells": true,
+    "log_cells": true,
+    "call_cells": true
+   },
+   "columns_all_same": true,
+   "prompt_same": true
+  },
+  {
+   "session_id": "session-000128",
+   "enrichment": "multimodal",
+   "columns": {
+    "sweep_cells": true,
+    "log_cells": true,
+    "call_cells": true
+   },
+   "columns_all_same": true,
+   "prompt_same": true
+  },
+  {
+   "session_id": "session-000129",
+   "enrichment": "alert_rules",
+   "columns": {
+    "rule_cells": true
+   },
+   "columns_all_same": true,
+   "prompt_same": true
+  },
+  {
+   "session_id": "session-000130",
+   "enrichment": "multimodal",
+   "columns": {
+    "sweep_cells": true,
+    "log_cells": true,
+    "call_cells": true
+   },
+   "columns_all_same": true,
+   "prompt_same": true
+  },
+  {
+   "session_id": "session-000131",
+   "enrichment": "alert_rules",
+   "columns": {
+    "rule_cells": true
+   },
+   "columns_all_same": true,
+   "prompt_same": true
+  },
+  {
+   "session_id": "session-000132",
+   "enrichment": "alert_rules",
+   "columns": {
+    "rule_cells": true
+   },
+   "columns_all_same": true,
+   "prompt_same": true
+  },
+  {
+   "session_id": "session-000133",
+   "enrichment": "alert_rules",
+   "columns": {
+    "rule_cells": true
+   },
+   "columns_all_same": true,
+   "prompt_same": true
+  },
+  {
+   "session_id": "session-000134",
+   "enrichment": "alert_rules",
+   "columns": {
+    "rule_cells": true
+   },
+   "columns_all_same": true,
+   "prompt_same": true
+  },
+  {
+   "session_id": "session-000135",
+   "enrichment": "multimodal",
+   "columns": {
+    "sweep_cells": true,
+    "log_cells": true,
+    "call_cells": true
+   },
+   "columns_all_same": true,
+   "prompt_same": true
+  },
+  {
+   "session_id": "session-000136",
+   "enrichment": "alert_rules",
+   "columns": {
+    "rule_cells": true
+   },
+   "columns_all_same": true,
+   "prompt_same": true
+  },
+  {
+   "session_id": "session-000137",
+   "enrichment": "alert_rules",
+   "columns": {
+    "rule_cells": true
+   },
+   "columns_all_same": true,
+   "prompt_same": true
+  },
+  {
+   "session_id": "session-000138",
+   "enrichment": "alert_rules",
+   "columns": {
+    "rule_cells": true
+   },
+   "columns_all_same": true,
+   "prompt_same": true
+  },
+  {
+   "session_id": "session-000139",
+   "enrichment": "multimodal",
+   "columns": {
+    "sweep_cells": true,
+    "log_cells": true,
+    "call_cells": true
+   },
+   "columns_all_same": true,
+   "prompt_same": true
+  },
+  {
+   "session_id": "session-000140",
+   "enrichment": "multimodal",
+   "columns": {
+    "sweep_cells": true,
+    "log_cells": true,
+    "call_cells": true
+   },
+   "columns_all_same": true,
+   "prompt_same": true
+  },
+  {
+   "session_id": "session-000141",
+   "enrichment": "multimodal",
+   "columns": {
+    "sweep_cells": true,
+    "log_cells": true,
+    "call_cells": true
+   },
+   "columns_all_same": true,
+   "prompt_same": true
+  },
+  {
+   "session_id": "session-000142",
+   "enrichment": "multimodal",
+   "columns": {
+    "sweep_cells": true,
+    "log_cells": true,
+    "call_cells": true
+   },
+   "columns_all_same": true,
+   "prompt_same": true
+  },
+  {
+   "session_id": "session-000143",
+   "enrichment": "alert_rules",
+   "columns": {
+    "rule_cells": true
+   },
+   "columns_all_same": true,
+   "prompt_same": true
+  },
+  {
+   "session_id": "session-000144",
+   "enrichment": "multimodal",
+   "columns": {
+    "sweep_cells": true,
+    "log_cells": true,
+    "call_cells": true
+   },
+   "columns_all_same": true,
+   "prompt_same": true
+  },
+  {
+   "session_id": "session-000145",
+   "enrichment": "alert_rules",
+   "columns": {
+    "rule_cells": true
+   },
+   "columns_all_same": true,
+   "prompt_same": true
+  },
+  {
+   "session_id": "session-000146",
+   "enrichment": "multimodal",
+   "columns": {
+    "sweep_cells": true,
+    "log_cells": true,
+    "call_cells": true
+   },
+   "columns_all_same": true,
+   "prompt_same": true
+  },
+  {
+   "session_id": "session-000147",
+   "enrichment": "alert_rules",
+   "columns": {
+    "rule_cells": true
+   },
+   "columns_all_same": true,
+   "prompt_same": true
+  },
+  {
+   "session_id": "session-000148",
+   "enrichment": "alert_rules",
+   "columns": {
+    "rule_cells": true
+   },
+   "columns_all_same": true,
+   "prompt_same": true
+  },
+  {
+   "session_id": "session-000149",
+   "enrichment": "alert_rules",
+   "columns": {
+    "rule_cells": true
+   },
+   "columns_all_same": true,
+   "prompt_same": true
+  },
+  {
+   "session_id": "session-000150",
+   "enrichment": "multimodal",
+   "columns": {
+    "sweep_cells": true,
+    "log_cells": true,
+    "call_cells": true
+   },
+   "columns_all_same": true,
+   "prompt_same": true
+  },
+  {
+   "session_id": "session-000151",
+   "enrichment": "alert_rules",
+   "columns": {
+    "rule_cells": true
+   },
+   "columns_all_same": true,
+   "prompt_same": true
+  },
+  {
+   "session_id": "session-000152",
+   "enrichment": "alert_rules",
+   "columns": {
+    "rule_cells": true
+   },
+   "columns_all_same": true,
+   "prompt_same": true
+  },
+  {
+   "session_id": "session-000153",
+   "enrichment": "multimodal",
+   "columns": {
+    "sweep_cells": true,
+    "log_cells": true,
+    "call_cells": true
+   },
+   "columns_all_same": true,
+   "prompt_same": true
+  },
+  {
+   "session_id": "session-000154",
+   "enrichment": "alert_rules",
+   "columns": {
+    "rule_cells": true
+   },
+   "columns_all_same": true,
+   "prompt_same": true
+  },
+  {
+   "session_id": "session-000155",
+   "enrichment": "multimodal",
+   "columns": {
+    "sweep_cells": true,
+    "log_cells": true,
+    "call_cells": true
+   },
+   "columns_all_same": true,
+   "prompt_same": true
+  },
+  {
+   "session_id": "session-000156",
+   "enrichment": "alert_rules",
+   "columns": {
+    "rule_cells": true
+   },
+   "columns_all_same": true,
+   "prompt_same": true
+  },
+  {
+   "session_id": "session-000157",
+   "enrichment": "multimodal",
+   "columns": {
+    "sweep_cells": true,
+    "log_cells": true,
+    "call_cells": true
+   },
+   "columns_all_same": true,
+   "prompt_same": true
+  },
+  {
+   "session_id": "session-000158",
+   "enrichment": "alert_rules",
+   "columns": {
+    "rule_cells": true
+   },
+   "columns_all_same": true,
+   "prompt_same": true
+  },
+  {
+   "session_id": "session-000159",
+   "enrichment": "alert_rules",
+   "columns": {
+    "rule_cells": true
+   },
+   "columns_all_same": true,
+   "prompt_same": true
+  },
+  {
+   "session_id": "session-000160",
+   "enrichment": "alert_rules",
+   "columns": {
+    "rule_cells": true
+   },
+   "columns_all_same": true,
+   "prompt_same": true
+  },
+  {
+   "session_id": "session-000161",
+   "enrichment": "alert_rules",
+   "columns": {
+    "rule_cells": true
+   },
+   "columns_all_same": true,
+   "prompt_same": true
+  },
+  {
+   "session_id": "session-000162",
+   "enrichment": "multimodal",
+   "columns": {
+    "sweep_cells": true,
+    "log_cells": true,
+    "call_cells": true
+   },
+   "columns_all_same": true,
+   "prompt_same": true
+  },
+  {
+   "session_id": "session-000163",
+   "enrichment": "alert_rules",
+   "columns": {
+    "rule_cells": true
+   },
+   "columns_all_same": true,
+   "prompt_same": true
+  },
+  {
+   "session_id": "session-000164",
+   "enrichment": "multimodal",
+   "columns": {
+    "sweep_cells": true,
+    "log_cells": true,
+    "call_cells": true
+   },
+   "columns_all_same": true,
+   "prompt_same": true
+  },
+  {
+   "session_id": "session-000165",
+   "enrichment": "alert_rules",
+   "columns": {
+    "rule_cells": true
+   },
+   "columns_all_same": true,
+   "prompt_same": true
+  },
+  {
+   "session_id": "session-000166",
+   "enrichment": "alert_rules",
+   "columns": {
+    "rule_cells": true
+   },
+   "columns_all_same": true,
+   "prompt_same": true
+  },
+  {
+   "session_id": "session-000167",
+   "enrichment": "alert_rules",
+   "columns": {
+    "rule_cells": true
+   },
+   "columns_all_same": true,
+   "prompt_same": true
+  },
+  {
+   "session_id": "session-000168",
+   "enrichment": "alert_rules",
+   "columns": {
+    "rule_cells": true
+   },
+   "columns_all_same": true,
+   "prompt_same": true
+  },
+  {
+   "session_id": "session-000169",
+   "enrichment": "alert_rules",
+   "columns": {
+    "rule_cells": true
+   },
+   "columns_all_same": true,
+   "prompt_same": true
+  },
+  {
+   "session_id": "session-000170",
+   "enrichment": "alert_rules",
+   "columns": {
+    "rule_cells": true
+   },
+   "columns_all_same": true,
+   "prompt_same": true
+  }
+ ]
+}

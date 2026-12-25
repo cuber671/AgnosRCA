@@ -1,0 +1,929 @@
+# 论文指标登记表（人维护定义；数字由 compute.py --write 生成到 numbers.json，不许手改）。
+#
+# 角色约定：
+#   正式 = 写进论文主结果的方法；参照 = 同配置下用来并排比较的既有结果；对照 = 改动某一项之后的比较对象；
+#   消融 = 去掉某个部件；基线 = 别的方法（统计方法 / LLM 基线 / Active-RCA v1）。
+# runs 里每一项 = <基座>/<方法>/<变体>/<运行名>，运行名就是原始输出目录名；多次运行取均值（逐项平均）。
+# 可用的运行全部列在 INDEX.md（按 基座模型 → 方法 → 变体 排列）。
+# 论文稿里对不上任何冻结运行的行（如实登记；哪天查清并对上了，就从这里删掉）。键 = 表 | 方法 | 基座 | 档。
+schema: delta_rca.paper_results.registry@v1
+ledger_as_of: '2026-12-10'
+entries:
+- key: v8_m3_mm_modelselect_kmax10
+  role: 正式
+  title: 正式方法（v8 合成目录 × MiniMax-M3 × 模型自选补栏 + 判决段方向尾巴，池上限 10）
+  method: fixed-2026-12-12（两段式：模型先看 9 列事实表点名要哪些附加栏，装栏后按判决段与四条判读原则出榜；方法于 2026-12-11 定稿，代码即 2026-12-12 冻结的正式版本〔提示词与定稿时相同，只多一处调用次数的记账修正〕，输入冻结在 delta_rca/ablations/inputs_current.json）
+  runs:
+  - minimax-m3/delta-rca/route-model_select/stage3_m3_synth_v8_multimodal_v9_modelselect_kmax10
+  - minimax-m3/delta-rca/route-model_select/stage3_m3_synth_v8_multimodal_v9_modelselect_kmax10_r2
+  - minimax-m3/delta-rca/route-model_select/stage3_m3_synth_v8_multimodal_v9_modelselect_kmax10_r3
+  - minimax-m3/delta-rca/route-model_select/stage3_m3_synth_v8_multimodal_v9_modelselect_kmax10_r4
+  note: 四跑均值（逐项平均；AC@1 逐跑 120 / 116 / 119 / 114）；每案 2 次调用；四个附加栏的数据面四跑逐字节相同，点哪些栏是模型输出、逐跑可不同；前两跑的逐案记录里 llm_calls 沿用旧口径记 1，后两跑如实记 2
+- key: v8_ds_flash_mm_modelselect_kmax10
+  role: 正式
+  title: 正式方法换基座复验（v8 合成目录 × DeepSeek-V4.1-Flash 不思考 × 同一方法，池上限 10）
+  method: 与 MiniMax-M3 正式项同一套代码与提示词（fixed-2026-12-12），只换底座；第一层提名由 DeepSeek 生成（stage1_ds_tl_onset，2026-12-03），第二层 stage2_ds_synth_v8_kmax10；第三层四跑。输入冻结在 delta_rca/ablations/inputs_ds_current.json
+  runs:
+  - deepseek-v4.1-flash/delta-rca/route-model_select/stage3_ds_synth_v8_multimodal_v9_modelselect_kmax10
+  - deepseek-v4.1-flash/delta-rca/route-model_select/stage3_ds_synth_v8_multimodal_v9_modelselect_kmax10_r2
+  - deepseek-v4.1-flash/delta-rca/route-model_select/stage3_ds_synth_v8_multimodal_v9_modelselect_kmax10_r3
+  - deepseek-v4.1-flash/delta-rca/route-model_select/stage3_ds_synth_v8_multimodal_v9_modelselect_kmax10_r4
+  note: 四跑 AC@1 112 / 113 / 113 / 114；比 MiniMax-M3 四跑均值低 4.25，按案重抽样 95% 区间 −11.2~+2.2（含 0）
+- key: v8_gpt_terra_mm_modelselect_kmax10
+  role: 正式
+  title: 正式方法换基座探路（v8 合成目录 × GPT-5.6-Terra suppress 口径 × 同一方法，池上限 10）
+  method: 与 MiniMax-M3 正式项同一套代码与提示词（fixed-2026-12-12），只换底座；第一层 stage1_gpt56_terra_tl_onset，第二层 stage2_gpt56_synth_v8_kmax10；第三层单跑（用户裁定「就停在单跑」）。注意：中转思考关不干净，每案余约 100~130 思考 token，与其余底座零思考口径不同。输入冻结在 delta_rca/ablations/inputs_gpt56_current.json
+  runs:
+  - gpt-5.6-terra/delta-rca/route-model_select/stage3_gpt56_synth_v8_multimodal_v9_modelselect_kmax10
+  note: 单跑 AC@1 111 / 128 / 135；执行波折（中转余额耗尽两窗口、补跑补齐）见 README 2026-12-12 批次
+- key: v8_qwen_plus_mm_modelselect_kmax10
+  role: 正式
+  title: 正式方法换基座复验（v8 合成目录 × Qwen3.5-Plus 不思考 × 同一方法，池上限 10）
+  method: 与 MiniMax-M3 正式项同一套代码与提示词（fixed-2026-12-12），只换底座；第一层提名由 Qwen3.5-Plus 生成（stage1_qwen_tl_onset），第二层 stage2_qwen_synth_v8_kmax10；第三层四跑。输入冻结在 delta_rca/ablations/inputs_qwen_current.json
+  runs:
+  - qwen3.5-plus/delta-rca/route-model_select/stage3_qwen_synth_v8_multimodal_v9_modelselect_kmax10
+  - qwen3.5-plus/delta-rca/route-model_select/stage3_qwen_synth_v8_multimodal_v9_modelselect_kmax10_r2
+  - qwen3.5-plus/delta-rca/route-model_select/stage3_qwen_synth_v8_multimodal_v9_modelselect_kmax10_r3
+  - qwen3.5-plus/delta-rca/route-model_select/stage3_qwen_synth_v8_multimodal_v9_modelselect_kmax10_r4
+  note: 四跑 AC@1 108 / 104 / 107 / 107；比 MiniMax-M3 四跑均值低 10.75（95% 区间 −18.8~−3.2），比 DeepSeek-V4.1-Flash 低 6.5（区间含 0）
+- key: v8_qwen35flash_mm_modelselect_kmax10
+  role: 正式
+  title: 正式方法换底座探路（v8 合成目录 × Qwen3.5-Flash 不思考 × 同一方法，池上限 10）
+  method: 与 MiniMax-M3 正式项同一套代码与提示词（fixed-2026-12-12），只换底座；第一层 stage1_qwen35flash_tl_onset，第二层 stage2_qwen35flash_synth_v8_kmax10；第三层单跑（远征口径：每底座基线 1 遍 + 四行消融各 1 遍，2026-12-13 用户裁定「用 minimax3.1flash 和 qwen3.5-flash 再跑一遍我方法和消融」）。输入冻结在 delta_rca/ablations/inputs_qwen35flash_current.json
+  runs:
+  - qwen3.5-flash/delta-rca/route-model_select/stage3_qwen35flash_synth_v8_multimodal_v9_modelselect_kmax10
+  note: 单跑 AC@1 110 / 128 / 133，MRR 0.836；比 MiniMax-M3 四跑均值低 7.2，落在预注册单跑预测带内
+- key: v8_m31flash_mm_modelselect_kmax10
+  role: 正式
+  title: 正式方法换底座探路（v8 合成目录 × MiniMax-M3.1-Flash 思考低档 × 同一方法，池上限 10）
+  method: 与 MiniMax-M3 正式项同一套代码与提示词（fixed-2026-12-12），只换底座；第一层 stage1_m31flash_tl_onset，第二层 stage2_m31flash_synth_v8_kmax10；第三层单跑（远征口径同 Qwen3.5-Flash 项）。注意：该底座思考关不掉（禁用→400），用官方 effort low 档，输出计 thinking token，与其余底座零思考口径不同。输入冻结在 delta_rca/ablations/inputs_m31flash_current.json
+  runs:
+  - minimax-m3.1-flash/delta-rca/route-model_select/stage3_m31flash_synth_v8_multimodal_v9_modelselect_kmax10
+  note: 单跑 AC@1 114 / 129 / 132，MRR 0.855；比 MiniMax-M3（不思考）四跑均值低 3.2，落在预注册单跑预测带内
+- key: v8_m3_mm_fixed
+  role: 参照
+  title: 固定后方法（v8 合成目录 × MiniMax-M3 × 分流多模态；正式方法沿革的起点，2026-12-12 起由 v8_m3_mm_modelselect_kmax10 接替为正式）
+  method: fixed-2026-12-10（盲扫按数值认时间；代码即 2026-12-10 固定的版本）
+  runs:
+  - minimax-m3/delta-rca/route-structured_multimodal/stage3_m3_synth_v8_multimodal_v9_llm_valclock
+  - minimax-m3/delta-rca/route-structured_multimodal/stage3_m3_synth_v8_multimodal_v9_llm_valclock_r2
+  note: 两跑均值；模型可见输入两遍逐字符相同（prompt_chars 1,988,099）；无判决段、附加栏由代码规则按有无状态事件决定、池上限 11
+- key: v8_m3_mm_prefix
+  role: 参照
+  title: 同配置、旧的手列时间后缀跳过规则
+  method: pre-fix（盲扫按手列 7 个后缀跳过）
+  runs:
+  - minimax-m3/delta-rca/route-structured_multimodal/stage3_m3_synth_v8_multimodal_v9_llm
+  - minimax-m3/delta-rca/route-structured_multimodal/stage3_m3_synth_v8_multimodal_v9_llm_r2
+  note: 两跑均值；模型可见输入与固定后方法只差 2 案盲扫栏（+9 字符）
+- key: hand_m3_mm
+  role: 参照
+  title: 手写目录 × MiniMax-M3 × 分流多模态
+  method: pre-fix
+  runs:
+  - minimax-m3/delta-rca/route-structured_multimodal/stage3_m3_fulltel_multimodal_v9_llm
+  - minimax-m3/delta-rca/route-structured_multimodal/stage3_m3_fulltel_multimodal_v9_llm_r2
+  note: 两跑均值；手写目录是默认适配器与对照参照
+- key: hand_m3_plain
+  role: 对照
+  title: 手写目录 × MiniMax-M3 × 只给事实表（不分流、不补栏）
+  method: pre-fix
+  runs:
+  - minimax-m3/delta-rca/plain/stage3_m3_fulltel_v9_llm
+  note: 「分流多模态」这块整体的基线
+- key: hand_ds_plain
+  role: 对照
+  title: 手写目录 × DeepSeek × 只给事实表
+  method: pre-fix
+  runs:
+  - deepseek-v4.1-flash/delta-rca/plain/stage3_ds_fulltel_v9_llm
+- key: hand_qwen_plain
+  role: 对照
+  title: 手写目录 × Qwen3.5-Plus × 只给事实表
+  method: pre-fix
+  runs:
+  - qwen3.5-plus/delta-rca/plain/stage3_qwen_fulltel_v9_llm
+- key: ablation_nofacts
+  role: 消融
+  title: 去模型读表判读（零 LLM，直接用上游分数出榜）
+  method: 正式方法去掉第三层的模型判读，其余不变
+  runs:
+  - minimax-m3/delta-rca/ablation-nofacts/ablation_nofacts_ms4_m3
+  note: 确定性计算，不调模型；2026-12-12 按现役冻结清单重算，与此前归档逐案相同（142/142）
+- key: ablation_raw_feed
+  role: 消融
+  title: 去代码测量（原始监控序列直接给模型）
+  method: 第二层完全变体：同一份遥测快照、同一第 1 步候选池，逐点原始序列直喂，均值 / 差值 / 显著性由模型自己算
+  runs:
+  - minimax-m3/delta-rca/ablation-raw_feed/ablation_rawfeed_ms4_m3
+  note: 单跑；首跑 1 案解析失败（按空榜计 AC@1 86），按预注册重试 1 次后通过
+- key: ablation_bare_table
+  role: 消融
+  title: 去判读脚手架（裸表排序）
+  method: 事实表照给，拿掉判决段与四条判读原则，只留一句排名指令；表取自正式运行 r3 的归档点名
+  runs:
+  - minimax-m3/delta-rca/ablation-bare_table/ablation_baretable_ms4_m3
+  - minimax-m3/delta-rca/ablation-bare_table/ablation_bare_table_ms4_m3_r2
+  note: 两跑取均值；每跑对四次正式运行的配对都为负，8 对里 7 对显著，配对精确检验 p = 0.0009~0.090（第一遍对 r4 那对不显著）
+- key: ablation_reread
+  role: 消融
+  title: 带第一遍答案重读
+  method: 第一遍答案与表都取自正式运行 r3，在正式提示词前加一段序言让模型重读一遍
+  runs:
+  - minimax-m3/delta-rca/ablation-reread/ablation_reread_ms4_m3
+  - minimax-m3/delta-rca/ablation-reread/ablation_reread_ms4_m3_r2
+  - minimax-m3/delta-rca/ablation-reread/ablation_reread_ms4_m3_r3
+  note: 三跑取均值（121 / 118 / 115），每案多一次调用；对四跑基线 12 对配对正 7 负 5，无一致增益
+- key: ablation_nofacts_ds
+  role: 消融
+  title: 换基座复验：去模型读表判读
+  method: 同 MiniMax-M3 的同名消融，输入换成 DeepSeek 的候选池；零 LLM 的确定性计算
+  runs:
+  - deepseek-v4.1-flash/delta-rca/ablation-nofacts/ablation_nofacts_ds_ms4
+  note: 对 DeepSeek 四跑 −38 / −39 / −39 / −40，均 p < 0.001
+- key: ablation_raw_feed_ds
+  role: 消融
+  title: 换基座复验：原始序列直喂
+  method: 同 MiniMax-M3 的同名消融，底座换成 DeepSeek-V4.1-Flash
+  runs:
+  - deepseek-v4.1-flash/delta-rca/ablation-raw_feed/ablation_rawfeed_ds_ms4
+  note: 单跑；对 DeepSeek 四跑 −21 / −22 / −22 / −23，均 p ≤ 0.001
+- key: ablation_bare_table_ds
+  role: 消融
+  title: 换基座复验：裸表排序
+  method: 同 MiniMax-M3 的同名消融，表取自 DeepSeek 正式运行 r2 的归档点名
+  runs:
+  - deepseek-v4.1-flash/delta-rca/ablation-bare_table/ablation_bare_table_ds_ms4
+  - deepseek-v4.1-flash/delta-rca/ablation-bare_table/ablation_bare_table_ds_ms4_r2
+  note: 两跑取均值（106 / 106）；对 DeepSeek 四跑 8 对配对全为负，单对检验均不显著（p 0.13~0.29）
+- key: ablation_reread_ds
+  role: 消融
+  title: 换基座复验：带第一遍答案重读
+  method: 第一遍答案与表都取自 DeepSeek 正式运行 r2
+  runs:
+  - deepseek-v4.1-flash/delta-rca/ablation-reread/ablation_reread_ds_ms4
+  - deepseek-v4.1-flash/delta-rca/ablation-reread/ablation_reread_ds_ms4_r2
+  - deepseek-v4.1-flash/delta-rca/ablation-reread/ablation_reread_ds_ms4_r3
+  note: 三跑取均值（112 / 113 / 113），每案多一次调用；对四跑基线 12 对配对正 2 负 5，无增益
+- key: ablation_nofacts_qwen
+  role: 消融
+  title: 换基座复验：去模型读表判读
+  method: 同 MiniMax-M3 的同名消融，输入换成 Qwen3.5-Plus 的候选池；零 LLM 的确定性计算
+  runs:
+  - qwen3.5-plus/delta-rca/ablation-nofacts/ablation_nofacts_qwen_ms4
+  note: 对 Qwen 四跑 −34 / −30 / −33 / −33，均 p < 0.001
+- key: ablation_raw_feed_qwen
+  role: 消融
+  title: 换基座复验：原始序列直喂
+  method: 同 MiniMax-M3 的同名消融，底座换成 Qwen3.5-Plus
+  runs:
+  - qwen3.5-plus/delta-rca/ablation-raw_feed/ablation_rawfeed_qwen_ms4
+  note: 单跑；对 Qwen 四跑 −26 / −22 / −25 / −25，均 p ≤ 0.001；首跑 29 案被端点限流，按预注册降并发补跑 1 次后通过
+- key: ablation_bare_table_qwen
+  role: 消融
+  title: 换基座复验：裸表排序
+  method: 同 MiniMax-M3 的同名消融，表取自 Qwen 正式运行 r3 的归档点名
+  runs:
+  - qwen3.5-plus/delta-rca/ablation-bare_table/ablation_bare_table_qwen_ms4
+  - qwen3.5-plus/delta-rca/ablation-bare_table/ablation_bare_table_qwen_ms4_r2
+  note: 两跑取均值（101 / 106）；对 Qwen 四跑 8 对配对 7 负 1 正，单对检验均不显著（p 0.27~1.0）；首跑 38 案被端点限流，补跑 1 次后通过
+- key: ablation_reread_qwen
+  role: 消融
+  title: 换基座复验：带第一遍答案重读
+  method: 第一遍答案与表都取自 Qwen 正式运行 r3
+  runs:
+  - qwen3.5-plus/delta-rca/ablation-reread/ablation_reread_qwen_ms4
+  - qwen3.5-plus/delta-rca/ablation-reread/ablation_reread_qwen_ms4_r2
+  - qwen3.5-plus/delta-rca/ablation-reread/ablation_reread_qwen_ms4_r3
+  note: 三跑取均值（110 / 113 / 111），每案多一次调用；对四跑基线 12 对配对全部为正（+2~+9；1 对显著〔第二遍重读对第二遍基线 +9，p = 0.022〕，其余 11 对不显著）——方向一致的小幅正增益；首跑 37 案被端点限流，补跑 1 次后通过
+- key: ablation_nofacts_gpt56
+  role: 消融
+  title: 换基座复验：去模型读表判读（GPT）
+  method: 同 MiniMax-M3 的同名消融，输入换成 GPT-5.6-Terra 的候选池；零 LLM 的确定性计算
+  runs:
+  - gpt-5.6-terra/delta-rca/ablation-nofacts/ablation_nofacts_gpt56_ms4
+  note: 对 GPT 单跑基线（111）−37，p < 0.001
+- key: ablation_raw_feed_gpt56
+  role: 消融
+  title: 换基座复验：原始序列直喂（GPT）
+  method: 同 MiniMax-M3 的同名消融，底座换成 GPT-5.6-Terra（中转思考关不干净，suppress 口径）
+  runs:
+  - gpt-5.6-terra/delta-rca/ablation-raw_feed/ablation_rawfeed_gpt56_ms4
+  note: 单跑；−15（p = 0.028）；首跑 30 案被中转余额耗尽拒绝（失败不产生消耗），充值后按预注册补跑 1 次补齐
+- key: ablation_bare_table_gpt56
+  role: 消融
+  title: 换基座复验：裸表排序（GPT）
+  method: 同 MiniMax-M3 的同名消融，表取自 GPT 探路运行的归档点名
+  runs:
+  - gpt-5.6-terra/delta-rca/ablation-bare_table/ablation_bare_table_gpt56_ms4
+  note: 单跑；−21（p < 0.001）；首跑 30 案被中转余额耗尽拒绝，充值后补跑 1 次补齐
+- key: ablation_reread_gpt56
+  role: 消融
+  title: 换基座复验：带第一遍答案重读（GPT）
+  method: 第一遍答案与表都取自 GPT 探路运行
+  runs:
+  - gpt-5.6-terra/delta-rca/ablation-reread/ablation_reread_gpt56_ms4
+  - gpt-5.6-terra/delta-rca/ablation-reread/ablation_reread_gpt56_ms4_r2
+  - gpt-5.6-terra/delta-rca/ablation-reread/ablation_reread_gpt56_ms4_r3
+  note: 三跑取均值（113 / 105 / 111），每案多一次调用；对单跑基线差 −1.33，三跑散布 8 档，无增益（3 对里 1 对显著为负：第二遍重读 −6，p = 0.031）；首跑 27 案被中转余额耗尽拒绝，充值后补跑 1 次补齐
+- key: ablation_nofacts_qwen35flash
+  role: 消融
+  title: 换底座复验：去模型读表判读（Qwen3.5-Flash）
+  method: 同 MiniMax-M3 的同名消融，输入换成 Qwen3.5-Flash 的候选池；零 LLM 的确定性计算
+  runs:
+  - qwen3.5-flash/delta-rca/ablation-nofacts/ablation_nofacts_qwen35flash_ms4
+  note: 对 Qwen3.5-Flash 单跑基线（110）−36（对 6 / 错 42，p < 0.001）
+- key: ablation_raw_feed_qwen35flash
+  role: 消融
+  title: 换底座复验：原始序列直喂（Qwen3.5-Flash）
+  method: 同 MiniMax-M3 的同名消融，底座换成 Qwen3.5-Flash
+  runs:
+  - qwen3.5-flash/delta-rca/ablation-raw_feed/ablation_raw_feed_qwen35flash_ms4
+  note: 单跑；−33（对 9 / 错 42，p < 0.001）；首跑 31 案被端点限流（12 并发），按预注册降并发补跑 1 次后通过
+- key: ablation_bare_table_qwen35flash
+  role: 消融
+  title: 换底座复验：裸表排序（Qwen3.5-Flash）
+  method: 同 MiniMax-M3 的同名消融，表取自 Qwen3.5-Flash 探路运行的归档点名
+  runs:
+  - qwen3.5-flash/delta-rca/ablation-bare_table/ablation_bare_table_qwen35flash_ms4
+  note: 单跑；−9（对 6 / 错 15，p = 0.078，不显著但方向为负，与全部六座一致）；首跑 14 案被端点限流，补跑 1 次后通过
+- key: ablation_reread_qwen35flash
+  role: 消融
+  title: 换底座复验：带第一遍答案重读（Qwen3.5-Flash）
+  method: 第一遍答案与表都取自 Qwen3.5-Flash 探路运行
+  runs:
+  - qwen3.5-flash/delta-rca/ablation-reread/ablation_reread_qwen35flash_ms4
+  note: 单跑；−3（对 2 / 错 5，p = 0.453，方向为负）；首跑 16 案被端点限流，补跑 1 次后通过
+- key: ablation_nofacts_m31flash
+  role: 消融
+  title: 换底座复验：去模型读表判读（MiniMax-M3.1-Flash）
+  method: 同 MiniMax-M3 的同名消融，输入换成 MiniMax-M3.1-Flash 的候选池；零 LLM 的确定性计算
+  runs:
+  - minimax-m3.1-flash/delta-rca/ablation-nofacts/ablation_nofacts_m31flash_ms4
+  note: 对 M3.1-Flash 单跑基线（114）−39（对 11 / 错 50，p < 0.001）
+- key: ablation_raw_feed_m31flash
+  role: 消融
+  title: 换底座复验：原始序列直喂（MiniMax-M3.1-Flash）
+  method: 同 MiniMax-M3 的同名消融，底座换成 MiniMax-M3.1-Flash（思考低档）
+  runs:
+  - minimax-m3.1-flash/delta-rca/ablation-raw_feed/ablation_raw_feed_m31flash_ms4
+  note: 单跑；−19（对 9 / 错 28，p = 0.003）；一次跑成零失败
+- key: ablation_bare_table_m31flash
+  role: 消融
+  title: 换底座复验：裸表排序（MiniMax-M3.1-Flash）
+  method: 同 MiniMax-M3 的同名消融，表取自 M3.1-Flash 探路运行的归档点名
+  runs:
+  - minimax-m3.1-flash/delta-rca/ablation-bare_table/ablation_bare_table_m31flash_ms4
+  note: 单跑；−24（对 8 / 错 32，p < 0.001，显著）；一次跑成零失败
+- key: ablation_reread_m31flash
+  role: 消融
+  title: 换底座复验：带第一遍答案重读（MiniMax-M3.1-Flash）
+  method: 第一遍答案与表都取自 M3.1-Flash 探路运行
+  runs:
+  - minimax-m3.1-flash/delta-rca/ablation-reread/ablation_reread_m31flash_ms4
+  note: 单跑；−6（对 3 / 错 9，p = 0.146，方向为负）；一次跑成零失败
+- key: baseline_ds_zeroshot
+  role: 基线
+  title: zero-shot × DeepSeek-V4.1-Flash（默认档）
+  method: v1 评价协议同一运行（统一尺子重算）
+  runs:
+  - deepseek-v4.1-flash/zeroshot/default/eval-baseline-zeroshot-dsflash-142
+  note: 沿革运行登记（2026-12-13，总表需要；零花费）
+- key: baseline_gpt_zeroshot
+  role: 基线
+  title: zero-shot × GPT-5.6-Terra（suppress 档，与本方法 GPT 口径一致）
+  method: v1 评价协议同一运行（统一尺子重算）
+  runs:
+  - gpt-5.6-terra/zeroshot/suppress/eval-baseline-zeroshot-terra-suppress
+  note: 沿革运行登记（2026-12-13，总表需要；零花费）
+- key: baseline_qwen_zeroshot
+  role: 基线
+  title: zero-shot × Qwen3.5-Plus（默认档）
+  method: v1 评价协议同一运行（统一尺子重算）
+  runs:
+  - qwen3.5-plus/zeroshot/default/eval-baseline-zeroshot-qwen35plus-142
+  note: 沿革运行登记（2026-12-13，总表需要；零花费）
+- key: baseline_qwen_cot
+  role: 基线
+  title: CoT prompting × Qwen3.5-Plus（默认档）
+  method: v1 评价协议同一运行（统一尺子重算）
+  runs:
+  - qwen3.5-plus/cot/default/eval-baseline-cot-qwen35plus-142
+  note: 沿革运行登记（2026-12-13，总表需要；零花费）
+- key: baseline_qwen_react
+  role: 基线
+  title: ReAct × Qwen3.5-Plus（默认档）
+  method: v1 评价协议同一运行（统一尺子重算）
+  runs:
+  - qwen3.5-plus/react/default/eval-baseline-react-qwen35plus-142
+  note: 沿革运行登记（2026-12-13，总表需要；零花费）
+- key: baseline_qwen_mabc
+  role: 基线
+  title: mABC × Qwen3.5-Plus（默认档）
+  method: v1 评价协议同一运行（统一尺子重算）
+  runs:
+  - qwen3.5-plus/mabc/default/eval-baseline-mabc-qwen35plus-142
+  note: 沿革运行登记（2026-12-13，总表需要；零花费）
+- key: baseline_qwen_microrca
+  role: 基线
+  title: MicroRCA-Agent × Qwen3.5-Plus（默认档）
+  method: v1 评价协议同一运行（统一尺子重算）
+  runs:
+  - qwen3.5-plus/microrca-agent/default/eval-baseline-mra-qwen35plus-142
+  note: 沿革运行登记（2026-12-13，总表需要；零花费）
+- key: baseline_qwen_trioxpert
+  role: 基线
+  title: TrioXpert × Qwen3.5-Plus（默认档）
+  method: v1 评价协议同一运行（统一尺子重算）
+  runs:
+  - qwen3.5-plus/trioxpert/default/eval-baseline-trioxpert-qwen35plus-142
+  note: 沿革运行登记（2026-12-13，总表需要；零花费）
+- key: baseline_qwen_fewshot
+  role: 基线
+  title: few-shot × Qwen3.5-Plus（默认档）
+  method: v1 评价协议同一运行（统一尺子重算）
+  runs:
+  - qwen3.5-plus/fewshot/default/eval-baseline-fewshot-qwen35plus-142
+  note: 沿革运行登记（2026-12-13，总表需要；零花费）
+- key: baseline_qwen35flash_zeroshot
+  role: 基线
+  title: zero-shot × Qwen3.5-Flash（默认档，不思考）
+  method: v1 评价协议同一运行（统一尺子重算）
+  runs:
+  - qwen3.5-flash/zeroshot/default/eval-baseline-zeroshot-qwen35flash-142
+  note: 沿革运行登记（2026-12-13，六底座总表需要；零花费）
+- key: baseline_qwen35flash_cot
+  role: 基线
+  title: CoT × Qwen3.5-Flash（默认档，不思考）
+  method: v1 评价协议同一运行（统一尺子重算）
+  runs:
+  - qwen3.5-flash/cot/default/eval-baseline-cot-qwen35flash-142
+  note: 沿革运行登记（2026-12-13，六底座总表需要；零花费）
+- key: baseline_qwen35flash_fewshot
+  role: 基线
+  title: few-shot × Qwen3.5-Flash（默认档，不思考）
+  method: v1 评价协议同一运行（统一尺子重算）
+  runs:
+  - qwen3.5-flash/fewshot/default/eval-baseline-fewshot-qwen35flash-142
+  note: 沿革运行登记（2026-12-13，六底座总表需要；零花费）
+- key: baseline_qwen35flash_react
+  role: 基线
+  title: ReAct × Qwen3.5-Flash（默认档，不思考）
+  method: v1 评价协议同一运行（统一尺子重算）
+  runs:
+  - qwen3.5-flash/react/default/eval-baseline-react-qwen35flash-142
+  note: 沿革运行登记（2026-12-13，六底座总表需要；零花费）
+- key: baseline_qwen35flash_mabc
+  role: 基线
+  title: mABC × Qwen3.5-Flash（默认档，不思考）
+  method: v1 评价协议同一运行（统一尺子重算）
+  runs:
+  - qwen3.5-flash/mabc/default/eval-baseline-mabc-qwen35flash-142
+  note: 沿革运行登记（2026-12-13，六底座总表需要；登记时零花费）；2026-12-14 首遍 108 案没出榜的案补跑后覆盖（每案最多 6 遍、取首次出榜；首遍 9 / 19 / 27），补跑有花费，见 MAIN_RESULTS.md §5.3
+- key: baseline_qwen35flash_microrca_agent
+  role: 基线
+  title: MicroRCA-Agent × Qwen3.5-Flash（默认档，不思考）
+  method: v1 评价协议同一运行（统一尺子重算）
+  runs:
+  - qwen3.5-flash/microrca-agent/default/eval-baseline-mra-qwen35flash-142
+  note: 沿革运行登记（2026-12-13，六底座总表需要；零花费）
+- key: baseline_qwen35flash_trioxpert
+  role: 基线
+  title: TrioXpert × Qwen3.5-Flash（默认档，不思考）
+  method: v1 评价协议同一运行（统一尺子重算）
+  runs:
+  - qwen3.5-flash/trioxpert/default/eval-baseline-trioxpert-qwen35flash-142
+  note: 沿革运行登记（2026-12-13，六底座总表需要；零花费）
+- key: baseline_stat_baro
+  role: 基线
+  title: BARO（统计方法，无底座）
+  method: v1 论文主表同一运行
+  runs:
+  - none/baro/default/eval-baseline-baro-142
+- key: baseline_stat_pyrca
+  role: 基线
+  title: PyRCA（统计方法，无底座）
+  method: v1 论文主表同一运行
+  runs:
+  - none/pyrca/default/eval-baseline-pyrca-142
+- key: baseline_stat_causalrca
+  role: 基线
+  title: CausalRCA（统计方法，无底座）
+  method: v1 论文主表同一运行
+  runs:
+  - none/causalrca/default/eval-baseline-causalrca-142
+- key: baseline_stat_microrank
+  role: 基线
+  title: MicroRank（统计方法，无底座）
+  method: v1 论文主表同一运行
+  runs:
+  - none/microrank/default/eval-baseline-microrank-142
+- key: baseline_stat_easyrca
+  role: 基线
+  title: EasyRCA（统计方法，无底座）
+  method: v1 论文主表同一运行
+  runs:
+  - none/easyrca/default/eval-baseline-easyrca-142
+- key: baseline_stat_tracerca
+  role: 基线
+  title: TraceRCA（统计方法，无底座）
+  method: v1 论文主表同一运行
+  runs:
+  - none/tracerca/default/eval-baseline-tracerca-142
+- key: baseline_stat_nezha
+  role: 基线
+  title: Nezha（统计方法，无底座）
+  method: v1 论文主表同一运行
+  runs:
+  - none/nezha/default/eval-baseline-nezha-142
+- key: baseline_stat_rcd
+  role: 基线
+  title: RCD（统计方法，无底座）
+  method: v1 论文主表同一运行
+  runs:
+  - none/rcd/default/eval-baseline-rcd-142
+- key: baseline_m3_zeroshot
+  role: 基线
+  title: zero-shot × MiniMax-M3（默认档）
+  method: v1 论文主表同一运行
+  runs:
+  - minimax-m3/zeroshot/default/eval-baseline-zeroshot
+- key: baseline_m3_cot
+  role: 基线
+  title: CoT prompting × MiniMax-M3（默认档）
+  method: v1 论文主表同一运行
+  runs:
+  - minimax-m3/cot/default/eval-baseline-cot-142
+- key: baseline_m3_react
+  role: 基线
+  title: ReAct × MiniMax-M3（默认档）
+  method: v1 论文主表同一运行
+  runs:
+  - minimax-m3/react/default/eval-baseline-react-142
+- key: baseline_m3_mabc
+  role: 基线
+  title: mABC × MiniMax-M3（默认档）
+  method: v1 论文主表同一运行
+  runs:
+  - minimax-m3/mabc/default/eval-baseline-mabc-142
+- key: baseline_m3_microrca_agent
+  role: 基线
+  title: MicroRCA-Agent × MiniMax-M3（默认档）
+  method: v1 论文主表同一运行
+  runs:
+  - minimax-m3/microrca-agent/default/eval-baseline-microrca-agent-142
+- key: baseline_m3_trioxpert
+  role: 基线
+  title: TrioXpert × MiniMax-M3（默认档）
+  method: v1 论文主表同一运行
+  runs:
+  - minimax-m3/trioxpert/default/eval-baseline-trioxpert
+- key: baseline_m3_decoprca
+  role: 基线
+  title: DecompRCA × MiniMax-M3（多信号检索 + 一次 LLM 重排；不带系统文档）
+  method: 2026-12-11 按官方代码复现（baselines/decoprca，上游 @80bdc8a）；temperature 0.0、单次
+  runs:
+  - minimax-m3/decoprca/default/eval-baseline-decoprca-142
+  note: 检索阶段不调模型、另算；候选池随榜单冻结（pool_hits = 真因进池的案数）；分解指标（Retrieval@15 / Rerank@k）见该运行的 eval_summary.json
+- key: active_rca_v1_m3
+  role: 基线
+  title: Active-RCA（v1）× MiniMax-M3（EN 载体）
+  method: v1；EN 载体
+  runs:
+  - minimax-m3/active-rca/a2en/eval-ours-m3-a2en-142
+  note: v1 论文主表里除 MiniMax-M3 外三行 Active-RCA 所对应的运行
+- key: active_rca_v1_m3_1_flash
+  role: 基线
+  title: Active-RCA（v1）× MiniMax-M3.1-Flash（EN 载体）
+  method: v1；EN 载体
+  runs:
+  - minimax-m3.1-flash/active-rca/a2en/eval-ours-m31flash-a2en-142
+  note: v1 论文主表里除 MiniMax-M3 外三行 Active-RCA 所对应的运行
+- key: active_rca_v1_dsflash
+  role: 基线
+  title: Active-RCA（v1）× DeepSeek-V4.1-Flash（EN 载体）
+  method: v1；EN 载体
+  runs:
+  - deepseek-v4.1-flash/active-rca/a2en/eval-ours-dsflash-a2en-142
+  note: v1 论文主表里除 MiniMax-M3 外三行 Active-RCA 所对应的运行
+- key: active_rca_v1_terra
+  role: 基线
+  title: Active-RCA（v1）× GPT-5.6-Terra（EN 载体）
+  method: v1；EN 载体
+  runs:
+  - gpt-5.6-terra/active-rca/en2/eval-gpt56terra-en2-142
+  note: v1 论文主表里除 MiniMax-M3 外三行 Active-RCA 所对应的运行
+- key: baseline_m3_1_flash_cot
+  role: 基线
+  title: CoT prompting × MiniMax-M3.1-Flash
+  method: v1 论文主表同一运行
+  runs:
+  - minimax-m3.1-flash/cot/max/eval-baseline-cot-m31fmax-142
+- key: baseline_m3_1_flash_react
+  role: 基线
+  title: ReAct × MiniMax-M3.1-Flash
+  method: v1 论文主表同一运行
+  runs:
+  - minimax-m3.1-flash/react/default/eval-baseline-react-m31f-142
+- key: baseline_m3_1_flash_mabc
+  role: 基线
+  title: mABC × MiniMax-M3.1-Flash
+  method: v1 论文主表同一运行
+  runs:
+  - minimax-m3.1-flash/mabc/default/eval-baseline-mabc-m31flash-142
+- key: baseline_m3_1_flash_microrca_agent
+  role: 基线
+  title: MicroRCA-Agent × MiniMax-M3.1-Flash
+  method: v1 论文主表同一运行
+  runs:
+  - minimax-m3.1-flash/microrca-agent/default/eval-baseline-microrca-agent-m31flash
+- key: baseline_m3_1_flash_trioxpert
+  role: 基线
+  title: TrioXpert × MiniMax-M3.1-Flash
+  method: v1 论文主表同一运行
+  runs:
+  - minimax-m3.1-flash/trioxpert/default/eval-baseline-trioxpert-m31flash-142
+- key: baseline_m3_1_flash_zeroshot_low
+  role: 基线
+  title: zero-shot × MiniMax-M3.1-Flash（思考档：低档）
+  method: v1 评价协议同一运行（统一尺子重算）
+  runs:
+  - minimax-m3.1-flash/zeroshot/low/eval-baseline-zeroshot-m31flow-142
+  note: 六底座总表的 MiniMax-M3.1-Flash 列统一取低档（该底座思考关不掉，低档即最低档；2026-12-13 用户裁定「就用已有的」，不补跑）；同底座默认档运行 72 / 101 / 115 在索引、未登记
+- key: baseline_m3_1_flash_mabc_low
+  role: 基线
+  title: mABC × MiniMax-M3.1-Flash（思考档：低档）
+  method: v1 评价协议同一运行（统一尺子重算）
+  runs:
+  - minimax-m3.1-flash/mabc/low/eval-baseline-mabc-m31flow-142
+  note: 六底座总表取低档（同上）；默认档运行见 baseline_m3_1_flash_mabc（32 / 59 / 67），两种档位都已登记、各归各表；2026-12-14 首遍 61 案没出榜的案补跑后覆盖（每案最多 5 遍、取首次出榜；首遍 28 / 49 / 66），见 MAIN_RESULTS.md §5.3
+- key: baseline_m3_1_flash_microrca_agent_low
+  role: 基线
+  title: MicroRCA-Agent × MiniMax-M3.1-Flash（思考档：低档）
+  method: v1 评价协议同一运行（统一尺子重算）
+  runs:
+  - minimax-m3.1-flash/microrca-agent/low/eval-baseline-microrca-agent-m31flow-142
+  note: 六底座总表取低档（同上）；默认档运行见 baseline_m3_1_flash_microrca_agent（30 / 64 / 93）
+- key: baseline_m3_1_flash_trioxpert_low
+  role: 基线
+  title: TrioXpert × MiniMax-M3.1-Flash（思考档：低档）
+  method: v1 评价协议同一运行（统一尺子重算）
+  runs:
+  - minimax-m3.1-flash/trioxpert/low/eval-baseline-trioxpert-m31flow-142
+  note: 六底座总表取低档（同上）；该运行无官方汇总可对账（按逐案记录重算 55 / 85 / 103）；默认档运行见 baseline_m3_1_flash_trioxpert（57 / 88 / 108）
+- key: baseline_dsflash_cot
+  role: 基线
+  title: CoT prompting × DeepSeek-V4.1-Flash
+  method: v1 论文主表同一运行
+  runs:
+  - deepseek-v4.1-flash/cot/default/eval-baseline-cot-dsflash-142
+- key: baseline_dsflash_react
+  role: 基线
+  title: ReAct × DeepSeek-V4.1-Flash
+  method: v1 论文主表同一运行
+  runs:
+  - deepseek-v4.1-flash/react/default/eval-baseline-react-dsflash-142
+- key: baseline_dsflash_mabc
+  role: 基线
+  title: mABC × DeepSeek-V4.1-Flash
+  method: v1 论文主表同一运行
+  runs:
+  - deepseek-v4.1-flash/mabc/default/eval-baseline-mabc-dsflash-142
+- key: baseline_dsflash_microrca_agent
+  role: 基线
+  title: MicroRCA-Agent × DeepSeek-V4.1-Flash
+  method: v1 论文主表同一运行
+  runs:
+  - deepseek-v4.1-flash/microrca-agent/default/eval-baseline-microrca-agent-dsflash-142
+- key: baseline_dsflash_trioxpert
+  role: 基线
+  title: TrioXpert × DeepSeek-V4.1-Flash
+  method: v1 论文主表同一运行
+  runs:
+  - deepseek-v4.1-flash/trioxpert/default/eval-baseline-trioxpert-dsflash-142
+- key: baseline_dsflash_decoprca
+  role: 基线
+  title: DecompRCA × DeepSeek-V4.1-Flash（多信号检索 + 一次 LLM 重排；不带系统文档）
+  method: 2026-12-11 按官方代码复现（baselines/decoprca，上游 @80bdc8a）；deepseek-flash，temperature 0.0、单次
+  runs:
+  - deepseek-v4.1-flash/decoprca/default/eval-baseline-decoprca-dsflash-142
+  note: 检索阶段与 MiniMax-M3 那次是同一份产物（不重算）；分解指标见该运行的 eval_summary.json
+- key: baseline_qwen35flash_decoprca
+  role: 基线
+  title: DecompRCA × Qwen3.5-Flash（多信号检索 + 一次 LLM 重排；不带系统文档）
+  method: 2026-12-13 同一复现（baselines/decoprca，上游 @80bdc8a）；qwen3.5-flash-2026-02-23 关思考，temperature 0.0、单次
+  runs:
+  - qwen3.5-flash/decoprca/default/eval-baseline-decoprca-qwen35flash-142
+  note: 检索阶段复用 MiniMax-M3 那次的产物（零 LLM、与底座无关，不重算）；142 案一次成功、零解析回退；0.113M in / 0.066M out
+- key: baseline_m31flash_decoprca
+  role: 基线
+  title: DecompRCA × MiniMax-M3.1-Flash（思考低档；多信号检索 + 一次 LLM 重排；不带系统文档）
+  method: 2026-12-13 同一复现；MiniMax-M3.1-Flash，effort=low（该型号思考关不掉，disabled→400，low 为官方最低档；为此给 baselines/decoprca/decoprca_llm 加了官方思考档透传并更新请求体测试锁），temperature 0.0、单次
+  runs:
+  - minimax-m3.1-flash/decoprca/low/eval-baseline-decoprca-m31flash-low-142
+  note: 检索阶段复用 MiniMax-M3 那次的产物；142 案一次成功、零解析回退；0.090M in / 0.130M out（思考计入输出）；口径与其余底座的关思考不同，已在 note 与总表注记
+- key: baseline_qwen35plus_decoprca
+  role: 基线
+  title: DecompRCA × Qwen3.5-Plus（多信号检索 + 一次 LLM 重排；不带系统文档）
+  method: 2026-12-11 按官方代码复现（baselines/decoprca，上游 @80bdc8a）；qwen3.5-plus-2026-02-15，temperature 0.0、单次
+  runs:
+  - qwen3.5-plus/decoprca/default/eval-baseline-decoprca-qwen35plus-142
+  note: 检索阶段与 MiniMax-M3 那次是同一份产物（不重算）；2 案输出撞原文的 4096 上限、解析失败，按上游规则回退成检索顺序；分解指标见该运行的 eval_summary.json
+- key: baseline_terra_cot
+  role: 基线
+  title: CoT prompting × GPT-5.6-Terra
+  method: v1 论文主表同一运行
+  runs:
+  - gpt-5.6-terra/cot/suppress/eval-baseline-cot-terra-suppress
+- key: baseline_terra_react
+  role: 基线
+  title: ReAct × GPT-5.6-Terra
+  method: v1 论文主表同一运行
+  runs:
+  - gpt-5.6-terra/react/suppress/eval-baseline-react-terra-suppress
+- key: baseline_terra_mabc
+  role: 基线
+  title: mABC × GPT-5.6-Terra
+  method: v1 论文主表同一运行
+  runs:
+  - gpt-5.6-terra/mabc/suppress-3/eval-baseline-mabc-terra-suppress3
+- key: baseline_terra_microrca_agent
+  role: 基线
+  title: MicroRCA-Agent × GPT-5.6-Terra
+  method: v1 论文主表同一运行
+  runs:
+  - gpt-5.6-terra/microrca-agent/default/eval-baseline-microrca-agent-terra-142
+- key: baseline_terra_trioxpert
+  role: 基线
+  title: TrioXpert × GPT-5.6-Terra
+  method: v1 论文主表同一运行
+  runs:
+  - gpt-5.6-terra/trioxpert/default/eval-baseline-trioxpert-terra-142
+- key: baseline_terra_decoprca
+  role: 基线
+  title: DecompRCA × GPT-5.6-Terra（多信号检索 + 一次 LLM 重排；不带系统文档；思考压到渠道最低档）
+  method: 2026-12-11 按官方代码复现（baselines/decoprca，上游 @80bdc8a）；temperature 0.0、单次；GPT 关不掉思考，用 suppress
+  runs:
+  - gpt-5.6-terra/decoprca/suppress/eval-baseline-decoprca-terra-suppress
+  - gpt-5.6-terra/decoprca/suppress-2/eval-baseline-decoprca-terra-suppress2-142
+  note: 两跑取均值（50 / 53），零解析回退；第二遍 2026-12-13 中转恢复后运行，0.09M in / 0.09M out
+  note: 检索阶段与 MiniMax-M3 那次是同一份产物（不重算）；分解指标见该运行的 eval_summary.json
+- key: think_m3_fewshot_low
+  role: 基线
+  title: few-shot × MiniMax-M3（思考档：低档）
+  method: v1 论文思考档表同一运行
+  runs:
+  - minimax-m3/fewshot/off/eval-baseline-fewshot-m3off-142
+  note: 表里一行是「低档 → 高档」两个数，这里各记一条
+- key: think_m3_fewshot_high
+  role: 基线
+  title: few-shot × MiniMax-M3（思考档：高档）
+  method: v1 论文思考档表同一运行
+  runs:
+  - minimax-m3/fewshot/on/eval-baseline-fewshot-m3on-142
+  note: 表里一行是「低档 → 高档」两个数，这里各记一条
+- key: think_m3_cot_low
+  role: 基线
+  title: CoT prompting × MiniMax-M3（思考档：低档）
+  method: v1 论文思考档表同一运行
+  runs:
+  - minimax-m3/cot/default/eval-baseline-cot-142
+  note: 表里一行是「低档 → 高档」两个数，这里各记一条
+- key: think_m3_cot_high
+  role: 基线
+  title: CoT prompting × MiniMax-M3（思考档：高档）
+  method: v1 论文思考档表同一运行
+  runs:
+  - minimax-m3/cot/on/eval-baseline-cot-m3think-142
+  note: 表里一行是「低档 → 高档」两个数，这里各记一条
+- key: think_m3_react_low
+  role: 基线
+  title: ReAct × MiniMax-M3（思考档：低档）
+  method: v1 论文思考档表同一运行
+  runs:
+  - minimax-m3/react/default/eval-baseline-react-142
+  note: 表里一行是「低档 → 高档」两个数，这里各记一条
+- key: think_m3_react_high
+  role: 基线
+  title: ReAct × MiniMax-M3（思考档：高档）
+  method: v1 论文思考档表同一运行
+  runs:
+  - minimax-m3/react/on/eval-baseline-react-m3think-142
+  note: 表里一行是「低档 → 高档」两个数，这里各记一条
+- key: think_m3_1_flash_fewshot_low
+  role: 基线
+  title: few-shot × MiniMax-M3.1-Flash（思考档：低档）
+  method: v1 论文思考档表同一运行
+  runs:
+  - minimax-m3.1-flash/fewshot/low/eval-baseline-fewshot-m31flow-142
+  note: 表里一行是「低档 → 高档」两个数，这里各记一条
+- key: think_m3_1_flash_fewshot_high
+  role: 基线
+  title: few-shot × MiniMax-M3.1-Flash（思考档：高档）
+  method: v1 论文思考档表同一运行
+  runs:
+  - minimax-m3.1-flash/fewshot/max/eval-baseline-fewshot-m31fmax-142
+  note: 表里一行是「低档 → 高档」两个数，这里各记一条
+- key: think_m3_1_flash_cot_low
+  role: 基线
+  title: CoT prompting × MiniMax-M3.1-Flash（思考档：低档）
+  method: v1 论文思考档表同一运行
+  runs:
+  - minimax-m3.1-flash/cot/low/eval-baseline-cot-m31flow-142
+  note: 表里一行是「低档 → 高档」两个数，这里各记一条
+- key: think_m3_1_flash_cot_high
+  role: 基线
+  title: CoT prompting × MiniMax-M3.1-Flash（思考档：高档）
+  method: v1 论文思考档表同一运行
+  runs:
+  - minimax-m3.1-flash/cot/max/eval-baseline-cot-m31fmax-142
+  note: 表里一行是「低档 → 高档」两个数，这里各记一条
+- key: think_m3_1_flash_react_low
+  role: 基线
+  title: ReAct × MiniMax-M3.1-Flash（思考档：低档）
+  method: v1 论文思考档表同一运行
+  runs:
+  - minimax-m3.1-flash/react/low/eval-baseline-react-m31flow-142
+  note: 表里一行是「低档 → 高档」两个数，这里各记一条
+- key: think_m3_1_flash_react_high
+  role: 基线
+  title: ReAct × MiniMax-M3.1-Flash（思考档：高档）
+  method: v1 论文思考档表同一运行
+  runs:
+  - minimax-m3.1-flash/react/default/eval-baseline-react-m31f-142
+  note: 表里一行是「低档 → 高档」两个数，这里各记一条
+- key: think_dsflash_fewshot_low
+  role: 基线
+  title: few-shot × DeepSeek-V4.1-Flash（思考档：低档）
+  method: v1 论文思考档表同一运行
+  runs:
+  - deepseek-v4.1-flash/fewshot/default/eval-baseline-fewshot-dsflash-142
+  note: 表里一行是「低档 → 高档」两个数，这里各记一条
+- key: think_dsflash_fewshot_high
+  role: 基线
+  title: few-shot × DeepSeek-V4.1-Flash（思考档：高档）
+  method: v1 论文思考档表同一运行
+  runs:
+  - deepseek-v4.1-flash/fewshot/on/eval-baseline-fewshot-dsflash-think-142
+  note: 表里一行是「低档 → 高档」两个数，这里各记一条
+- key: think_dsflash_cot_low
+  role: 基线
+  title: CoT prompting × DeepSeek-V4.1-Flash（思考档：低档）
+  method: v1 论文思考档表同一运行
+  runs:
+  - deepseek-v4.1-flash/cot/default/eval-baseline-cot-dsflash-142
+  note: 表里一行是「低档 → 高档」两个数，这里各记一条
+- key: think_dsflash_cot_high
+  role: 基线
+  title: CoT prompting × DeepSeek-V4.1-Flash（思考档：高档）
+  method: v1 论文思考档表同一运行
+  runs:
+  - deepseek-v4.1-flash/cot/on/eval-baseline-cot-dsflash-think-142
+  note: 表里一行是「低档 → 高档」两个数，这里各记一条
+- key: think_dsflash_react_low
+  role: 基线
+  title: ReAct × DeepSeek-V4.1-Flash（思考档：低档）
+  method: v1 论文思考档表同一运行
+  runs:
+  - deepseek-v4.1-flash/react/default/eval-baseline-react-dsflash-142
+  note: 表里一行是「低档 → 高档」两个数，这里各记一条
+- key: think_dsflash_react_high
+  role: 基线
+  title: ReAct × DeepSeek-V4.1-Flash（思考档：高档）
+  method: v1 论文思考档表同一运行
+  runs:
+  - deepseek-v4.1-flash/react/on/eval-baseline-react-dsflash-think-142
+  note: 表里一行是「低档 → 高档」两个数，这里各记一条
+- key: think_terra_fewshot_low
+  role: 基线
+  title: few-shot × GPT-5.6-Terra（思考档：低档）
+  method: v1 论文思考档表同一运行
+  runs:
+  - gpt-5.6-terra/fewshot/suppress/eval-baseline-fewshot-terra-suppress
+  note: 表里一行是「低档 → 高档」两个数，这里各记一条
+- key: think_terra_fewshot_high
+  role: 基线
+  title: few-shot × GPT-5.6-Terra（思考档：高档）
+  method: v1 论文思考档表同一运行
+  runs:
+  - gpt-5.6-terra/fewshot/default/eval-baseline-fewshot-terra
+  note: 表里一行是「低档 → 高档」两个数，这里各记一条
+- key: think_terra_cot_low
+  role: 基线
+  title: CoT prompting × GPT-5.6-Terra（思考档：低档）
+  method: v1 论文思考档表同一运行
+  runs:
+  - gpt-5.6-terra/cot/suppress/eval-baseline-cot-terra-suppress
+  note: 表里一行是「低档 → 高档」两个数，这里各记一条
+- key: think_terra_cot_high
+  role: 基线
+  title: CoT prompting × GPT-5.6-Terra（思考档：高档）
+  method: v1 论文思考档表同一运行
+  runs:
+  - gpt-5.6-terra/cot/default/eval-baseline-cot-terra
+  note: 表里一行是「低档 → 高档」两个数，这里各记一条
+- key: think_terra_react_low
+  role: 基线
+  title: ReAct × GPT-5.6-Terra（思考档：低档）
+  method: v1 论文思考档表同一运行
+  runs:
+  - gpt-5.6-terra/react/suppress/eval-baseline-react-terra-suppress
+  note: 表里一行是「低档 → 高档」两个数，这里各记一条
+- key: think_terra_react_high
+  role: 基线
+  title: ReAct × GPT-5.6-Terra（思考档：高档）
+  method: v1 论文思考档表同一运行
+  runs:
+  - gpt-5.6-terra/react/default/eval-baseline-react-terra
+  note: 表里一行是「低档 → 高档」两个数，这里各记一条
+- key: think_qwen35plus_fewshot_high
+  role: 基线
+  title: few-shot × Qwen3.5-Plus（思考档：高档）
+  method: v1 评价协议同一运行（统一尺子重算）；2026-12-13 跑批，effort=on（开思考），模型号与默认档相同；输出上限沿用默认的 16384（跑批报告）
+  runs:
+  - qwen3.5-plus/fewshot/on/eval-baseline-fewshot-qwen35plus-think-142
+  note: 低档 = 默认档（不思考），即登记项 baseline_qwen_fewshot
+- key: think_qwen35plus_cot_high
+  role: 基线
+  title: CoT prompting × Qwen3.5-Plus（思考档：高档）
+  method: v1 评价协议同一运行（统一尺子重算）
+  runs:
+  - qwen3.5-plus/cot/on/eval-baseline-cot-qwen35plus-think-142
+  note: 低档 = 默认档（不思考），即登记项 baseline_qwen_cot；此前已在索引里、未登记，2026-12-13 为补齐 Qwen 思考档一并登记
+- key: think_qwen35plus_react_high
+  role: 基线
+  title: ReAct × Qwen3.5-Plus（思考档：高档）
+  method: v1 评价协议同一运行（统一尺子重算）；2026-12-13 跑批，effort=on（开思考），模型号与默认档相同；输出上限沿用默认的 16384（跑批报告）
+  runs:
+  - qwen3.5-plus/react/on/eval-baseline-react-qwen35plus-think-142
+  note: 低档 = 默认档（不思考），即登记项 baseline_qwen_react
+- key: think_qwen35flash_fewshot_high
+  role: 基线
+  title: few-shot × Qwen3.5-Flash（思考档：高档）
+  method: v1 评价协议同一运行（统一尺子重算）；2026-12-13 跑批，effort=on（开思考），模型号与默认档相同；输出上限沿用默认的 16384（跑批报告）
+  runs:
+  - qwen3.5-flash/fewshot/on/eval-baseline-fewshot-qwen35flash-think-142
+  note: 低档 = 默认档（不思考），即登记项 baseline_qwen35flash_fewshot
+- key: think_qwen35flash_cot_high
+  role: 基线
+  title: CoT prompting × Qwen3.5-Flash（思考档：高档）
+  method: v1 评价协议同一运行（统一尺子重算）
+  runs:
+  - qwen3.5-flash/cot/on/eval-baseline-cot-qwen35flash-think-142
+  note: 低档 = 默认档（不思考），即登记项 baseline_qwen35flash_cot；此前已在索引里、未登记，2026-12-13 为补齐 Qwen 思考档一并登记
+- key: think_qwen35flash_react_high
+  role: 基线
+  title: ReAct × Qwen3.5-Flash（思考档：高档）
+  method: v1 评价协议同一运行（统一尺子重算）；2026-12-13 跑批，effort=on（开思考），模型号与默认档相同；输出上限沿用默认的 16384（跑批报告）
+  runs:
+  - qwen3.5-flash/react/on/eval-baseline-react-qwen35flash-think-142
+  note: 低档 = 默认档（不思考），即登记项 baseline_qwen35flash_react
+- key: think_m3_zeroshot_high
+  role: 基线
+  title: zero-shot × MiniMax-M3（思考档：高档）
+  method: v1 评价协议同一运行（统一尺子重算）
+  runs:
+  - minimax-m3/zeroshot/on/eval-baseline-zeroshot-m3think-142
+  note: 低档 = 默认档（不思考），即登记项 baseline_m3_zeroshot；此前已在索引里、未登记，2026-12-13 为补齐思考档（RQ3）一并登记
+- key: think_m3_1_flash_zeroshot_high
+  role: 基线
+  title: zero-shot × MiniMax-M3.1-Flash（思考档：高档 = 厂商默认档）
+  method: v1 评价协议同一运行（统一尺子重算）
+  runs:
+  - minimax-m3.1-flash/zeroshot/default/eval-baseline-zeroshot-m31f-142
+  note: 低档 = 厂商低档，即登记项 baseline_m3_1_flash_zeroshot_low（该底座思考关不掉）；同配置第 2 遍 77 / 102 / 117 在索引、未登记，思考档一律取第 1 遍
+- key: think_dsflash_zeroshot_high
+  role: 基线
+  title: zero-shot × DeepSeek-V4.1-Flash（思考档：高档）
+  method: v1 评价协议同一运行（统一尺子重算）
+  runs:
+  - deepseek-v4.1-flash/zeroshot/on/eval-baseline-zeroshot-dsflash-think-142
+  note: 低档 = 默认档（不思考），即登记项 baseline_ds_zeroshot；此前已在索引里、未登记，2026-12-13 为补齐思考档（RQ3）一并登记
+- key: think_qwen35plus_zeroshot_high
+  role: 基线
+  title: zero-shot × Qwen3.5-Plus（思考档：高档）
+  method: v1 评价协议同一运行（统一尺子重算）
+  runs:
+  - qwen3.5-plus/zeroshot/on/eval-baseline-zeroshot-qwen35plus-think-142
+  note: 低档 = 默认档（不思考），即登记项 baseline_qwen_zeroshot；此前已在索引里、未登记，2026-12-13 为补齐思考档（RQ3）一并登记
+- key: think_qwen35flash_zeroshot_high
+  role: 基线
+  title: zero-shot × Qwen3.5-Flash（思考档：高档）
+  method: v1 评价协议同一运行（统一尺子重算）
+  runs:
+  - qwen3.5-flash/zeroshot/on/eval-baseline-zeroshot-qwen35flash-think-142
+  note: 低档 = 默认档（不思考），即登记项 baseline_qwen35flash_zeroshot；此前已在索引里、未登记，2026-12-13 为补齐思考档（RQ3）一并登记
+- key: think_terra_zeroshot_high
+  role: 基线
+  title: zero-shot × GPT-5.6-Terra（思考档：高档 = 厂商默认档）
+  method: v1 评价协议同一运行（统一尺子重算）
+  runs:
+  - gpt-5.6-terra/zeroshot/default/eval-baseline-zeroshot-terra
+  note: 低档 = 压到渠道最低档，即登记项 baseline_gpt_zeroshot；此前已在索引里、未登记，2026-12-13 为补齐思考档（RQ3）一并登记
+paper_gaps:
+- table: tab:main-results
+  method: active-rca
+  backbone: minimax-m3
+  level: ''
+  note: 论文稿写 51.4 / 80.3 / 90.1 / 0.665；现存运行里没有一次对得上。已查过的候选：eval-ours-m3-a2en-142（52.1 / 81.0 / 90.8 / 0.672； 11-25 首跑是 56.3 / 83.1 / 90.1 / 0.697，其中 38 案因缺口开关漏开、12-02 重跑后变了）；eval-ours-m3-a2en-gapon-tdy-142
+    （52.1 / 81.0 / 90.8 / 0.669）；paper_final_142/minimax-m3/active-rca 实为 gapoff 变体（57.0 / 81.7 / 90.8 / 0.700）； 对它做三态折叠重放的五个口径也都不对。论文数字的出处待查，查清前这一行不能引用。

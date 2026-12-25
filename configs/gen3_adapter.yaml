@@ -1,0 +1,871 @@
+# gen3 外部系统接入适配器（delta_rca；与核心算法完全物理隔离）
+# 换用其他微服务系统时只需新增/替换本 YAML，不修改任何 Python 算法源码。
+# v2（批 delta-runtime-catalog）：指标目录自带类别表 metric_groups 与逐条说明（group / desc），v1 目录不再受理。
+schema: delta_rca.adapter@v2
+system_name: gen3-supply-chain-finance
+inventory_path: configs/inventories/gen3-supply-chain-finance.yaml
+
+# 告警包字段映射（第一层读告警只认这里的语义位，不认具体字段名；换告警格式只改本段）
+# 路径用点分写法，段尾 [] 表示列表逐元素下钻；服务名可能出现在多处，全部取并后按清单过滤
+alerts:
+  bundle_suffix: ".alert-bundle.json"       # 逐案告警包文件名后缀：<session><suffix>
+  alerts_field: "alerts"                    # 告警包里的告警列表
+  window_start_field: "observation_window.start"
+  service_fields: ["labels.service", "entities[].service", "entities[].name", "entities[].entity", "entities[]"]
+  name_prefix: "service-"                   # 服务名前缀归一（只去一层）
+  rule_field: "rule_id"
+  fired_at_field: "fired_at"                # 必填：缺失即报错
+  resolved_at_field: "resolved_at"
+  severity_field: "severity"
+  severity_rank: {critical: 3, warning: 2, info: 1}   # 级别高低（取最高级别那条展示）
+  observed_value_field: "signal.observed_value"
+  operator_field: "signal.operator"
+  threshold_field: "signal.threshold"
+  unit_field: "signal.unit"
+  layer_field: "layer"                      # 以下两项只在 --rich-rows 时读取
+  signal_name_field: "signal.signal_name"
+
+prometheus:
+  default_endpoint: http://localhost:19090
+  pod_info_query: 'kube_pod_info{namespace="supply-chain-finance"}'
+  job_aliases:
+    coredns: cluster-dns
+    node-exporter: "172.18.0.2:9100"
+    redis-exporter: redis
+
+elasticsearch:
+  logs_index: "fisco-logs-otlp-*"
+  traces_index: "fisco-traces-*"
+  # 采集管线字段与单位映射（不同 OTel 导出器/后端只需改此处，不改核心算法源码）
+  schema:
+    duration_divisor_to_ms: 1000.0
+    error_trace_status: 2
+    service_field: "Resource.service.name.keyword"
+    span_name_field: "Name.keyword"
+    span_kind_field: "Kind.keyword"
+    client_kind_value: "SPAN_KIND_CLIENT"
+    peer_address_fields:
+      - "Attributes.server.address.keyword"
+      - "Attributes.network.peer.address.keyword"
+    target_service_field: "Attributes.targetService.keyword"
+    db_system_field: "Attributes.db.system.keyword"
+    trace_error_fields:
+      http_status: "Attributes.http.response.status_code"
+      error_type: "Attributes.otel_error_type.keyword"
+      exception_type: "Attributes.exception_type.keyword"
+    log_error_attrs:
+      - "exception_type"
+      - "error_type"
+      - "error_code"
+      - "revert_reason"
+    log_http_status_attr: "http_status"
+    log_target_attr: "targetService"
+  # 平台依赖跨度描述（用于提取无独立 OTel 进程的平台组件依赖边与错误面）
+  dep_traces:
+    - service: fisco-bcos
+      match_type: span_prefix
+      value: "bc.contract."
+    - service: mysql
+      match_type: db_system
+      value: "mysql"
+    - service: redis
+      match_type: db_system
+      value: "redis"
+  # 组件别名声明：别的服务的日志提到下面这个组件时，会用哪些词称呼它。组件自己在两个窗口里都没有日志时，
+  # 第三层拿这些词到调用方的日志里找提到它的行（表里标 in callers:）。
+  # 键名 platform_log_stems 是历史名字，不改：v8 合成目录文件里原样带着它，改名会动到已冻结的文件。
+  # 出处：没有逐词的成文记录——这张表随 2026-12-03 的基线提交入库；v1 代码里有相近的词
+  # （src/active_rca/intake/hints.py 的 hikari、scripts/run_planner_probe_a2v2.py 的 UnknownHostException），
+  # 没有证据表明是照搬。记录见 README「按第 0 步的标准复查其他层」A3。
+  platform_log_stems:
+    mysql: [mysql, jdbc, sql, hikari, database, db]
+    redis: [redis, lettuce, jedis, cache]
+    fisco-bcos: [fisco, bcos, chain, contract, blockchain, consensus, rpc]
+    cluster-dns: [dns, unknownhost, resolve]
+    nacos: [nacos, naming, registry, discovery]
+
+# 通用指标目录：只声明 PromQL、归属模式、层阶、单位、物理原型（profile）、类别（group）与一句话说明（desc）
+# 判读口径（显著性 z、相对下限、最少点数）单源在 delta_rca/policy.py，对全部信号一视同仁；
+# 物理原型只带布尔型语义开关（如 bool_up 的「健康量表归零」），目录里没有任何判读门槛。
+#   bool_up      : 常态为正的健康量表，故障窗触 0 即 ZERO_DIP（clean_base=true 要求基线全活）
+#   bool_flag    : 常态=0 的布尔标记
+#   ratio_err    : [0,1] 无量纲错误率 / 丢包率
+#   ratio_res    : [0,1] 无量纲资源占比
+#   latency      : 耗时类
+#   rate_count   : 速率 / 计数类
+#   gauge_drop   : 只关注相对下降的常态非零量表
+# 可选 tag：给信号挂通用语义标签（如 restart），算法层只认标签、不认指标名。
+#
+# 类别表 metric_groups：每个类别回答一个关于候选服务的问题。第二层把目录里每条信号都按双窗取数；
+# 不带 on_demand 的进「只摆事实」表，带 on_demand 的只留在遥测缓存里。第三层要向模型交代「还能补查什么」时，
+# 直接按类别列出这里的 signal + desc，不在代码里另写菜单。
+# 所以每条信号都必须写 group 与 desc（加载时缺了即报错），desc 须纯 ASCII（英文载体）。
+#
+# 归属：owner_mode=application 取 application 标签。nacos 上报的 JVM / 进程 / Tomcat 指标不带 application 标签，
+# 但所有抓取目标都带 K8s service 标签，这几族的 PromQL 用 label_replace 把 service 复制成 application（纯查询改写）。
+metric_groups:
+  http_server: "Are the requests this service receives failing or slowing down?"
+  scrape: "Does this target answer its metrics scrape at all?"
+  container: "What is the state of the service's container (CPU, memory, disk space, network drops)?"
+  pod: "Is the service's pod staying up and ready, or restarting?"
+  jvm_memory: "Is the service's own JVM short of memory or stopping for garbage collection?"
+  jvm_threads: "What is happening to the threads of the service's own JVM?"
+  process: "What is the state of the service's own process (uptime, CPU usage, open files)?"
+  worker_pools: "Are the service's own worker threads all busy with work piling up?"
+  db_pool: "Is the service waiting for a database connection out of its own pool?"
+  circuit_breaker: "Has this service's own circuit breaker opened and started rejecting calls?"
+  feign_client: "How do this service's outbound service calls look from its own HTTP client?"
+  mysql: "Is the MySQL server itself down, busy or locking?"
+  redis: "Is the Redis server itself slow, crowded, or short of memory?"
+  nacos: "Is the registry itself losing subscribers or instances?"
+  cluster_dns: "Is cluster DNS failing or slowing down?"
+  blockchain: "Is the blockchain platform rejecting or slowing transactions?"
+  otel_collector: "Is the telemetry pipeline itself refusing, queueing or dropping data?"
+  node: "Is the host node itself unhealthy?"
+
+metrics:
+  # ---- 通用业务 / 服务健康面 ----
+  - signal: http_error_rate
+    expr: 'sum by (application) (rate(http_server_requests_seconds_count{outcome!="SUCCESS"}[1m])) / clamp_min(sum by (application) (rate(http_server_requests_seconds_count[1m])), 0.001)'
+    owner_mode: application
+    tier: primary
+    unit: ratio
+    profile: ratio_err
+    group: http_server
+    desc: "share of this service's own HTTP responses that are not successes"
+
+  - signal: http_latency_p95
+    expr: 'histogram_quantile(0.95, sum by (le, application) (rate(http_server_requests_seconds_bucket[2m])))'
+    owner_mode: application
+    tier: primary
+    unit: s
+    profile: latency
+    group: http_server
+    desc: "95th-percentile latency of the requests this service receives"
+
+  - signal: http_request_rate
+    expr: 'sum by (application) (rate(http_server_requests_seconds_count[1m]))'
+    owner_mode: application
+    tier: context
+    unit: rps
+    profile: rate_count
+    group: http_server
+    desc: "request rate this service receives"
+  - signal: up_status
+    expr: 'max by (job) (up{namespace="supply-chain-finance"})'
+    owner_mode: job
+    tier: primary
+    unit: bool
+    profile: bool_up
+    clean_base: true
+    group: scrape
+    desc: "1 while this target answers its metrics scrape"
+
+  - signal: pod_restarts
+    expr: 'sum by (pod) (increase(kube_pod_container_status_restarts_total{namespace="supply-chain-finance"}[5m]))'
+    owner_mode: pod
+    tier: primary
+    unit: count
+    profile: restart_count      # 状态事件：均值升高 = 窗口内发生过重启（批 delta-restart-event）
+    tag: restart                # 语义标签：第二层「崩溃/重启」补盲只认 tag，不认指标名
+    group: pod
+    desc: "container restarts of this service's pod in the last 5 minutes (normally 0)"
+
+  - signal: cpu_ratio
+    expr: 'sum by (pod) (rate(container_cpu_usage_seconds_total{namespace="supply-chain-finance",container!=""}[1m])) / on(pod) max by (pod) (kube_pod_container_resource_limits{resource="cpu",namespace="supply-chain-finance"})'
+    owner_mode: pod
+    tier: primary
+    unit: ratio
+    profile: ratio_res
+    group: container
+    desc: "CPU used by this service's container as a share of its CPU limit"
+
+  - signal: mem_ratio
+    expr: 'max by (pod) (container_memory_working_set_bytes{namespace="supply-chain-finance",container!=""}) / on(pod) max by (pod) (kube_pod_container_resource_limits{resource="memory",namespace="supply-chain-finance"})'
+    owner_mode: pod
+    tier: primary
+    unit: ratio
+    profile: ratio_res
+    group: container
+    desc: "working-set memory of this service's container as a share of its memory limit"
+
+  - signal: cpu_throttling
+    expr: 'sum by (pod) (rate(container_cpu_cfs_throttled_periods_total{namespace="supply-chain-finance",container!=""}[1m])) / clamp_min(sum by (pod) (rate(container_cpu_cfs_periods_total{namespace="supply-chain-finance",container!=""}[1m])), 1e-6)'
+    owner_mode: pod
+    tier: context
+    unit: ratio
+    profile: ratio_err
+    group: container
+    desc: "share of CPU periods in which this service's container was throttled"
+
+  - signal: net_drop_rate
+    expr: 'sum by (pod) (rate(container_network_receive_packets_dropped_total{namespace="supply-chain-finance"}[1m]))'
+    owner_mode: pod
+    tier: primary
+    unit: pkt/s
+    profile: rate_count
+    group: container
+    desc: "network packets dropped per second at this service's pod network interface"
+  - signal: db_pool_pending
+    expr: 'max by (application) (hikaricp_connections_pending)'
+    owner_mode: application
+    tier: primary
+    unit: conn
+    profile: bool_flag
+    group: db_pool
+    desc: "threads of this service waiting for a database connection (normally 0)"
+
+  - signal: circuit_breaker_open
+    expr: 'max by (application) (resilience4j_circuitbreaker_state{state="open"})'
+    owner_mode: application
+    tier: primary
+    unit: bool
+    profile: bool_flag
+    group: circuit_breaker
+    desc: "1 while one of this service's circuit breakers is open"
+
+  - signal: feign_error_rate
+    expr: 'sum by (application) (rate(feign_Client_exception_seconds_count[1m]))'
+    owner_mode: application
+    tier: context
+    unit: err/s
+    profile: rate_count
+    group: feign_client
+    desc: "exceptions per second on this service's outbound service calls"
+  - signal: feign_latency_p95_edge
+    expr: 'histogram_quantile(0.95, sum by (le, service, host) (rate(feign_Client_seconds_bucket{namespace="supply-chain-finance"}[2m])))'
+    owner_mode: "edge:service->host"
+    tier: primary
+    unit: s
+    profile: latency
+    group: feign_client
+    desc: "95th-percentile latency of this service's calls to one peer service"
+
+  # ---- 平台 / 基础设施健康面 ----
+  - signal: mysql_up
+    expr: 'mysql_up'
+    owner_mode: "fixed:mysql"
+    tier: primary
+    unit: bool
+    profile: bool_up
+    clean_base: true
+    group: mysql
+    desc: "1 while the MySQL server answers its metrics scrape"
+
+  - signal: mysql_threads_running
+    expr: 'max(mysql_global_status_threads_running)'
+    owner_mode: "fixed:mysql"
+    tier: primary
+    unit: thr
+    profile: rate_count
+    group: mysql
+    desc: "threads currently running on the MySQL server"
+
+  - signal: mysql_row_lock_waits
+    expr: 'sum(rate(mysql_global_status_innodb_row_lock_waits[1m]))'
+    owner_mode: "fixed:mysql"
+    tier: primary
+    unit: w/s
+    profile: rate_count
+    group: mysql
+    desc: "InnoDB row lock waits per second on the MySQL server"
+  - signal: mysql_slow_queries
+    expr: 'max(increase(mysql_global_status_slow_queries[5m]))'
+    owner_mode: "fixed:mysql"
+    tier: primary
+    unit: cnt
+    profile: bool_flag
+    group: mysql
+    desc: "slow queries on the MySQL server in the last 5 minutes"
+  # ---- MySQL 服务端内部状态（按需补查；exporter 数据，fixed: 候选名 = mysql）----
+  - signal: mysql_threads_connected
+    expr: 'max(mysql_global_status_threads_connected)'
+    owner_mode: "fixed:mysql"
+    tier: context
+    unit: conns
+    profile: rate_count
+    group: mysql
+    on_demand: true
+    desc: "client connections currently open on the MySQL server"
+  - signal: mysql_aborted_connects
+    expr: 'sum(rate(mysql_global_status_aborted_connects[1m]))'
+    owner_mode: "fixed:mysql"
+    tier: primary
+    unit: conn/s
+    profile: rate_count
+    group: mysql
+    on_demand: true
+    desc: "client connection attempts the MySQL server aborted per second"
+  - signal: mysql_connection_errors
+    expr: 'sum(rate(mysql_global_status_connection_errors_total[1m]))'
+    owner_mode: "fixed:mysql"
+    tier: primary
+    unit: err/s
+    profile: rate_count
+    group: mysql
+    on_demand: true
+    desc: "connection errors per second on the MySQL server (for example too many connections)"
+  - signal: mysql_row_lock_current_waits
+    expr: 'max(mysql_global_status_innodb_row_lock_current_waits)'
+    owner_mode: "fixed:mysql"
+    tier: primary
+    unit: waits
+    profile: rate_count
+    group: mysql
+    on_demand: true
+    desc: "InnoDB row lock waits currently in progress on the MySQL server (normally 0)"
+  - signal: mysql_buffer_pool_wait_free
+    expr: 'sum(rate(mysql_global_status_innodb_buffer_pool_wait_free[1m]))'
+    owner_mode: "fixed:mysql"
+    tier: primary
+    unit: waits/s
+    profile: rate_count
+    group: mysql
+    on_demand: true
+    desc: "times per second InnoDB had to wait for a free buffer pool page on the MySQL server (normally 0)"
+  - signal: mysql_tmp_disk_tables
+    expr: 'sum(rate(mysql_global_status_created_tmp_disk_tables[1m]))'
+    owner_mode: "fixed:mysql"
+    tier: primary
+    unit: tbl/s
+    profile: rate_count
+    group: mysql
+    on_demand: true
+    desc: "internal temporary tables created on disk per second on the MySQL server"
+  - signal: mysql_open_files
+    expr: 'max(mysql_global_status_open_files)'
+    owner_mode: "fixed:mysql"
+    tier: context
+    unit: files
+    profile: rate_count
+    group: mysql
+    on_demand: true
+    desc: "file handles the MySQL server currently holds open"
+  - signal: mysql_command_rate
+    expr: 'sum(rate(mysql_global_status_commands_total[1m]))'
+    owner_mode: "fixed:mysql"
+    tier: context
+    unit: cmd/s
+    profile: rate_count
+    group: mysql
+    on_demand: true
+    desc: "commands executed per second on the MySQL server"
+
+  - signal: redis_latency_p99
+    expr: 'max(redis_latency_percentiles_usec{quantile="99.0"})'
+    owner_mode: "fixed:redis"
+    tier: primary
+    unit: us
+    profile: latency
+    group: redis
+    desc: "99th-percentile command latency on the Redis server"
+
+  - signal: redis_blocked_clients
+    expr: 'max(redis_blocked_clients)'
+    owner_mode: "fixed:redis"
+    tier: primary
+    unit: cli
+    profile: bool_flag
+    group: redis
+    desc: "clients blocked waiting on the Redis server (normally 0)"
+
+  - signal: redis_connections
+    expr: 'max(redis_connected_clients)'
+    owner_mode: "fixed:redis"
+    tier: context
+    unit: cli
+    profile: rate_count
+    group: redis
+    desc: "client connections open on the Redis server"
+  # ---- Redis 服务端内部状态（按需补查；exporter 数据，fixed: 候选名 = redis）----
+  - signal: redis_rejected_connections
+    expr: 'sum(rate(redis_rejected_connections_total[1m]))'
+    owner_mode: "fixed:redis"
+    tier: primary
+    unit: conn/s
+    profile: rate_count
+    group: redis
+    on_demand: true
+    desc: "client connections the Redis server rejected per second (maxclients limit, normally 0)"
+  - signal: redis_evicted_keys
+    expr: 'sum(rate(redis_evicted_keys_total[1m]))'
+    owner_mode: "fixed:redis"
+    tier: primary
+    unit: keys/s
+    profile: rate_count
+    group: redis
+    on_demand: true
+    desc: "keys evicted per second on the Redis server under memory pressure (normally 0)"
+  - signal: redis_keyspace_misses
+    expr: 'sum(rate(redis_keyspace_misses_total[1m]))'
+    owner_mode: "fixed:redis"
+    tier: context
+    unit: miss/s
+    profile: rate_count
+    group: redis
+    on_demand: true
+    desc: "key lookups per second that missed on the Redis server"
+  - signal: redis_slowlog_length
+    expr: 'max(redis_slowlog_length)'
+    owner_mode: "fixed:redis"
+    tier: primary
+    unit: entries
+    profile: rate_count
+    group: redis
+    on_demand: true
+    desc: "queries currently recorded in the Redis server slow log"
+  - signal: redis_memory_used
+    expr: 'max(redis_memory_used_bytes)'
+    owner_mode: "fixed:redis"
+    tier: context
+    unit: bytes
+    profile: rate_count
+    group: redis
+    on_demand: true
+    desc: "bytes of memory the Redis server currently uses"
+  - signal: redis_commands_failed
+    expr: 'sum(rate(redis_commands_failed_calls_total[1m]))'
+    owner_mode: "fixed:redis"
+    tier: primary
+    unit: err/s
+    profile: rate_count
+    group: redis
+    on_demand: true
+    desc: "Redis commands that failed per second on the Redis server"
+  - signal: nacos_registry_dip
+    expr: 'min(nacos_monitor{name=~"subscriberCount|ipCount"})'
+    owner_mode: "fixed:nacos"
+    tier: primary
+    unit: cnt
+    profile: bool_up
+    clean_base: false
+    group: nacos
+    desc: "the smaller of the registry's subscriber count and its instance count"
+
+  - signal: nacos_registry_drop
+    expr: 'sum(nacos_monitor{name=~"subscriberCount|ipCount"})'
+    owner_mode: "fixed:nacos"
+    tier: primary
+    unit: cnt
+    profile: gauge_drop
+    group: nacos
+    desc: "sum of the registry's subscriber count and its instance count"
+
+  - signal: coredns_servfail_rate
+    expr: 'sum(rate(coredns_dns_responses_total{rcode="SERVFAIL"}[1m]))'
+    owner_mode: "fixed:cluster-dns"
+    tier: primary
+    unit: rps
+    profile: rate_count
+    group: cluster_dns
+    desc: "SERVFAIL responses per second from cluster DNS"
+  - signal: coredns_non_ok_rate
+    expr: 'sum(rate(coredns_dns_responses_total{rcode!="NOERROR"}[1m]))'
+    owner_mode: "fixed:cluster-dns"
+    tier: primary
+    unit: rps
+    profile: rate_count
+    group: cluster_dns
+    desc: "responses other than NOERROR per second from cluster DNS"
+  - signal: coredns_request_rate
+    expr: 'sum(rate(coredns_dns_requests_total[1m]))'
+    owner_mode: "fixed:cluster-dns"
+    tier: context
+    unit: rps
+    profile: rate_count
+    group: cluster_dns
+    desc: "DNS requests per second received by cluster DNS"
+  - signal: coredns_latency_p95
+    expr: 'histogram_quantile(0.95, sum by (le) (rate(coredns_dns_request_duration_seconds_bucket[1m])))'
+    owner_mode: "fixed:cluster-dns"
+    tier: primary
+    unit: s
+    profile: latency
+    group: cluster_dns
+    desc: "95th-percentile latency of cluster DNS requests"
+
+  - signal: chain_tx_nonsuccess
+    expr: 'sum(increase(blockchain_tx_outcome_total{namespace="supply-chain-finance",outcome!="SUCCESS"}[1m]))'
+    owner_mode: "fixed:fisco-bcos"
+    tier: primary
+    unit: cnt
+    profile: rate_count
+    group: blockchain
+    desc: "blockchain transactions per second on this chain that did not succeed"
+  - signal: chain_tx_p95
+    expr: 'histogram_quantile(0.95, sum by (le) (rate(blockchain_tx_duration_seconds_bucket{namespace="supply-chain-finance"}[1m])))'
+    owner_mode: "fixed:fisco-bcos"
+    tier: primary
+    unit: s
+    profile: latency
+    group: blockchain
+    desc: "95th-percentile duration of transactions on this chain"
+
+  - signal: chain_tx_inflight
+    expr: 'max(blockchain_tx_inflight)'
+    owner_mode: "fixed:fisco-bcos"
+    tier: primary
+    unit: cnt
+    profile: rate_count
+    group: blockchain
+    desc: "blockchain transactions in flight"
+  - signal: otelcol_receiver_refused
+    expr: 'sum(rate(otelcol_receiver_refused_spans_total[1m]) + rate(otelcol_receiver_refused_log_records_total[1m]))'
+    owner_mode: "fixed:otel-collector"
+    tier: primary
+    unit: rec/s
+    profile: rate_count
+    group: otel_collector
+    desc: "telemetry records per second the collector refused to receive"
+  - signal: otelcol_exporter_send_failed
+    expr: 'sum(rate(otelcol_exporter_send_failed_spans_total[1m]) + rate(otelcol_exporter_send_failed_log_records_total[1m]))'
+    owner_mode: "fixed:otel-collector"
+    tier: primary
+    unit: rec/s
+    profile: rate_count
+    group: otel_collector
+    desc: "telemetry records per second the collector failed to export"
+  - signal: otelcol_queue_backlog
+    expr: 'max(otelcol_exporter_queue_size / otelcol_exporter_queue_capacity)'
+    owner_mode: "fixed:otel-collector"
+    tier: primary
+    unit: ratio
+    profile: ratio_err
+    group: otel_collector
+    desc: "share of the collector's export queue that is occupied"
+
+  - signal: otelcol_process_uptime
+    expr: 'max(otelcol_process_uptime_seconds_total)'
+    owner_mode: "fixed:otel-collector"
+    tier: primary
+    unit: s
+    profile: uptime_reset       # 状态事件：故障窗最小值低于基线见过的最小值 = 进程重置（重启）
+    group: otel_collector
+    desc: "seconds since the collector process started (falls only on a restart)"
+
+  - signal: node_fs_readonly
+    expr: 'max(node_filesystem_readonly{fstype!~"tmpfs|overlay|squashfs"})'
+    owner_mode: "fixed:172.18.0.2:9100"
+    tier: primary
+    unit: bool
+    profile: bool_flag
+    group: node
+    desc: "1 while a host filesystem is read-only"
+
+  - signal: tcp_retransmit_rate
+    expr: 'sum(rate(node_netstat_Tcp_RetransSegs[1m]))'
+    owner_mode: "fixed:172.18.0.2:9100"
+    tier: context
+    unit: seg/s
+    profile: rate_count
+    group: node
+    desc: "TCP segments retransmitted per second on the host"
+  # ---- 宿主机资源状态（按需补查；node-exporter 数据，fixed: 候选名 = 172.18.0.2:9100）----
+  - signal: node_cpu_usage
+    expr: '1 - avg(rate(node_cpu_seconds_total{mode="idle"}[1m]))'
+    owner_mode: "fixed:172.18.0.2:9100"
+    tier: primary
+    unit: ratio
+    profile: ratio_res
+    group: node
+    on_demand: true
+    desc: "share of host CPU time not idle (all cores combined)"
+  - signal: node_mem_used_ratio
+    expr: '1 - max(node_memory_MemAvailable_bytes) / max(node_memory_MemTotal_bytes)'
+    owner_mode: "fixed:172.18.0.2:9100"
+    tier: primary
+    unit: ratio
+    profile: ratio_res
+    group: node
+    on_demand: true
+    desc: "share of host memory in use (not available)"
+  - signal: node_disk_io_busy
+    expr: 'sum(rate(node_disk_io_time_seconds_total[1m]))'
+    owner_mode: "fixed:172.18.0.2:9100"
+    tier: primary
+    unit: s/s
+    profile: rate_count
+    group: node
+    on_demand: true
+    desc: "seconds of disk IO time per second summed across host disks"
+  - signal: node_disk_free_ratio
+    expr: 'min(node_filesystem_avail_bytes{fstype!~"tmpfs|overlay|squashfs"} / node_filesystem_size_bytes{fstype!~"tmpfs|overlay|squashfs"})'
+    owner_mode: "fixed:172.18.0.2:9100"
+    tier: primary
+    unit: ratio
+    profile: ratio_res
+    group: node
+    on_demand: true
+    desc: "smallest share of free space across host filesystems"
+  - signal: node_load5
+    expr: 'max(node_load5)'
+    owner_mode: "fixed:172.18.0.2:9100"
+    tier: context
+    unit: load
+    profile: rate_count
+    group: node
+    on_demand: true
+    desc: "5-minute load average of the host"
+  - signal: node_tcp_established
+    expr: 'max(node_netstat_Tcp_CurrEstab)'
+    owner_mode: "fixed:172.18.0.2:9100"
+    tier: context
+    unit: conns
+    profile: rate_count
+    group: node
+    on_demand: true
+    desc: "TCP connections currently established on the host"
+
+  # ---- 服务运行时自身状态 ----
+  # 按侧面声明，每个侧面取的是彼此不同的事实，不是把原始指标全搬进来（同类重复的派生量不列：
+  # GC 次数 / GC 开销占比 / 存活数据量与下面几条是同一个量的不同写法）。两种用法：
+  #   on_demand: true   连续量（堆占用、GC 停顿、线程数、CPU、连接池占用……）——每个窗口都在起伏。实测把它们灌进常驻表，
+  #                     每案被预算截掉的事实 15.6 → 107.5 条，44% 的非真因行、55% 的真因行被它们夺走「行内最大自身变化」，
+  #                     纯属稀释；所以只取数入遥测缓存，留给第三层按模型申请补查。
+  #   （不写）          状态 / 事件量（常态恒为 1 或恒为 0，出事才变）——照常进表：平时不占字符，变即是事实。
+  #                     挂主层：出现即事件，可取得补盲资格。
+  - signal: jvm_gc_pause
+    expr: 'sum by (application) (label_replace(rate(jvm_gc_pause_seconds_sum[1m]), "application", "$1", "service", "(.*)"))'
+    owner_mode: application
+    tier: context
+    unit: s/s
+    profile: ratio_res
+    group: jvm_memory
+    desc: "fraction of wall-clock time this service's JVM is stopped for garbage collection"
+    on_demand: true
+
+  - signal: jvm_gc_pause_max
+    expr: 'max by (application) (label_replace(jvm_gc_pause_seconds_max, "application", "$1", "service", "(.*)"))'
+    owner_mode: application
+    tier: context
+    unit: s
+    profile: latency
+    group: jvm_memory
+    desc: "longest single garbage-collection pause this service's JVM has on record"
+    on_demand: true
+
+  - signal: jvm_heap_after_gc
+    expr: 'max by (application) (label_replace(jvm_memory_usage_after_gc_percent, "application", "$1", "service", "(.*)"))'
+    owner_mode: application
+    tier: context
+    unit: ratio
+    profile: ratio_res
+    group: jvm_memory
+    desc: "share of the long-lived heap pool still occupied after garbage collection in this service's JVM"
+    on_demand: true
+
+  - signal: jvm_heap_used
+    expr: 'sum by (application) (label_replace(jvm_memory_used_bytes{area="heap"}, "application", "$1", "service", "(.*)"))'
+    owner_mode: application
+    tier: context
+    unit: B
+    profile: rate_count
+    group: jvm_memory
+    desc: "heap bytes currently in use by this service's JVM"
+    on_demand: true
+
+  - signal: jvm_gc_promoted
+    expr: 'sum by (application) (label_replace(rate(jvm_gc_memory_promoted_bytes_total[1m]), "application", "$1", "service", "(.*)"))'
+    owner_mode: application
+    tier: context
+    unit: B/s
+    profile: rate_count
+    group: jvm_memory
+    desc: "bytes per second that garbage collection promotes into the long-lived heap pool of this service's JVM"
+    on_demand: true
+
+  - signal: jvm_threads_live
+    expr: 'max by (application) (label_replace(jvm_threads_live_threads, "application", "$1", "service", "(.*)"))'
+    owner_mode: application
+    tier: context
+    unit: thr
+    profile: rate_count
+    group: jvm_threads
+    desc: "live threads in this service's JVM"
+    on_demand: true
+
+  - signal: jvm_threads_runnable
+    expr: 'sum by (application) (label_replace(jvm_threads_states_threads{state="runnable"}, "application", "$1", "service", "(.*)"))'
+    owner_mode: application
+    tier: context
+    unit: thr
+    profile: rate_count
+    group: jvm_threads
+    desc: "threads of this service's JVM that are running or ready to run"
+    on_demand: true
+
+  - signal: jvm_threads_blocked
+    expr: 'sum by (application) (label_replace(jvm_threads_states_threads{state="blocked"}, "application", "$1", "service", "(.*)"))'
+    owner_mode: application
+    tier: primary
+    unit: thr
+    profile: bool_flag
+    group: jvm_threads
+    desc: "threads of this service's JVM blocked waiting for a lock (normally 0)"
+
+  - signal: process_stable
+    expr: 'max by (application) (label_replace(process_uptime_seconds >= bool 60, "application", "$1", "service", "(.*)"))'
+    owner_mode: application
+    tier: primary
+    unit: bool
+    profile: bool_up
+    clean_base: true
+    group: process
+    desc: "1 while this service's process has been up for at least the last 60 s; 0 right after a start or restart"
+
+  - signal: process_cpu
+    expr: 'max by (application) (label_replace(process_cpu_usage, "application", "$1", "service", "(.*)"))'
+    owner_mode: application
+    tier: context
+    unit: ratio
+    profile: ratio_res
+    group: process
+    desc: "recent CPU usage of this service's own process (0..1)"
+    on_demand: true
+
+  - signal: process_files_open
+    expr: 'max by (application) (label_replace(process_files_open_files, "application", "$1", "service", "(.*)"))'
+    owner_mode: application
+    tier: context
+    unit: files
+    profile: rate_count
+    group: process
+    desc: "open files of this service's own process"
+    on_demand: true
+
+  - signal: disk_free
+    expr: 'min by (application) (label_replace(disk_free_bytes, "application", "$1", "service", "(.*)"))'
+    owner_mode: application
+    tier: context
+    unit: B
+    profile: gauge_drop
+    group: container
+    desc: "free bytes on the filesystem of this service's container"
+    on_demand: true
+
+  - signal: pod_ready
+    expr: 'min by (pod) (kube_pod_container_status_ready{namespace="supply-chain-finance"})'
+    owner_mode: pod
+    tier: primary
+    unit: bool
+    profile: bool_up
+    clean_base: true
+    group: pod
+    desc: "1 while every container of this service's pod is ready; 0 while one is not"
+
+  - signal: pod_running
+    expr: 'min by (pod) (kube_pod_container_status_running{namespace="supply-chain-finance"})'
+    owner_mode: pod
+    tier: primary
+    unit: bool
+    profile: bool_up
+    clean_base: true
+    group: pod
+    desc: "1 while every container of this service's pod is running; 0 while one is not"
+
+  - signal: pod_oom_killed
+    expr: 'max by (pod) (kube_pod_container_status_last_terminated_reason{namespace="supply-chain-finance",reason="OOMKilled"})'
+    owner_mode: pod
+    tier: primary
+    unit: bool
+    profile: bool_flag
+    group: pod
+    desc: "1 once a container of this service's pod has last been killed for running out of memory (normally 0)"
+
+  - signal: executor_active
+    expr: 'sum by (application) (label_replace(executor_active_threads, "application", "$1", "service", "(.*)"))'
+    owner_mode: application
+    tier: context
+    unit: thr
+    profile: rate_count
+    group: worker_pools
+    desc: "threads of this service's background executors currently running a task"
+    on_demand: true
+
+  - signal: executor_queued
+    expr: 'sum by (application) (label_replace(executor_queued_tasks, "application", "$1", "service", "(.*)"))'
+    owner_mode: application
+    tier: context
+    unit: tasks
+    profile: rate_count
+    group: worker_pools
+    desc: "tasks waiting in the queues of this service's background executors"
+    on_demand: true
+
+  - signal: tomcat_threads_busy
+    expr: 'sum by (application) (label_replace(tomcat_threads_busy_threads, "application", "$1", "service", "(.*)"))'
+    owner_mode: application
+    tier: context
+    unit: thr
+    profile: rate_count
+    group: worker_pools
+    desc: "threads of this service's web server busy serving requests"
+    on_demand: true
+
+  - signal: tomcat_sessions_active
+    expr: 'max by (application) (label_replace(tomcat_sessions_active_current_sessions, "application", "$1", "service", "(.*)"))'
+    owner_mode: application
+    tier: context
+    unit: sess
+    profile: rate_count
+    group: worker_pools
+    desc: "HTTP sessions currently active in this service's web server"
+    on_demand: true
+
+  - signal: db_pool_active
+    expr: 'max by (application) (hikaricp_connections_active)'
+    owner_mode: application
+    tier: context
+    unit: conn
+    profile: rate_count
+    group: db_pool
+    desc: "database connections of this service's pool currently in use"
+    on_demand: true
+
+  - signal: db_pool_usage
+    expr: 'sum by (application) (hikaricp_connections_active) / sum by (application) (hikaricp_connections_max)'
+    owner_mode: application
+    tier: context
+    unit: ratio
+    profile: ratio_res
+    group: db_pool
+    desc: "database connections of this service's pool in use, as a share of the pool size"
+    on_demand: true
+
+  - signal: db_pool_acquire
+    expr: 'sum by (application) (rate(hikaricp_connections_acquire_seconds_sum[1m])) / clamp_min(sum by (application) (rate(hikaricp_connections_acquire_seconds_count[1m])), 1e-6)'
+    owner_mode: application
+    tier: context
+    unit: s
+    profile: latency
+    group: db_pool
+    desc: "mean seconds this service waited to obtain one connection from its pool"
+    on_demand: true
+
+  - signal: db_pool_hold
+    expr: 'sum by (application) (rate(hikaricp_connections_usage_seconds_sum[1m])) / clamp_min(sum by (application) (rate(hikaricp_connections_usage_seconds_count[1m])), 1e-6)'
+    owner_mode: application
+    tier: context
+    unit: s
+    profile: latency
+    group: db_pool
+    desc: "mean seconds this service held one connection of its pool per use"
+    on_demand: true
+
+  - signal: db_pool_timeouts
+    expr: 'sum by (application) (rate(hikaricp_connections_timeout_total[1m]))'
+    owner_mode: application
+    tier: primary
+    unit: /s
+    profile: rate_count
+    group: db_pool
+    desc: "connection attempts per second that gave up waiting on this service's pool (normally 0)"
+
+  - signal: circuit_breaker_rejected
+    expr: 'sum by (application) (rate(resilience4j_circuitbreaker_not_permitted_calls_total[1m]))'
+    owner_mode: application
+    tier: context
+    unit: /s
+    profile: rate_count
+    group: circuit_breaker
+    desc: "calls per second that this service's own circuit breakers refused to pass (normally 0)"

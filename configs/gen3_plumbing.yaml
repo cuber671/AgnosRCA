@@ -1,0 +1,158 @@
+# 接入事实文件（delta_rca 第 0 步「目录自动合成」）。只放系统接入事实与管线事实，不放靠结果调出来的数字：
+#   synthesis.comparison_window  第二层基线窗与故障窗各有多长——窗口上限由它推出；
+#   synthesis.families           来源族 = 若干 PromQL 选择器圈出的一组抓取目标，以及本族允许的归属方式。
+# 参考时段、各指标的采样间隔、哪些清单成员有自己的抓取目标，都由第 0 步对着 Prometheus 查出来，不在这里写。
+schema: delta_rca.adapter@v2
+system_name: gen3-supply-chain-finance
+inventory_path: configs/inventories/gen3-supply-chain-finance.yaml
+prometheus:
+  default_endpoint: http://localhost:19090
+  pod_info_query: kube_pod_info{namespace="supply-chain-finance"}
+  job_aliases:
+    coredns: cluster-dns
+    node-exporter: 172.18.0.2:9100
+    redis-exporter: redis
+    mysqld-exporter: mysql
+elasticsearch:
+  logs_index: fisco-logs-otlp-*
+  traces_index: fisco-traces-*
+  schema:
+    duration_divisor_to_ms: 1000.0
+    error_trace_status: 2
+    service_field: Resource.service.name.keyword
+    span_name_field: Name.keyword
+    span_kind_field: Kind.keyword
+    client_kind_value: SPAN_KIND_CLIENT
+    peer_address_fields:
+    - Attributes.server.address.keyword
+    - Attributes.network.peer.address.keyword
+    target_service_field: Attributes.targetService.keyword
+    db_system_field: Attributes.db.system.keyword
+    trace_error_fields:
+      http_status: Attributes.http.response.status_code
+      error_type: Attributes.otel_error_type.keyword
+      exception_type: Attributes.exception_type.keyword
+    log_error_attrs:
+    - exception_type
+    - error_type
+    - error_code
+    - revert_reason
+    log_http_status_attr: http_status
+    log_target_attr: targetService
+  dep_traces:
+  - service: fisco-bcos
+    match_type: span_prefix
+    value: bc.contract.
+  - service: mysql
+    match_type: db_system
+    value: mysql
+  - service: redis
+    match_type: db_system
+    value: redis
+  # 组件别名声明（键名是历史名字，不改）：别的服务的日志提到这个组件时用哪些词称呼它；组件自己没有日志时，
+  # 第三层拿这些词到调用方日志里找提到它的行。出处：没有逐词的成文记录，随 2026-12-03 的基线提交入库；
+  # 记录见 README「按第 0 步的标准复查其他层」A3。
+  platform_log_stems:
+    mysql:
+    - mysql
+    - jdbc
+    - sql
+    - hikari
+    - database
+    - db
+    redis:
+    - redis
+    - lettuce
+    - jedis
+    - cache
+    fisco-bcos:
+    - fisco
+    - bcos
+    - chain
+    - contract
+    - blockchain
+    - consensus
+    - rpc
+    cluster-dns:
+    - dns
+    - unknownhost
+    - resolve
+    nacos:
+    - nacos
+    - naming
+    - registry
+    - discovery
+alerts:
+  bundle_suffix: .alert-bundle.json
+  alerts_field: alerts
+  window_start_field: observation_window.start
+  service_fields:
+  - labels.service
+  - entities[].service
+  - entities[].name
+  - entities[].entity
+  - entities[]
+  name_prefix: service-
+  rule_field: rule_id
+  fired_at_field: fired_at
+  resolved_at_field: resolved_at
+  severity_field: severity
+  severity_rank:
+    critical: 3
+    warning: 2
+    info: 1
+  observed_value_field: signal.observed_value
+  operator_field: signal.operator
+  threshold_field: signal.threshold
+  unit_field: signal.unit
+  layer_field: layer
+  signal_name_field: signal.signal_name
+
+synthesis:
+  # 对比窗口：第二层的基线窗与故障窗各有多长（取自告警包的观测窗）。窗口上限由它推出（不超过它的四分之一）。
+  comparison_window: 5m
+  # 来源族：一组 PromQL 选择器圈出的一组抓取目标，以及本族允许的归属方式。
+  families:
+  - name: application
+    matches:
+    - '{job=~"api-gateway|auth-service|blockchain-gateway|credit-service|enterprise-service|finance-service|logistics-service|warehouse-service"}'
+    allowed_owner_modes:
+    - application
+    - edge:service->host
+    - fixed:fisco-bcos
+  - name: pod
+    matches:
+    - '{job="kube-state-metrics", namespace="supply-chain-finance"}'
+    - '{job="kubelet", namespace="supply-chain-finance"}'
+    allowed_owner_modes:
+    - pod
+  - name: database
+    matches:
+    - '{job="mysqld-exporter"}'
+    allowed_owner_modes:
+    - fixed:mysql
+  - name: cache
+    matches:
+    - '{job="redis-exporter"}'
+    allowed_owner_modes:
+    - fixed:redis
+  - name: node
+    matches:
+    - '{job="node-exporter"}'
+    allowed_owner_modes:
+    - fixed:172.18.0.2:9100
+  - name: dns
+    matches:
+    - '{job="coredns"}'
+    allowed_owner_modes:
+    - fixed:cluster-dns
+  - name: registry
+    matches:
+    - '{job="nacos"}'
+    allowed_owner_modes:
+    - fixed:nacos
+  - name: collector
+    matches:
+    - '{job="otel-collector"}'
+    allowed_owner_modes:
+    - fixed:otel-collector

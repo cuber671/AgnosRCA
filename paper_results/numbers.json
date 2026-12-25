@@ -1,0 +1,5752 @@
+{
+ "schema": "delta_rca.paper_results.numbers@v2",
+ "ledger_as_of": "2026-12-10",
+ "entries": {
+  "v8_m3_mm_modelselect_kmax10": {
+   "role": "正式",
+   "title": "正式方法（v8 合成目录 × MiniMax-M3 × 模型自选补栏 + 判决段方向尾巴，池上限 10）",
+   "runs": [
+    "minimax-m3/delta-rca/route-model_select/stage3_m3_synth_v8_multimodal_v9_modelselect_kmax10",
+    "minimax-m3/delta-rca/route-model_select/stage3_m3_synth_v8_multimodal_v9_modelselect_kmax10_r2",
+    "minimax-m3/delta-rca/route-model_select/stage3_m3_synth_v8_multimodal_v9_modelselect_kmax10_r3",
+    "minimax-m3/delta-rca/route-model_select/stage3_m3_synth_v8_multimodal_v9_modelselect_kmax10_r4"
+   ],
+   "method": "fixed-2026-12-12（两段式：模型先看 9 列事实表点名要哪些附加栏，装栏后按判决段与四条判读原则出榜；方法于 2026-12-11 定稿，代码即 2026-12-12 冻结的正式版本〔提示词与定稿时相同，只多一处调用次数的记账修正〕，输入冻结在 delta_rca/ablations/inputs_current.json）",
+   "note": "四跑均值（逐项平均；AC@1 逐跑 120 / 116 / 119 / 114）；每案 2 次调用；四个附加栏的数据面四跑逐字节相同，点哪些栏是模型输出、逐跑可不同；前两跑的逐案记录里 llm_calls 沿用旧口径记 1，后两跑如实记 2",
+   "overall": {
+    "n": 142.0,
+    "pool_hits": 137.0,
+    "ac@1": 117.2,
+    "ac@3": 132.0,
+    "ac@5": 135.2,
+    "ac@1_rate": 0.8257,
+    "ac@3_rate": 0.9295,
+    "ac@5_rate": 0.9525,
+    "mrr@5": 0.879
+   },
+   "by_route": {
+    "state_event": {
+     "n": 77.0,
+     "pool_hits": 77.0,
+     "ac@1": 72.8,
+     "ac@3": 76.0,
+     "ac@5": 76.2,
+     "ac@1_rate": 0.9448,
+     "ac@3_rate": 0.987,
+     "ac@5_rate": 0.9902,
+     "mrr@5": 0.965
+    },
+    "no_state_event": {
+     "n": 65.0,
+     "pool_hits": 60.0,
+     "ac@1": 44.5,
+     "ac@3": 56.0,
+     "ac@5": 59.0,
+     "ac@1_rate": 0.6846,
+     "ac@3_rate": 0.8615,
+     "ac@5_rate": 0.9077,
+     "mrr@5": 0.776
+    }
+   },
+   "by_ledger": {
+    "读过": {
+     "n": 72.0,
+     "pool_hits": 70.0,
+     "ac@1": 57.2,
+     "ac@3": 67.8,
+     "ac@5": 69.0,
+     "ac@1_rate": 0.7951,
+     "ac@3_rate": 0.941,
+     "ac@5_rate": 0.9583,
+     "mrr@5": 0.867
+    },
+    "没读过": {
+     "n": 70.0,
+     "pool_hits": 67.0,
+     "ac@1": 60.0,
+     "ac@3": 64.2,
+     "ac@5": 66.2,
+     "ac@1_rate": 0.8571,
+     "ac@3_rate": 0.9179,
+     "ac@5_rate": 0.9465,
+     "mrr@5": 0.89
+    }
+   },
+   "by_route_ledger": {
+    "state_event|读过": {
+     "n": 32.0,
+     "pool_hits": 32.0,
+     "ac@1": 29.2,
+     "ac@3": 31.8,
+     "ac@5": 32.0,
+     "ac@1_rate": 0.9141,
+     "ac@3_rate": 0.9922,
+     "ac@5_rate": 1.0,
+     "mrr@5": 0.952
+    },
+    "state_event|没读过": {
+     "n": 45.0,
+     "pool_hits": 45.0,
+     "ac@1": 43.5,
+     "ac@3": 44.2,
+     "ac@5": 44.2,
+     "ac@1_rate": 0.9667,
+     "ac@3_rate": 0.9833,
+     "ac@5_rate": 0.9833,
+     "mrr@5": 0.974
+    },
+    "no_state_event|读过": {
+     "n": 40.0,
+     "pool_hits": 38.0,
+     "ac@1": 28.0,
+     "ac@3": 36.0,
+     "ac@5": 37.0,
+     "ac@1_rate": 0.7,
+     "ac@3_rate": 0.9,
+     "ac@5_rate": 0.925,
+     "mrr@5": 0.8
+    },
+    "no_state_event|没读过": {
+     "n": 25.0,
+     "pool_hits": 22.0,
+     "ac@1": 16.5,
+     "ac@3": 20.0,
+     "ac@5": 22.0,
+     "ac@1_rate": 0.66,
+     "ac@3_rate": 0.8,
+     "ac@5_rate": 0.88,
+     "mrr@5": 0.739
+    }
+   }
+  },
+  "v8_ds_flash_mm_modelselect_kmax10": {
+   "role": "正式",
+   "title": "正式方法换基座复验（v8 合成目录 × DeepSeek-V4.1-Flash 不思考 × 同一方法，池上限 10）",
+   "runs": [
+    "deepseek-v4.1-flash/delta-rca/route-model_select/stage3_ds_synth_v8_multimodal_v9_modelselect_kmax10",
+    "deepseek-v4.1-flash/delta-rca/route-model_select/stage3_ds_synth_v8_multimodal_v9_modelselect_kmax10_r2",
+    "deepseek-v4.1-flash/delta-rca/route-model_select/stage3_ds_synth_v8_multimodal_v9_modelselect_kmax10_r3",
+    "deepseek-v4.1-flash/delta-rca/route-model_select/stage3_ds_synth_v8_multimodal_v9_modelselect_kmax10_r4"
+   ],
+   "method": "与 MiniMax-M3 正式项同一套代码与提示词（fixed-2026-12-12），只换底座；第一层提名由 DeepSeek 生成（stage1_ds_tl_onset，2026-12-03），第二层 stage2_ds_synth_v8_kmax10；第三层四跑。输入冻结在 delta_rca/ablations/inputs_ds_current.json",
+   "note": "四跑 AC@1 112 / 113 / 113 / 114；比 MiniMax-M3 四跑均值低 4.25，按案重抽样 95% 区间 −11.2~+2.2（含 0）",
+   "overall": {
+    "n": 142.0,
+    "pool_hits": 139.0,
+    "ac@1": 113.0,
+    "ac@3": 130.8,
+    "ac@5": 136.2,
+    "ac@1_rate": 0.7958,
+    "ac@3_rate": 0.9207,
+    "ac@5_rate": 0.9595,
+    "mrr@5": 0.864
+   },
+   "by_route": {
+    "state_event": {
+     "n": 77.0,
+     "pool_hits": 77.0,
+     "ac@1": 67.0,
+     "ac@3": 74.2,
+     "ac@5": 76.2,
+     "ac@1_rate": 0.8701,
+     "ac@3_rate": 0.9642,
+     "ac@5_rate": 0.9902,
+     "mrr@5": 0.921
+    },
+    "no_state_event": {
+     "n": 65.0,
+     "pool_hits": 62.0,
+     "ac@1": 46.0,
+     "ac@3": 56.5,
+     "ac@5": 60.0,
+     "ac@1_rate": 0.7077,
+     "ac@3_rate": 0.8692,
+     "ac@5_rate": 0.9231,
+     "mrr@5": 0.797
+    }
+   },
+   "by_ledger": {
+    "读过": {
+     "n": 72.0,
+     "pool_hits": 71.0,
+     "ac@1": 54.0,
+     "ac@3": 67.5,
+     "ac@5": 70.0,
+     "ac@1_rate": 0.75,
+     "ac@3_rate": 0.9375,
+     "ac@5_rate": 0.9722,
+     "mrr@5": 0.846
+    },
+    "没读过": {
+     "n": 70.0,
+     "pool_hits": 68.0,
+     "ac@1": 59.0,
+     "ac@3": 63.2,
+     "ac@5": 66.2,
+     "ac@1_rate": 0.8429,
+     "ac@3_rate": 0.9036,
+     "ac@5_rate": 0.9465,
+     "mrr@5": 0.883
+    }
+   },
+   "by_route_ledger": {
+    "state_event|读过": {
+     "n": 32.0,
+     "pool_hits": 32.0,
+     "ac@1": 26.0,
+     "ac@3": 31.2,
+     "ac@5": 32.0,
+     "ac@1_rate": 0.8125,
+     "ac@3_rate": 0.9766,
+     "ac@5_rate": 1.0,
+     "mrr@5": 0.894
+    },
+    "state_event|没读过": {
+     "n": 45.0,
+     "pool_hits": 45.0,
+     "ac@1": 41.0,
+     "ac@3": 43.0,
+     "ac@5": 44.2,
+     "ac@1_rate": 0.9111,
+     "ac@3_rate": 0.9556,
+     "ac@5_rate": 0.9833,
+     "mrr@5": 0.94
+    },
+    "no_state_event|读过": {
+     "n": 40.0,
+     "pool_hits": 39.0,
+     "ac@1": 28.0,
+     "ac@3": 36.2,
+     "ac@5": 38.0,
+     "ac@1_rate": 0.7,
+     "ac@3_rate": 0.9062,
+     "ac@5_rate": 0.95,
+     "mrr@5": 0.808
+    },
+    "no_state_event|没读过": {
+     "n": 25.0,
+     "pool_hits": 23.0,
+     "ac@1": 18.0,
+     "ac@3": 20.2,
+     "ac@5": 22.0,
+     "ac@1_rate": 0.72,
+     "ac@3_rate": 0.81,
+     "ac@5_rate": 0.88,
+     "mrr@5": 0.781
+    }
+   }
+  },
+  "v8_gpt_terra_mm_modelselect_kmax10": {
+   "role": "正式",
+   "title": "正式方法换基座探路（v8 合成目录 × GPT-5.6-Terra suppress 口径 × 同一方法，池上限 10）",
+   "runs": [
+    "gpt-5.6-terra/delta-rca/route-model_select/stage3_gpt56_synth_v8_multimodal_v9_modelselect_kmax10"
+   ],
+   "method": "与 MiniMax-M3 正式项同一套代码与提示词（fixed-2026-12-12），只换底座；第一层 stage1_gpt56_terra_tl_onset，第二层 stage2_gpt56_synth_v8_kmax10；第三层单跑（用户裁定「就停在单跑」）。注意：中转思考关不干净，每案余约 100~130 思考 token，与其余底座零思考口径不同。输入冻结在 delta_rca/ablations/inputs_gpt56_current.json",
+   "note": "单跑 AC@1 111 / 128 / 135；执行波折（中转余额耗尽两窗口、补跑补齐）见 README 2026-12-12 批次",
+   "overall": {
+    "n": 142,
+    "pool_hits": 137,
+    "ac@1": 111,
+    "ac@3": 128,
+    "ac@5": 135,
+    "ac@1_rate": 0.7817,
+    "ac@3_rate": 0.9014,
+    "ac@5_rate": 0.9507,
+    "mrr@5": 0.847
+   },
+   "by_route": {
+    "state_event": {
+     "n": 77,
+     "pool_hits": 77,
+     "ac@1": 69,
+     "ac@3": 74,
+     "ac@5": 77,
+     "ac@1_rate": 0.8961,
+     "ac@3_rate": 0.961,
+     "ac@5_rate": 1.0,
+     "mrr@5": 0.934
+    },
+    "no_state_event": {
+     "n": 65,
+     "pool_hits": 60,
+     "ac@1": 42,
+     "ac@3": 54,
+     "ac@5": 58,
+     "ac@1_rate": 0.6462,
+     "ac@3_rate": 0.8308,
+     "ac@5_rate": 0.8923,
+     "mrr@5": 0.744
+    }
+   },
+   "by_ledger": {
+    "读过": {
+     "n": 72,
+     "pool_hits": 69,
+     "ac@1": 56,
+     "ac@3": 61,
+     "ac@5": 68,
+     "ac@1_rate": 0.7778,
+     "ac@3_rate": 0.8472,
+     "ac@5_rate": 0.9444,
+     "mrr@5": 0.835
+    },
+    "没读过": {
+     "n": 70,
+     "pool_hits": 68,
+     "ac@1": 55,
+     "ac@3": 67,
+     "ac@5": 67,
+     "ac@1_rate": 0.7857,
+     "ac@3_rate": 0.9571,
+     "ac@5_rate": 0.9571,
+     "mrr@5": 0.86
+    }
+   },
+   "by_route_ledger": {
+    "state_event|读过": {
+     "n": 32,
+     "pool_hits": 32,
+     "ac@1": 29,
+     "ac@3": 29,
+     "ac@5": 32,
+     "ac@1_rate": 0.9062,
+     "ac@3_rate": 0.9062,
+     "ac@5_rate": 1.0,
+     "mrr@5": 0.93
+    },
+    "state_event|没读过": {
+     "n": 45,
+     "pool_hits": 45,
+     "ac@1": 40,
+     "ac@3": 45,
+     "ac@5": 45,
+     "ac@1_rate": 0.8889,
+     "ac@3_rate": 1.0,
+     "ac@5_rate": 1.0,
+     "mrr@5": 0.937
+    },
+    "no_state_event|读过": {
+     "n": 40,
+     "pool_hits": 37,
+     "ac@1": 27,
+     "ac@3": 32,
+     "ac@5": 36,
+     "ac@1_rate": 0.675,
+     "ac@3_rate": 0.8,
+     "ac@5_rate": 0.9,
+     "mrr@5": 0.758
+    },
+    "no_state_event|没读过": {
+     "n": 25,
+     "pool_hits": 23,
+     "ac@1": 15,
+     "ac@3": 22,
+     "ac@5": 22,
+     "ac@1_rate": 0.6,
+     "ac@3_rate": 0.88,
+     "ac@5_rate": 0.88,
+     "mrr@5": 0.72
+    }
+   }
+  },
+  "v8_qwen_plus_mm_modelselect_kmax10": {
+   "role": "正式",
+   "title": "正式方法换基座复验（v8 合成目录 × Qwen3.5-Plus 不思考 × 同一方法，池上限 10）",
+   "runs": [
+    "qwen3.5-plus/delta-rca/route-model_select/stage3_qwen_synth_v8_multimodal_v9_modelselect_kmax10",
+    "qwen3.5-plus/delta-rca/route-model_select/stage3_qwen_synth_v8_multimodal_v9_modelselect_kmax10_r2",
+    "qwen3.5-plus/delta-rca/route-model_select/stage3_qwen_synth_v8_multimodal_v9_modelselect_kmax10_r3",
+    "qwen3.5-plus/delta-rca/route-model_select/stage3_qwen_synth_v8_multimodal_v9_modelselect_kmax10_r4"
+   ],
+   "method": "与 MiniMax-M3 正式项同一套代码与提示词（fixed-2026-12-12），只换底座；第一层提名由 Qwen3.5-Plus 生成（stage1_qwen_tl_onset），第二层 stage2_qwen_synth_v8_kmax10；第三层四跑。输入冻结在 delta_rca/ablations/inputs_qwen_current.json",
+   "note": "四跑 AC@1 108 / 104 / 107 / 107；比 MiniMax-M3 四跑均值低 10.75（95% 区间 −18.8~−3.2），比 DeepSeek-V4.1-Flash 低 6.5（区间含 0）",
+   "overall": {
+    "n": 142.0,
+    "pool_hits": 138.0,
+    "ac@1": 106.5,
+    "ac@3": 127.8,
+    "ac@5": 133.5,
+    "ac@1_rate": 0.75,
+    "ac@3_rate": 0.8996,
+    "ac@5_rate": 0.9402,
+    "mrr@5": 0.824
+   },
+   "by_route": {
+    "state_event": {
+     "n": 77.0,
+     "pool_hits": 77.0,
+     "ac@1": 68.0,
+     "ac@3": 72.8,
+     "ac@5": 74.5,
+     "ac@1_rate": 0.8831,
+     "ac@3_rate": 0.9448,
+     "ac@5_rate": 0.9675,
+     "mrr@5": 0.916
+    },
+    "no_state_event": {
+     "n": 65.0,
+     "pool_hits": 61.0,
+     "ac@1": 38.5,
+     "ac@3": 55.0,
+     "ac@5": 59.0,
+     "ac@1_rate": 0.5923,
+     "ac@3_rate": 0.8462,
+     "ac@5_rate": 0.9077,
+     "mrr@5": 0.715
+    }
+   },
+   "by_ledger": {
+    "读过": {
+     "n": 72.0,
+     "pool_hits": 71.0,
+     "ac@1": 50.2,
+     "ac@3": 65.0,
+     "ac@5": 67.8,
+     "ac@1_rate": 0.6979,
+     "ac@3_rate": 0.9028,
+     "ac@5_rate": 0.9409,
+     "mrr@5": 0.794
+    },
+    "没读过": {
+     "n": 70.0,
+     "pool_hits": 67.0,
+     "ac@1": 56.2,
+     "ac@3": 62.8,
+     "ac@5": 65.8,
+     "ac@1_rate": 0.8036,
+     "ac@3_rate": 0.8964,
+     "ac@5_rate": 0.9393,
+     "mrr@5": 0.855
+    }
+   },
+   "by_route_ledger": {
+    "state_event|读过": {
+     "n": 32.0,
+     "pool_hits": 32.0,
+     "ac@1": 25.0,
+     "ac@3": 29.0,
+     "ac@5": 29.8,
+     "ac@1_rate": 0.7812,
+     "ac@3_rate": 0.9062,
+     "ac@5_rate": 0.9297,
+     "mrr@5": 0.844
+    },
+    "state_event|没读过": {
+     "n": 45.0,
+     "pool_hits": 45.0,
+     "ac@1": 43.0,
+     "ac@3": 43.8,
+     "ac@5": 44.8,
+     "ac@1_rate": 0.9556,
+     "ac@3_rate": 0.9723,
+     "ac@5_rate": 0.9945,
+     "mrr@5": 0.967
+    },
+    "no_state_event|读过": {
+     "n": 40.0,
+     "pool_hits": 39.0,
+     "ac@1": 25.2,
+     "ac@3": 36.0,
+     "ac@5": 38.0,
+     "ac@1_rate": 0.6312,
+     "ac@3_rate": 0.9,
+     "ac@5_rate": 0.95,
+     "mrr@5": 0.754
+    },
+    "no_state_event|没读过": {
+     "n": 25.0,
+     "pool_hits": 22.0,
+     "ac@1": 13.2,
+     "ac@3": 19.0,
+     "ac@5": 21.0,
+     "ac@1_rate": 0.53,
+     "ac@3_rate": 0.76,
+     "ac@5_rate": 0.84,
+     "mrr@5": 0.653
+    }
+   }
+  },
+  "v8_qwen35flash_mm_modelselect_kmax10": {
+   "role": "正式",
+   "title": "正式方法换底座探路（v8 合成目录 × Qwen3.5-Flash 不思考 × 同一方法，池上限 10）",
+   "runs": [
+    "qwen3.5-flash/delta-rca/route-model_select/stage3_qwen35flash_synth_v8_multimodal_v9_modelselect_kmax10"
+   ],
+   "method": "与 MiniMax-M3 正式项同一套代码与提示词（fixed-2026-12-12），只换底座；第一层 stage1_qwen35flash_tl_onset，第二层 stage2_qwen35flash_synth_v8_kmax10；第三层单跑（远征口径：每底座基线 1 遍 + 四行消融各 1 遍，2026-12-13 用户裁定「用 minimax3.1flash 和 qwen3.5-flash 再跑一遍我方法和消融」）。输入冻结在 delta_rca/ablations/inputs_qwen35flash_current.json",
+   "note": "单跑 AC@1 110 / 128 / 133，MRR 0.836；比 MiniMax-M3 四跑均值低 7.2，落在预注册单跑预测带内",
+   "overall": {
+    "n": 142,
+    "pool_hits": 136,
+    "ac@1": 110,
+    "ac@3": 128,
+    "ac@5": 133,
+    "ac@1_rate": 0.7746,
+    "ac@3_rate": 0.9014,
+    "ac@5_rate": 0.9366,
+    "mrr@5": 0.836
+   },
+   "by_route": {
+    "state_event": {
+     "n": 77,
+     "pool_hits": 76,
+     "ac@1": 64,
+     "ac@3": 72,
+     "ac@5": 74,
+     "ac@1_rate": 0.8312,
+     "ac@3_rate": 0.9351,
+     "ac@5_rate": 0.961,
+     "mrr@5": 0.883
+    },
+    "no_state_event": {
+     "n": 65,
+     "pool_hits": 60,
+     "ac@1": 46,
+     "ac@3": 56,
+     "ac@5": 59,
+     "ac@1_rate": 0.7077,
+     "ac@3_rate": 0.8615,
+     "ac@5_rate": 0.9077,
+     "mrr@5": 0.78
+    }
+   },
+   "by_ledger": {
+    "读过": {
+     "n": 72,
+     "pool_hits": 69,
+     "ac@1": 55,
+     "ac@3": 66,
+     "ac@5": 67,
+     "ac@1_rate": 0.7639,
+     "ac@3_rate": 0.9167,
+     "ac@5_rate": 0.9306,
+     "mrr@5": 0.835
+    },
+    "没读过": {
+     "n": 70,
+     "pool_hits": 67,
+     "ac@1": 55,
+     "ac@3": 62,
+     "ac@5": 66,
+     "ac@1_rate": 0.7857,
+     "ac@3_rate": 0.8857,
+     "ac@5_rate": 0.9429,
+     "mrr@5": 0.837
+    }
+   },
+   "by_route_ledger": {
+    "state_event|读过": {
+     "n": 32,
+     "pool_hits": 31,
+     "ac@1": 27,
+     "ac@3": 30,
+     "ac@5": 30,
+     "ac@1_rate": 0.8438,
+     "ac@3_rate": 0.9375,
+     "ac@5_rate": 0.9375,
+     "mrr@5": 0.891
+    },
+    "state_event|没读过": {
+     "n": 45,
+     "pool_hits": 45,
+     "ac@1": 37,
+     "ac@3": 42,
+     "ac@5": 44,
+     "ac@1_rate": 0.8222,
+     "ac@3_rate": 0.9333,
+     "ac@5_rate": 0.9778,
+     "mrr@5": 0.878
+    },
+    "no_state_event|读过": {
+     "n": 40,
+     "pool_hits": 38,
+     "ac@1": 28,
+     "ac@3": 36,
+     "ac@5": 37,
+     "ac@1_rate": 0.7,
+     "ac@3_rate": 0.9,
+     "ac@5_rate": 0.925,
+     "mrr@5": 0.79
+    },
+    "no_state_event|没读过": {
+     "n": 25,
+     "pool_hits": 22,
+     "ac@1": 18,
+     "ac@3": 20,
+     "ac@5": 22,
+     "ac@1_rate": 0.72,
+     "ac@3_rate": 0.8,
+     "ac@5_rate": 0.88,
+     "mrr@5": 0.765
+    }
+   }
+  },
+  "v8_m31flash_mm_modelselect_kmax10": {
+   "role": "正式",
+   "title": "正式方法换底座探路（v8 合成目录 × MiniMax-M3.1-Flash 思考低档 × 同一方法，池上限 10）",
+   "runs": [
+    "minimax-m3.1-flash/delta-rca/route-model_select/stage3_m31flash_synth_v8_multimodal_v9_modelselect_kmax10"
+   ],
+   "method": "与 MiniMax-M3 正式项同一套代码与提示词（fixed-2026-12-12），只换底座；第一层 stage1_m31flash_tl_onset，第二层 stage2_m31flash_synth_v8_kmax10；第三层单跑（远征口径同 Qwen3.5-Flash 项）。注意：该底座思考关不掉（禁用→400），用官方 effort low 档，输出计 thinking token，与其余底座零思考口径不同。输入冻结在 delta_rca/ablations/inputs_m31flash_current.json",
+   "note": "单跑 AC@1 114 / 129 / 132，MRR 0.855；比 MiniMax-M3（不思考）四跑均值低 3.2，落在预注册单跑预测带内",
+   "overall": {
+    "n": 142,
+    "pool_hits": 137,
+    "ac@1": 114,
+    "ac@3": 129,
+    "ac@5": 132,
+    "ac@1_rate": 0.8028,
+    "ac@3_rate": 0.9085,
+    "ac@5_rate": 0.9296,
+    "mrr@5": 0.855
+   },
+   "by_route": {
+    "state_event": {
+     "n": 77,
+     "pool_hits": 76,
+     "ac@1": 73,
+     "ac@3": 74,
+     "ac@5": 74,
+     "ac@1_rate": 0.9481,
+     "ac@3_rate": 0.961,
+     "ac@5_rate": 0.961,
+     "mrr@5": 0.955
+    },
+    "no_state_event": {
+     "n": 65,
+     "pool_hits": 61,
+     "ac@1": 41,
+     "ac@3": 55,
+     "ac@5": 58,
+     "ac@1_rate": 0.6308,
+     "ac@3_rate": 0.8462,
+     "ac@5_rate": 0.8923,
+     "mrr@5": 0.736
+    }
+   },
+   "by_ledger": {
+    "读过": {
+     "n": 72,
+     "pool_hits": 70,
+     "ac@1": 53,
+     "ac@3": 65,
+     "ac@5": 67,
+     "ac@1_rate": 0.7361,
+     "ac@3_rate": 0.9028,
+     "ac@5_rate": 0.9306,
+     "mrr@5": 0.816
+    },
+    "没读过": {
+     "n": 70,
+     "pool_hits": 67,
+     "ac@1": 61,
+     "ac@3": 64,
+     "ac@5": 65,
+     "ac@1_rate": 0.8714,
+     "ac@3_rate": 0.9143,
+     "ac@5_rate": 0.9286,
+     "mrr@5": 0.894
+    }
+   },
+   "by_route_ledger": {
+    "state_event|读过": {
+     "n": 32,
+     "pool_hits": 31,
+     "ac@1": 29,
+     "ac@3": 30,
+     "ac@5": 30,
+     "ac@1_rate": 0.9062,
+     "ac@3_rate": 0.9375,
+     "ac@5_rate": 0.9375,
+     "mrr@5": 0.922
+    },
+    "state_event|没读过": {
+     "n": 45,
+     "pool_hits": 45,
+     "ac@1": 44,
+     "ac@3": 44,
+     "ac@5": 44,
+     "ac@1_rate": 0.9778,
+     "ac@3_rate": 0.9778,
+     "ac@5_rate": 0.9778,
+     "mrr@5": 0.978
+    },
+    "no_state_event|读过": {
+     "n": 40,
+     "pool_hits": 39,
+     "ac@1": 24,
+     "ac@3": 35,
+     "ac@5": 37,
+     "ac@1_rate": 0.6,
+     "ac@3_rate": 0.875,
+     "ac@5_rate": 0.925,
+     "mrr@5": 0.732
+    },
+    "no_state_event|没读过": {
+     "n": 25,
+     "pool_hits": 22,
+     "ac@1": 17,
+     "ac@3": 20,
+     "ac@5": 21,
+     "ac@1_rate": 0.68,
+     "ac@3_rate": 0.8,
+     "ac@5_rate": 0.84,
+     "mrr@5": 0.743
+    }
+   }
+  },
+  "v8_m3_mm_fixed": {
+   "role": "参照",
+   "title": "固定后方法（v8 合成目录 × MiniMax-M3 × 分流多模态；正式方法沿革的起点，2026-12-12 起由 v8_m3_mm_modelselect_kmax10 接替为正式）",
+   "runs": [
+    "minimax-m3/delta-rca/route-structured_multimodal/stage3_m3_synth_v8_multimodal_v9_llm_valclock",
+    "minimax-m3/delta-rca/route-structured_multimodal/stage3_m3_synth_v8_multimodal_v9_llm_valclock_r2"
+   ],
+   "method": "fixed-2026-12-10（盲扫按数值认时间；代码即 2026-12-10 固定的版本）",
+   "note": "两跑均值；模型可见输入两遍逐字符相同（prompt_chars 1,988,099）；无判决段、附加栏由代码规则按有无状态事件决定、池上限 11",
+   "overall": {
+    "n": 142.0,
+    "pool_hits": 138.0,
+    "ac@1": 111.5,
+    "ac@3": 128.5,
+    "ac@5": 133.5,
+    "ac@1_rate": 0.7852,
+    "ac@3_rate": 0.9049,
+    "ac@5_rate": 0.9402,
+    "mrr@5": 0.85
+   },
+   "by_route": {
+    "state_event": {
+     "n": 77.0,
+     "pool_hits": 77.0,
+     "ac@1": 72.0,
+     "ac@3": 75.5,
+     "ac@5": 76.0,
+     "ac@1_rate": 0.9351,
+     "ac@3_rate": 0.9805,
+     "ac@5_rate": 0.987,
+     "mrr@5": 0.959
+    },
+    "no_state_event": {
+     "n": 65.0,
+     "pool_hits": 61.0,
+     "ac@1": 39.5,
+     "ac@3": 53.0,
+     "ac@5": 57.5,
+     "ac@1_rate": 0.6077,
+     "ac@3_rate": 0.8154,
+     "ac@5_rate": 0.8846,
+     "mrr@5": 0.721
+    }
+   },
+   "by_ledger": {
+    "读过": {
+     "n": 72.0,
+     "pool_hits": 70.0,
+     "ac@1": 56.5,
+     "ac@3": 68.0,
+     "ac@5": 69.5,
+     "ac@1_rate": 0.7848,
+     "ac@3_rate": 0.9445,
+     "ac@5_rate": 0.9652,
+     "mrr@5": 0.866
+    },
+    "没读过": {
+     "n": 70.0,
+     "pool_hits": 68.0,
+     "ac@1": 55.0,
+     "ac@3": 60.5,
+     "ac@5": 64.0,
+     "ac@1_rate": 0.7857,
+     "ac@3_rate": 0.8643,
+     "ac@5_rate": 0.9143,
+     "mrr@5": 0.834
+    }
+   },
+   "by_route_ledger": {
+    "state_event|读过": {
+     "n": 32.0,
+     "pool_hits": 32.0,
+     "ac@1": 28.5,
+     "ac@3": 31.5,
+     "ac@5": 32.0,
+     "ac@1_rate": 0.8906,
+     "ac@3_rate": 0.9844,
+     "ac@5_rate": 1.0,
+     "mrr@5": 0.941
+    },
+    "state_event|没读过": {
+     "n": 45.0,
+     "pool_hits": 45.0,
+     "ac@1": 43.5,
+     "ac@3": 44.0,
+     "ac@5": 44.0,
+     "ac@1_rate": 0.9667,
+     "ac@3_rate": 0.9778,
+     "ac@5_rate": 0.9778,
+     "mrr@5": 0.972
+    },
+    "no_state_event|读过": {
+     "n": 40.0,
+     "pool_hits": 38.0,
+     "ac@1": 28.0,
+     "ac@3": 36.5,
+     "ac@5": 37.5,
+     "ac@1_rate": 0.7,
+     "ac@3_rate": 0.9125,
+     "ac@5_rate": 0.9375,
+     "mrr@5": 0.806
+    },
+    "no_state_event|没读过": {
+     "n": 25.0,
+     "pool_hits": 23.0,
+     "ac@1": 11.5,
+     "ac@3": 16.5,
+     "ac@5": 20.0,
+     "ac@1_rate": 0.46,
+     "ac@3_rate": 0.66,
+     "ac@5_rate": 0.8,
+     "mrr@5": 0.584
+    }
+   }
+  },
+  "v8_m3_mm_prefix": {
+   "role": "参照",
+   "title": "同配置、旧的手列时间后缀跳过规则",
+   "runs": [
+    "minimax-m3/delta-rca/route-structured_multimodal/stage3_m3_synth_v8_multimodal_v9_llm",
+    "minimax-m3/delta-rca/route-structured_multimodal/stage3_m3_synth_v8_multimodal_v9_llm_r2"
+   ],
+   "method": "pre-fix（盲扫按手列 7 个后缀跳过）",
+   "note": "两跑均值；模型可见输入与固定后方法只差 2 案盲扫栏（+9 字符）",
+   "overall": {
+    "n": 142.0,
+    "pool_hits": 138.0,
+    "ac@1": 113.0,
+    "ac@3": 132.5,
+    "ac@5": 134.0,
+    "ac@1_rate": 0.7958,
+    "ac@3_rate": 0.9331,
+    "ac@5_rate": 0.9437,
+    "mrr@5": 0.863
+   },
+   "by_route": {
+    "state_event": {
+     "n": 77.0,
+     "pool_hits": 77.0,
+     "ac@1": 72.0,
+     "ac@3": 76.0,
+     "ac@5": 76.0,
+     "ac@1_rate": 0.9351,
+     "ac@3_rate": 0.987,
+     "ac@5_rate": 0.987,
+     "mrr@5": 0.961
+    },
+    "no_state_event": {
+     "n": 65.0,
+     "pool_hits": 61.0,
+     "ac@1": 41.0,
+     "ac@3": 56.5,
+     "ac@5": 58.0,
+     "ac@1_rate": 0.6308,
+     "ac@3_rate": 0.8692,
+     "ac@5_rate": 0.8923,
+     "mrr@5": 0.748
+    }
+   },
+   "by_ledger": {
+    "读过": {
+     "n": 72.0,
+     "pool_hits": 70.0,
+     "ac@1": 56.0,
+     "ac@3": 68.5,
+     "ac@5": 69.0,
+     "ac@1_rate": 0.7778,
+     "ac@3_rate": 0.9514,
+     "ac@5_rate": 0.9583,
+     "mrr@5": 0.865
+    },
+    "没读过": {
+     "n": 70.0,
+     "pool_hits": 68.0,
+     "ac@1": 57.0,
+     "ac@3": 64.0,
+     "ac@5": 65.0,
+     "ac@1_rate": 0.8143,
+     "ac@3_rate": 0.9143,
+     "ac@5_rate": 0.9286,
+     "mrr@5": 0.862
+    }
+   },
+   "by_route_ledger": {
+    "state_event|读过": {
+     "n": 32.0,
+     "pool_hits": 32.0,
+     "ac@1": 29.0,
+     "ac@3": 32.0,
+     "ac@5": 32.0,
+     "ac@1_rate": 0.9062,
+     "ac@3_rate": 1.0,
+     "ac@5_rate": 1.0,
+     "mrr@5": 0.953
+    },
+    "state_event|没读过": {
+     "n": 45.0,
+     "pool_hits": 45.0,
+     "ac@1": 43.0,
+     "ac@3": 44.0,
+     "ac@5": 44.0,
+     "ac@1_rate": 0.9556,
+     "ac@3_rate": 0.9778,
+     "ac@5_rate": 0.9778,
+     "mrr@5": 0.967
+    },
+    "no_state_event|读过": {
+     "n": 40.0,
+     "pool_hits": 38.0,
+     "ac@1": 27.0,
+     "ac@3": 36.5,
+     "ac@5": 37.0,
+     "ac@1_rate": 0.675,
+     "ac@3_rate": 0.9125,
+     "ac@5_rate": 0.925,
+     "mrr@5": 0.795
+    },
+    "no_state_event|没读过": {
+     "n": 25.0,
+     "pool_hits": 23.0,
+     "ac@1": 14.0,
+     "ac@3": 20.0,
+     "ac@5": 21.0,
+     "ac@1_rate": 0.56,
+     "ac@3_rate": 0.8,
+     "ac@5_rate": 0.84,
+     "mrr@5": 0.672
+    }
+   }
+  },
+  "hand_m3_mm": {
+   "role": "参照",
+   "title": "手写目录 × MiniMax-M3 × 分流多模态",
+   "runs": [
+    "minimax-m3/delta-rca/route-structured_multimodal/stage3_m3_fulltel_multimodal_v9_llm",
+    "minimax-m3/delta-rca/route-structured_multimodal/stage3_m3_fulltel_multimodal_v9_llm_r2"
+   ],
+   "method": "pre-fix",
+   "note": "两跑均值；手写目录是默认适配器与对照参照",
+   "overall": {
+    "n": 142.0,
+    "pool_hits": 139.0,
+    "ac@1": 109.5,
+    "ac@3": 129.5,
+    "ac@5": 135.5,
+    "ac@1_rate": 0.7712,
+    "ac@3_rate": 0.912,
+    "ac@5_rate": 0.9543,
+    "mrr@5": 0.845
+   },
+   "by_route": {
+    "state_event": {
+     "n": 81.0,
+     "pool_hits": 81.0,
+     "ac@1": 69.5,
+     "ac@3": 79.5,
+     "ac@5": 80.5,
+     "ac@1_rate": 0.858,
+     "ac@3_rate": 0.9815,
+     "ac@5_rate": 0.9939,
+     "mrr@5": 0.922
+    },
+    "no_state_event": {
+     "n": 61.0,
+     "pool_hits": 58.0,
+     "ac@1": 40.0,
+     "ac@3": 50.0,
+     "ac@5": 55.0,
+     "ac@1_rate": 0.6557,
+     "ac@3_rate": 0.8197,
+     "ac@5_rate": 0.9016,
+     "mrr@5": 0.743
+    }
+   },
+   "by_ledger": {
+    "读过": {
+     "n": 72.0,
+     "pool_hits": 71.0,
+     "ac@1": 51.5,
+     "ac@3": 66.5,
+     "ac@5": 69.5,
+     "ac@1_rate": 0.7152,
+     "ac@3_rate": 0.9236,
+     "ac@5_rate": 0.9652,
+     "mrr@5": 0.824
+    },
+    "没读过": {
+     "n": 70.0,
+     "pool_hits": 68.0,
+     "ac@1": 58.0,
+     "ac@3": 63.0,
+     "ac@5": 66.0,
+     "ac@1_rate": 0.8286,
+     "ac@3_rate": 0.9,
+     "ac@5_rate": 0.9429,
+     "mrr@5": 0.867
+    }
+   },
+   "by_route_ledger": {
+    "state_event|读过": {
+     "n": 36.0,
+     "pool_hits": 36.0,
+     "ac@1": 25.5,
+     "ac@3": 35.0,
+     "ac@5": 35.5,
+     "ac@1_rate": 0.7083,
+     "ac@3_rate": 0.9722,
+     "ac@5_rate": 0.9861,
+     "mrr@5": 0.841
+    },
+    "state_event|没读过": {
+     "n": 45.0,
+     "pool_hits": 45.0,
+     "ac@1": 44.0,
+     "ac@3": 44.5,
+     "ac@5": 45.0,
+     "ac@1_rate": 0.9778,
+     "ac@3_rate": 0.9889,
+     "ac@5_rate": 1.0,
+     "mrr@5": 0.986
+    },
+    "no_state_event|读过": {
+     "n": 36.0,
+     "pool_hits": 35.0,
+     "ac@1": 26.0,
+     "ac@3": 31.5,
+     "ac@5": 34.0,
+     "ac@1_rate": 0.7222,
+     "ac@3_rate": 0.875,
+     "ac@5_rate": 0.9445,
+     "mrr@5": 0.807
+    },
+    "no_state_event|没读过": {
+     "n": 25.0,
+     "pool_hits": 23.0,
+     "ac@1": 14.0,
+     "ac@3": 18.5,
+     "ac@5": 21.0,
+     "ac@1_rate": 0.56,
+     "ac@3_rate": 0.74,
+     "ac@5_rate": 0.84,
+     "mrr@5": 0.652
+    }
+   }
+  },
+  "hand_m3_plain": {
+   "role": "对照",
+   "title": "手写目录 × MiniMax-M3 × 只给事实表（不分流、不补栏）",
+   "runs": [
+    "minimax-m3/delta-rca/plain/stage3_m3_fulltel_v9_llm"
+   ],
+   "method": "pre-fix",
+   "note": "「分流多模态」这块整体的基线",
+   "overall": {
+    "n": 142,
+    "pool_hits": 139,
+    "ac@1": 99,
+    "ac@3": 124,
+    "ac@5": 133,
+    "ac@1_rate": 0.6972,
+    "ac@3_rate": 0.8732,
+    "ac@5_rate": 0.9366,
+    "mrr@5": 0.791
+   }
+  },
+  "hand_ds_plain": {
+   "role": "对照",
+   "title": "手写目录 × DeepSeek × 只给事实表",
+   "runs": [
+    "deepseek-v4.1-flash/delta-rca/plain/stage3_ds_fulltel_v9_llm"
+   ],
+   "method": "pre-fix",
+   "note": "",
+   "overall": {
+    "n": 142,
+    "pool_hits": 138,
+    "ac@1": 97,
+    "ac@3": 127,
+    "ac@5": 133,
+    "ac@1_rate": 0.6831,
+    "ac@3_rate": 0.8944,
+    "ac@5_rate": 0.9366,
+    "mrr@5": 0.788
+   }
+  },
+  "hand_qwen_plain": {
+   "role": "对照",
+   "title": "手写目录 × Qwen3.5-Plus × 只给事实表",
+   "runs": [
+    "qwen3.5-plus/delta-rca/plain/stage3_qwen_fulltel_v9_llm"
+   ],
+   "method": "pre-fix",
+   "note": "",
+   "overall": {
+    "n": 142,
+    "pool_hits": 139,
+    "ac@1": 102,
+    "ac@3": 125,
+    "ac@5": 130,
+    "ac@1_rate": 0.7183,
+    "ac@3_rate": 0.8803,
+    "ac@5_rate": 0.9155,
+    "mrr@5": 0.803
+   }
+  },
+  "ablation_nofacts": {
+   "role": "消融",
+   "title": "去模型读表判读（零 LLM，直接用上游分数出榜）",
+   "runs": [
+    "minimax-m3/delta-rca/ablation-nofacts/ablation_nofacts_ms4_m3"
+   ],
+   "method": "正式方法去掉第三层的模型判读，其余不变",
+   "note": "确定性计算，不调模型；2026-12-12 按现役冻结清单重算，与此前归档逐案相同（142/142）",
+   "overall": {
+    "n": 142,
+    "pool_hits": 137,
+    "ac@1": 76,
+    "ac@3": 100,
+    "ac@5": 117,
+    "ac@1_rate": 0.5352,
+    "ac@3_rate": 0.7042,
+    "ac@5_rate": 0.8239,
+    "mrr@5": 0.635
+   },
+   "by_route": {
+    "state_event": {
+     "n": 77,
+     "pool_hits": 77,
+     "ac@1": 34,
+     "ac@3": 45,
+     "ac@5": 60,
+     "ac@1_rate": 0.4416,
+     "ac@3_rate": 0.5844,
+     "ac@5_rate": 0.7792,
+     "mrr@5": 0.542
+    },
+    "no_state_event": {
+     "n": 65,
+     "pool_hits": 60,
+     "ac@1": 42,
+     "ac@3": 55,
+     "ac@5": 57,
+     "ac@1_rate": 0.6462,
+     "ac@3_rate": 0.8462,
+     "ac@5_rate": 0.8769,
+     "mrr@5": 0.745
+    }
+   },
+   "by_ledger": {
+    "读过": {
+     "n": 72,
+     "pool_hits": 70,
+     "ac@1": 36,
+     "ac@3": 54,
+     "ac@5": 61,
+     "ac@1_rate": 0.5,
+     "ac@3_rate": 0.75,
+     "ac@5_rate": 0.8472,
+     "mrr@5": 0.634
+    },
+    "没读过": {
+     "n": 70,
+     "pool_hits": 67,
+     "ac@1": 40,
+     "ac@3": 46,
+     "ac@5": 56,
+     "ac@1_rate": 0.5714,
+     "ac@3_rate": 0.6571,
+     "ac@5_rate": 0.8,
+     "mrr@5": 0.635
+    }
+   },
+   "by_route_ledger": {
+    "state_event|读过": {
+     "n": 32,
+     "pool_hits": 32,
+     "ac@1": 13,
+     "ac@3": 19,
+     "ac@5": 26,
+     "ac@1_rate": 0.4062,
+     "ac@3_rate": 0.5938,
+     "ac@5_rate": 0.8125,
+     "mrr@5": 0.531
+    },
+    "state_event|没读过": {
+     "n": 45,
+     "pool_hits": 45,
+     "ac@1": 21,
+     "ac@3": 26,
+     "ac@5": 34,
+     "ac@1_rate": 0.4667,
+     "ac@3_rate": 0.5778,
+     "ac@5_rate": 0.7556,
+     "mrr@5": 0.549
+    },
+    "no_state_event|读过": {
+     "n": 40,
+     "pool_hits": 38,
+     "ac@1": 23,
+     "ac@3": 35,
+     "ac@5": 35,
+     "ac@1_rate": 0.575,
+     "ac@3_rate": 0.875,
+     "ac@5_rate": 0.875,
+     "mrr@5": 0.717
+    },
+    "no_state_event|没读过": {
+     "n": 25,
+     "pool_hits": 22,
+     "ac@1": 19,
+     "ac@3": 20,
+     "ac@5": 22,
+     "ac@1_rate": 0.76,
+     "ac@3_rate": 0.8,
+     "ac@5_rate": 0.88,
+     "mrr@5": 0.791
+    }
+   }
+  },
+  "ablation_raw_feed": {
+   "role": "消融",
+   "title": "去代码测量（原始监控序列直接给模型）",
+   "runs": [
+    "minimax-m3/delta-rca/ablation-raw_feed/ablation_rawfeed_ms4_m3"
+   ],
+   "method": "第二层完全变体：同一份遥测快照、同一第 1 步候选池，逐点原始序列直喂，均值 / 差值 / 显著性由模型自己算",
+   "note": "单跑；首跑 1 案解析失败（按空榜计 AC@1 86），按预注册重试 1 次后通过",
+   "overall": {
+    "n": 142,
+    "pool_hits": 137,
+    "ac@1": 87,
+    "ac@3": 113,
+    "ac@5": 122,
+    "ac@1_rate": 0.6127,
+    "ac@3_rate": 0.7958,
+    "ac@5_rate": 0.8592,
+    "mrr@5": 0.712
+   },
+   "by_route": {
+    "state_event": {
+     "n": 77,
+     "pool_hits": 77,
+     "ac@1": 52,
+     "ac@3": 66,
+     "ac@5": 71,
+     "ac@1_rate": 0.6753,
+     "ac@3_rate": 0.8571,
+     "ac@5_rate": 0.9221,
+     "mrr@5": 0.777
+    },
+    "no_state_event": {
+     "n": 65,
+     "pool_hits": 60,
+     "ac@1": 35,
+     "ac@3": 47,
+     "ac@5": 51,
+     "ac@1_rate": 0.5385,
+     "ac@3_rate": 0.7231,
+     "ac@5_rate": 0.7846,
+     "mrr@5": 0.634
+    }
+   },
+   "by_ledger": {
+    "读过": {
+     "n": 72,
+     "pool_hits": 70,
+     "ac@1": 46,
+     "ac@3": 58,
+     "ac@5": 62,
+     "ac@1_rate": 0.6389,
+     "ac@3_rate": 0.8056,
+     "ac@5_rate": 0.8611,
+     "mrr@5": 0.73
+    },
+    "没读过": {
+     "n": 70,
+     "pool_hits": 67,
+     "ac@1": 41,
+     "ac@3": 55,
+     "ac@5": 60,
+     "ac@1_rate": 0.5857,
+     "ac@3_rate": 0.7857,
+     "ac@5_rate": 0.8571,
+     "mrr@5": 0.693
+    }
+   },
+   "by_route_ledger": {
+    "state_event|读过": {
+     "n": 32,
+     "pool_hits": 32,
+     "ac@1": 19,
+     "ac@3": 26,
+     "ac@5": 28,
+     "ac@1_rate": 0.5938,
+     "ac@3_rate": 0.8125,
+     "ac@5_rate": 0.875,
+     "mrr@5": 0.712
+    },
+    "state_event|没读过": {
+     "n": 45,
+     "pool_hits": 45,
+     "ac@1": 33,
+     "ac@3": 40,
+     "ac@5": 43,
+     "ac@1_rate": 0.7333,
+     "ac@3_rate": 0.8889,
+     "ac@5_rate": 0.9556,
+     "mrr@5": 0.824
+    },
+    "no_state_event|读过": {
+     "n": 40,
+     "pool_hits": 38,
+     "ac@1": 27,
+     "ac@3": 32,
+     "ac@5": 34,
+     "ac@1_rate": 0.675,
+     "ac@3_rate": 0.8,
+     "ac@5_rate": 0.85,
+     "mrr@5": 0.745
+    },
+    "no_state_event|没读过": {
+     "n": 25,
+     "pool_hits": 22,
+     "ac@1": 8,
+     "ac@3": 15,
+     "ac@5": 17,
+     "ac@1_rate": 0.32,
+     "ac@3_rate": 0.6,
+     "ac@5_rate": 0.68,
+     "mrr@5": 0.458
+    }
+   }
+  },
+  "ablation_bare_table": {
+   "role": "消融",
+   "title": "去判读脚手架（裸表排序）",
+   "runs": [
+    "minimax-m3/delta-rca/ablation-bare_table/ablation_baretable_ms4_m3",
+    "minimax-m3/delta-rca/ablation-bare_table/ablation_bare_table_ms4_m3_r2"
+   ],
+   "method": "事实表照给，拿掉判决段与四条判读原则，只留一句排名指令；表取自正式运行 r3 的归档点名",
+   "note": "两跑取均值；每跑对四次正式运行的配对都为负，8 对里 7 对显著，配对精确检验 p = 0.0009~0.090（第一遍对 r4 那对不显著）",
+   "overall": {
+    "n": 142.0,
+    "pool_hits": 137.0,
+    "ac@1": 101.5,
+    "ac@3": 124.0,
+    "ac@5": 133.5,
+    "ac@1_rate": 0.7148,
+    "ac@3_rate": 0.8732,
+    "ac@5_rate": 0.9402,
+    "mrr@5": 0.8
+   },
+   "by_route": {
+    "state_event": {
+     "n": 77.0,
+     "pool_hits": 77.0,
+     "ac@1": 61.0,
+     "ac@3": 72.5,
+     "ac@5": 76.0,
+     "ac@1_rate": 0.7922,
+     "ac@3_rate": 0.9416,
+     "ac@5_rate": 0.987,
+     "mrr@5": 0.868
+    },
+    "no_state_event": {
+     "n": 65.0,
+     "pool_hits": 60.0,
+     "ac@1": 40.5,
+     "ac@3": 51.5,
+     "ac@5": 57.5,
+     "ac@1_rate": 0.6231,
+     "ac@3_rate": 0.7923,
+     "ac@5_rate": 0.8846,
+     "mrr@5": 0.72
+    }
+   },
+   "by_ledger": {
+    "读过": {
+     "n": 72.0,
+     "pool_hits": 70.0,
+     "ac@1": 50.0,
+     "ac@3": 62.5,
+     "ac@5": 68.0,
+     "ac@1_rate": 0.6944,
+     "ac@3_rate": 0.868,
+     "ac@5_rate": 0.9444,
+     "mrr@5": 0.789
+    },
+    "没读过": {
+     "n": 70.0,
+     "pool_hits": 67.0,
+     "ac@1": 51.5,
+     "ac@3": 61.5,
+     "ac@5": 65.5,
+     "ac@1_rate": 0.7357,
+     "ac@3_rate": 0.8785,
+     "ac@5_rate": 0.9357,
+     "mrr@5": 0.811
+    }
+   },
+   "by_route_ledger": {
+    "state_event|读过": {
+     "n": 32.0,
+     "pool_hits": 32.0,
+     "ac@1": 23.5,
+     "ac@3": 29.5,
+     "ac@5": 32.0,
+     "ac@1_rate": 0.7344,
+     "ac@3_rate": 0.9219,
+     "ac@5_rate": 1.0,
+     "mrr@5": 0.837
+    },
+    "state_event|没读过": {
+     "n": 45.0,
+     "pool_hits": 45.0,
+     "ac@1": 37.5,
+     "ac@3": 43.0,
+     "ac@5": 44.0,
+     "ac@1_rate": 0.8333,
+     "ac@3_rate": 0.9556,
+     "ac@5_rate": 0.9778,
+     "mrr@5": 0.89
+    },
+    "no_state_event|读过": {
+     "n": 40.0,
+     "pool_hits": 38.0,
+     "ac@1": 26.5,
+     "ac@3": 33.0,
+     "ac@5": 36.0,
+     "ac@1_rate": 0.6625,
+     "ac@3_rate": 0.825,
+     "ac@5_rate": 0.9,
+     "mrr@5": 0.752
+    },
+    "no_state_event|没读过": {
+     "n": 25.0,
+     "pool_hits": 22.0,
+     "ac@1": 14.0,
+     "ac@3": 18.5,
+     "ac@5": 21.5,
+     "ac@1_rate": 0.56,
+     "ac@3_rate": 0.74,
+     "ac@5_rate": 0.86,
+     "mrr@5": 0.67
+    }
+   }
+  },
+  "ablation_reread": {
+   "role": "消融",
+   "title": "带第一遍答案重读",
+   "runs": [
+    "minimax-m3/delta-rca/ablation-reread/ablation_reread_ms4_m3",
+    "minimax-m3/delta-rca/ablation-reread/ablation_reread_ms4_m3_r2",
+    "minimax-m3/delta-rca/ablation-reread/ablation_reread_ms4_m3_r3"
+   ],
+   "method": "第一遍答案与表都取自正式运行 r3，在正式提示词前加一段序言让模型重读一遍",
+   "note": "三跑取均值（121 / 118 / 115），每案多一次调用；对四跑基线 12 对配对正 7 负 5，无一致增益",
+   "overall": {
+    "n": 142.0,
+    "pool_hits": 137.0,
+    "ac@1": 118.0,
+    "ac@3": 130.0,
+    "ac@5": 135.0,
+    "ac@1_rate": 0.831,
+    "ac@3_rate": 0.9155,
+    "ac@5_rate": 0.9507,
+    "mrr@5": 0.878
+   },
+   "by_route": {
+    "state_event": {
+     "n": 77.0,
+     "pool_hits": 77.0,
+     "ac@1": 73.7,
+     "ac@3": 76.0,
+     "ac@5": 76.0,
+     "ac@1_rate": 0.9567,
+     "ac@3_rate": 0.987,
+     "ac@5_rate": 0.987,
+     "mrr@5": 0.971
+    },
+    "no_state_event": {
+     "n": 65.0,
+     "pool_hits": 60.0,
+     "ac@1": 44.3,
+     "ac@3": 54.0,
+     "ac@5": 59.0,
+     "ac@1_rate": 0.6821,
+     "ac@3_rate": 0.8308,
+     "ac@5_rate": 0.9077,
+     "mrr@5": 0.768
+    }
+   },
+   "by_ledger": {
+    "读过": {
+     "n": 72.0,
+     "pool_hits": 70.0,
+     "ac@1": 57.7,
+     "ac@3": 66.7,
+     "ac@5": 69.0,
+     "ac@1_rate": 0.8009,
+     "ac@3_rate": 0.9259,
+     "ac@5_rate": 0.9583,
+     "mrr@5": 0.867
+    },
+    "没读过": {
+     "n": 70.0,
+     "pool_hits": 67.0,
+     "ac@1": 60.3,
+     "ac@3": 63.3,
+     "ac@5": 66.0,
+     "ac@1_rate": 0.8619,
+     "ac@3_rate": 0.9048,
+     "ac@5_rate": 0.9429,
+     "mrr@5": 0.89
+    }
+   },
+   "by_route_ledger": {
+    "state_event|读过": {
+     "n": 32.0,
+     "pool_hits": 32.0,
+     "ac@1": 30.3,
+     "ac@3": 32.0,
+     "ac@5": 32.0,
+     "ac@1_rate": 0.9479,
+     "ac@3_rate": 1.0,
+     "ac@5_rate": 1.0,
+     "mrr@5": 0.972
+    },
+    "state_event|没读过": {
+     "n": 45.0,
+     "pool_hits": 45.0,
+     "ac@1": 43.3,
+     "ac@3": 44.0,
+     "ac@5": 44.0,
+     "ac@1_rate": 0.963,
+     "ac@3_rate": 0.9778,
+     "ac@5_rate": 0.9778,
+     "mrr@5": 0.97
+    },
+    "no_state_event|读过": {
+     "n": 40.0,
+     "pool_hits": 38.0,
+     "ac@1": 27.3,
+     "ac@3": 34.7,
+     "ac@5": 37.0,
+     "ac@1_rate": 0.6833,
+     "ac@3_rate": 0.8667,
+     "ac@5_rate": 0.925,
+     "mrr@5": 0.782
+    },
+    "no_state_event|没读过": {
+     "n": 25.0,
+     "pool_hits": 22.0,
+     "ac@1": 17.0,
+     "ac@3": 19.3,
+     "ac@5": 22.0,
+     "ac@1_rate": 0.68,
+     "ac@3_rate": 0.7733,
+     "ac@5_rate": 0.88,
+     "mrr@5": 0.745
+    }
+   }
+  },
+  "ablation_nofacts_ds": {
+   "role": "消融",
+   "title": "换基座复验：去模型读表判读",
+   "runs": [
+    "deepseek-v4.1-flash/delta-rca/ablation-nofacts/ablation_nofacts_ds_ms4"
+   ],
+   "method": "同 MiniMax-M3 的同名消融，输入换成 DeepSeek 的候选池；零 LLM 的确定性计算",
+   "note": "对 DeepSeek 四跑 −38 / −39 / −39 / −40，均 p < 0.001",
+   "overall": {
+    "n": 142,
+    "pool_hits": 139,
+    "ac@1": 74,
+    "ac@3": 101,
+    "ac@5": 116,
+    "ac@1_rate": 0.5211,
+    "ac@3_rate": 0.7113,
+    "ac@5_rate": 0.8169,
+    "mrr@5": 0.625
+   },
+   "by_route": {
+    "state_event": {
+     "n": 77,
+     "pool_hits": 77,
+     "ac@1": 33,
+     "ac@3": 45,
+     "ac@5": 58,
+     "ac@1_rate": 0.4286,
+     "ac@3_rate": 0.5844,
+     "ac@5_rate": 0.7532,
+     "mrr@5": 0.526
+    },
+    "no_state_event": {
+     "n": 65,
+     "pool_hits": 62,
+     "ac@1": 41,
+     "ac@3": 56,
+     "ac@5": 58,
+     "ac@1_rate": 0.6308,
+     "ac@3_rate": 0.8615,
+     "ac@5_rate": 0.8923,
+     "mrr@5": 0.743
+    }
+   },
+   "by_ledger": {
+    "读过": {
+     "n": 72,
+     "pool_hits": 71,
+     "ac@1": 36,
+     "ac@3": 55,
+     "ac@5": 62,
+     "ac@1_rate": 0.5,
+     "ac@3_rate": 0.7639,
+     "ac@5_rate": 0.8611,
+     "mrr@5": 0.638
+    },
+    "没读过": {
+     "n": 70,
+     "pool_hits": 68,
+     "ac@1": 38,
+     "ac@3": 46,
+     "ac@5": 54,
+     "ac@1_rate": 0.5429,
+     "ac@3_rate": 0.6571,
+     "ac@5_rate": 0.7714,
+     "mrr@5": 0.612
+    }
+   },
+   "by_route_ledger": {
+    "state_event|读过": {
+     "n": 32,
+     "pool_hits": 32,
+     "ac@1": 13,
+     "ac@3": 19,
+     "ac@5": 25,
+     "ac@1_rate": 0.4062,
+     "ac@3_rate": 0.5938,
+     "ac@5_rate": 0.7812,
+     "mrr@5": 0.523
+    },
+    "state_event|没读过": {
+     "n": 45,
+     "pool_hits": 45,
+     "ac@1": 20,
+     "ac@3": 26,
+     "ac@5": 33,
+     "ac@1_rate": 0.4444,
+     "ac@3_rate": 0.5778,
+     "ac@5_rate": 0.7333,
+     "mrr@5": 0.528
+    },
+    "no_state_event|读过": {
+     "n": 40,
+     "pool_hits": 39,
+     "ac@1": 23,
+     "ac@3": 36,
+     "ac@5": 37,
+     "ac@1_rate": 0.575,
+     "ac@3_rate": 0.9,
+     "ac@5_rate": 0.925,
+     "mrr@5": 0.73
+    },
+    "no_state_event|没读过": {
+     "n": 25,
+     "pool_hits": 23,
+     "ac@1": 18,
+     "ac@3": 20,
+     "ac@5": 21,
+     "ac@1_rate": 0.72,
+     "ac@3_rate": 0.8,
+     "ac@5_rate": 0.84,
+     "mrr@5": 0.763
+    }
+   }
+  },
+  "ablation_raw_feed_ds": {
+   "role": "消融",
+   "title": "换基座复验：原始序列直喂",
+   "runs": [
+    "deepseek-v4.1-flash/delta-rca/ablation-raw_feed/ablation_rawfeed_ds_ms4"
+   ],
+   "method": "同 MiniMax-M3 的同名消融，底座换成 DeepSeek-V4.1-Flash",
+   "note": "单跑；对 DeepSeek 四跑 −21 / −22 / −22 / −23，均 p ≤ 0.001",
+   "overall": {
+    "n": 142,
+    "pool_hits": 139,
+    "ac@1": 91,
+    "ac@3": 117,
+    "ac@5": 124,
+    "ac@1_rate": 0.6408,
+    "ac@3_rate": 0.8239,
+    "ac@5_rate": 0.8732,
+    "mrr@5": 0.737
+   },
+   "by_route": {
+    "state_event": {
+     "n": 77,
+     "pool_hits": 77,
+     "ac@1": 59,
+     "ac@3": 71,
+     "ac@5": 72,
+     "ac@1_rate": 0.7662,
+     "ac@3_rate": 0.9221,
+     "ac@5_rate": 0.9351,
+     "mrr@5": 0.845
+    },
+    "no_state_event": {
+     "n": 65,
+     "pool_hits": 62,
+     "ac@1": 32,
+     "ac@3": 46,
+     "ac@5": 52,
+     "ac@1_rate": 0.4923,
+     "ac@3_rate": 0.7077,
+     "ac@5_rate": 0.8,
+     "mrr@5": 0.609
+    }
+   },
+   "by_ledger": {
+    "读过": {
+     "n": 72,
+     "pool_hits": 71,
+     "ac@1": 43,
+     "ac@3": 60,
+     "ac@5": 62,
+     "ac@1_rate": 0.5972,
+     "ac@3_rate": 0.8333,
+     "ac@5_rate": 0.8611,
+     "mrr@5": 0.712
+    },
+    "没读过": {
+     "n": 70,
+     "pool_hits": 68,
+     "ac@1": 48,
+     "ac@3": 57,
+     "ac@5": 62,
+     "ac@1_rate": 0.6857,
+     "ac@3_rate": 0.8143,
+     "ac@5_rate": 0.8857,
+     "mrr@5": 0.762
+    }
+   },
+   "by_route_ledger": {
+    "state_event|读过": {
+     "n": 32,
+     "pool_hits": 32,
+     "ac@1": 21,
+     "ac@3": 28,
+     "ac@5": 28,
+     "ac@1_rate": 0.6562,
+     "ac@3_rate": 0.875,
+     "ac@5_rate": 0.875,
+     "mrr@5": 0.76
+    },
+    "state_event|没读过": {
+     "n": 45,
+     "pool_hits": 45,
+     "ac@1": 38,
+     "ac@3": 43,
+     "ac@5": 44,
+     "ac@1_rate": 0.8444,
+     "ac@3_rate": 0.9556,
+     "ac@5_rate": 0.9778,
+     "mrr@5": 0.906
+    },
+    "no_state_event|读过": {
+     "n": 40,
+     "pool_hits": 39,
+     "ac@1": 22,
+     "ac@3": 32,
+     "ac@5": 34,
+     "ac@1_rate": 0.55,
+     "ac@3_rate": 0.8,
+     "ac@5_rate": 0.85,
+     "mrr@5": 0.674
+    },
+    "no_state_event|没读过": {
+     "n": 25,
+     "pool_hits": 23,
+     "ac@1": 10,
+     "ac@3": 14,
+     "ac@5": 18,
+     "ac@1_rate": 0.4,
+     "ac@3_rate": 0.56,
+     "ac@5_rate": 0.72,
+     "mrr@5": 0.505
+    }
+   }
+  },
+  "ablation_bare_table_ds": {
+   "role": "消融",
+   "title": "换基座复验：裸表排序",
+   "runs": [
+    "deepseek-v4.1-flash/delta-rca/ablation-bare_table/ablation_bare_table_ds_ms4",
+    "deepseek-v4.1-flash/delta-rca/ablation-bare_table/ablation_bare_table_ds_ms4_r2"
+   ],
+   "method": "同 MiniMax-M3 的同名消融，表取自 DeepSeek 正式运行 r2 的归档点名",
+   "note": "两跑取均值（106 / 106）；对 DeepSeek 四跑 8 对配对全为负，单对检验均不显著（p 0.13~0.29）",
+   "overall": {
+    "n": 142.0,
+    "pool_hits": 139.0,
+    "ac@1": 106.0,
+    "ac@3": 123.0,
+    "ac@5": 130.5,
+    "ac@1_rate": 0.7465,
+    "ac@3_rate": 0.8662,
+    "ac@5_rate": 0.919,
+    "mrr@5": 0.811
+   },
+   "by_route": {
+    "state_event": {
+     "n": 77.0,
+     "pool_hits": 77.0,
+     "ac@1": 69.0,
+     "ac@3": 73.0,
+     "ac@5": 76.0,
+     "ac@1_rate": 0.8961,
+     "ac@3_rate": 0.9481,
+     "ac@5_rate": 0.987,
+     "mrr@5": 0.929
+    },
+    "no_state_event": {
+     "n": 65.0,
+     "pool_hits": 62.0,
+     "ac@1": 37.0,
+     "ac@3": 50.0,
+     "ac@5": 54.5,
+     "ac@1_rate": 0.5692,
+     "ac@3_rate": 0.7692,
+     "ac@5_rate": 0.8385,
+     "mrr@5": 0.672
+    }
+   },
+   "by_ledger": {
+    "读过": {
+     "n": 72.0,
+     "pool_hits": 71.0,
+     "ac@1": 53.0,
+     "ac@3": 65.0,
+     "ac@5": 67.0,
+     "ac@1_rate": 0.7361,
+     "ac@3_rate": 0.9028,
+     "ac@5_rate": 0.9306,
+     "mrr@5": 0.819
+    },
+    "没读过": {
+     "n": 70.0,
+     "pool_hits": 68.0,
+     "ac@1": 53.0,
+     "ac@3": 58.0,
+     "ac@5": 63.5,
+     "ac@1_rate": 0.7571,
+     "ac@3_rate": 0.8286,
+     "ac@5_rate": 0.9072,
+     "mrr@5": 0.804
+    }
+   },
+   "by_route_ledger": {
+    "state_event|读过": {
+     "n": 32.0,
+     "pool_hits": 32.0,
+     "ac@1": 27.0,
+     "ac@3": 31.0,
+     "ac@5": 32.0,
+     "ac@1_rate": 0.8438,
+     "ac@3_rate": 0.9688,
+     "ac@5_rate": 1.0,
+     "mrr@5": 0.909
+    },
+    "state_event|没读过": {
+     "n": 45.0,
+     "pool_hits": 45.0,
+     "ac@1": 42.0,
+     "ac@3": 42.0,
+     "ac@5": 44.0,
+     "ac@1_rate": 0.9333,
+     "ac@3_rate": 0.9333,
+     "ac@5_rate": 0.9778,
+     "mrr@5": 0.943
+    },
+    "no_state_event|读过": {
+     "n": 40.0,
+     "pool_hits": 39.0,
+     "ac@1": 26.0,
+     "ac@3": 34.0,
+     "ac@5": 35.0,
+     "ac@1_rate": 0.65,
+     "ac@3_rate": 0.85,
+     "ac@5_rate": 0.875,
+     "mrr@5": 0.747
+    },
+    "no_state_event|没读过": {
+     "n": 25.0,
+     "pool_hits": 23.0,
+     "ac@1": 11.0,
+     "ac@3": 16.0,
+     "ac@5": 19.5,
+     "ac@1_rate": 0.44,
+     "ac@3_rate": 0.64,
+     "ac@5_rate": 0.78,
+     "mrr@5": 0.552
+    }
+   }
+  },
+  "ablation_reread_ds": {
+   "role": "消融",
+   "title": "换基座复验：带第一遍答案重读",
+   "runs": [
+    "deepseek-v4.1-flash/delta-rca/ablation-reread/ablation_reread_ds_ms4",
+    "deepseek-v4.1-flash/delta-rca/ablation-reread/ablation_reread_ds_ms4_r2",
+    "deepseek-v4.1-flash/delta-rca/ablation-reread/ablation_reread_ds_ms4_r3"
+   ],
+   "method": "第一遍答案与表都取自 DeepSeek 正式运行 r2",
+   "note": "三跑取均值（112 / 113 / 113），每案多一次调用；对四跑基线 12 对配对正 2 负 5，无增益",
+   "overall": {
+    "n": 142.0,
+    "pool_hits": 139.0,
+    "ac@1": 112.7,
+    "ac@3": 131.0,
+    "ac@5": 136.0,
+    "ac@1_rate": 0.7934,
+    "ac@3_rate": 0.9225,
+    "ac@5_rate": 0.9577,
+    "mrr@5": 0.865
+   },
+   "by_route": {
+    "state_event": {
+     "n": 77.0,
+     "pool_hits": 77.0,
+     "ac@1": 66.0,
+     "ac@3": 75.0,
+     "ac@5": 76.0,
+     "ac@1_rate": 0.8571,
+     "ac@3_rate": 0.974,
+     "ac@5_rate": 0.987,
+     "mrr@5": 0.917
+    },
+    "no_state_event": {
+     "n": 65.0,
+     "pool_hits": 62.0,
+     "ac@1": 46.7,
+     "ac@3": 56.0,
+     "ac@5": 60.0,
+     "ac@1_rate": 0.718,
+     "ac@3_rate": 0.8615,
+     "ac@5_rate": 0.9231,
+     "mrr@5": 0.804
+    }
+   },
+   "by_ledger": {
+    "读过": {
+     "n": 72.0,
+     "pool_hits": 71.0,
+     "ac@1": 54.7,
+     "ac@3": 68.0,
+     "ac@5": 70.0,
+     "ac@1_rate": 0.7593,
+     "ac@3_rate": 0.9444,
+     "ac@5_rate": 0.9722,
+     "mrr@5": 0.855
+    },
+    "没读过": {
+     "n": 70.0,
+     "pool_hits": 68.0,
+     "ac@1": 58.0,
+     "ac@3": 63.0,
+     "ac@5": 66.0,
+     "ac@1_rate": 0.8286,
+     "ac@3_rate": 0.9,
+     "ac@5_rate": 0.9429,
+     "mrr@5": 0.875
+    }
+   },
+   "by_route_ledger": {
+    "state_event|读过": {
+     "n": 32.0,
+     "pool_hits": 32.0,
+     "ac@1": 26.0,
+     "ac@3": 32.0,
+     "ac@5": 32.0,
+     "ac@1_rate": 0.8125,
+     "ac@3_rate": 1.0,
+     "ac@5_rate": 1.0,
+     "mrr@5": 0.901
+    },
+    "state_event|没读过": {
+     "n": 45.0,
+     "pool_hits": 45.0,
+     "ac@1": 40.0,
+     "ac@3": 43.0,
+     "ac@5": 44.0,
+     "ac@1_rate": 0.8889,
+     "ac@3_rate": 0.9556,
+     "ac@5_rate": 0.9778,
+     "mrr@5": 0.928
+    },
+    "no_state_event|读过": {
+     "n": 40.0,
+     "pool_hits": 39.0,
+     "ac@1": 28.7,
+     "ac@3": 36.0,
+     "ac@5": 38.0,
+     "ac@1_rate": 0.7167,
+     "ac@3_rate": 0.9,
+     "ac@5_rate": 0.95,
+     "mrr@5": 0.818
+    },
+    "no_state_event|没读过": {
+     "n": 25.0,
+     "pool_hits": 23.0,
+     "ac@1": 18.0,
+     "ac@3": 20.0,
+     "ac@5": 22.0,
+     "ac@1_rate": 0.72,
+     "ac@3_rate": 0.8,
+     "ac@5_rate": 0.88,
+     "mrr@5": 0.78
+    }
+   }
+  },
+  "ablation_nofacts_qwen": {
+   "role": "消融",
+   "title": "换基座复验：去模型读表判读",
+   "runs": [
+    "qwen3.5-plus/delta-rca/ablation-nofacts/ablation_nofacts_qwen_ms4"
+   ],
+   "method": "同 MiniMax-M3 的同名消融，输入换成 Qwen3.5-Plus 的候选池；零 LLM 的确定性计算",
+   "note": "对 Qwen 四跑 −34 / −30 / −33 / −33，均 p < 0.001",
+   "overall": {
+    "n": 142,
+    "pool_hits": 138,
+    "ac@1": 74,
+    "ac@3": 100,
+    "ac@5": 117,
+    "ac@1_rate": 0.5211,
+    "ac@3_rate": 0.7042,
+    "ac@5_rate": 0.8239,
+    "mrr@5": 0.626
+   },
+   "by_route": {
+    "state_event": {
+     "n": 77,
+     "pool_hits": 77,
+     "ac@1": 33,
+     "ac@3": 45,
+     "ac@5": 59,
+     "ac@1_rate": 0.4286,
+     "ac@3_rate": 0.5844,
+     "ac@5_rate": 0.7662,
+     "mrr@5": 0.529
+    },
+    "no_state_event": {
+     "n": 65,
+     "pool_hits": 61,
+     "ac@1": 41,
+     "ac@3": 55,
+     "ac@5": 58,
+     "ac@1_rate": 0.6308,
+     "ac@3_rate": 0.8462,
+     "ac@5_rate": 0.8923,
+     "mrr@5": 0.741
+    }
+   },
+   "by_ledger": {
+    "读过": {
+     "n": 72,
+     "pool_hits": 71,
+     "ac@1": 36,
+     "ac@3": 55,
+     "ac@5": 64,
+     "ac@1_rate": 0.5,
+     "ac@3_rate": 0.7639,
+     "ac@5_rate": 0.8889,
+     "mrr@5": 0.646
+    },
+    "没读过": {
+     "n": 70,
+     "pool_hits": 67,
+     "ac@1": 38,
+     "ac@3": 45,
+     "ac@5": 53,
+     "ac@1_rate": 0.5429,
+     "ac@3_rate": 0.6429,
+     "ac@5_rate": 0.7571,
+     "mrr@5": 0.605
+    }
+   },
+   "by_route_ledger": {
+    "state_event|读过": {
+     "n": 32,
+     "pool_hits": 32,
+     "ac@1": 13,
+     "ac@3": 19,
+     "ac@5": 27,
+     "ac@1_rate": 0.4062,
+     "ac@3_rate": 0.5938,
+     "ac@5_rate": 0.8438,
+     "mrr@5": 0.536
+    },
+    "state_event|没读过": {
+     "n": 45,
+     "pool_hits": 45,
+     "ac@1": 20,
+     "ac@3": 26,
+     "ac@5": 32,
+     "ac@1_rate": 0.4444,
+     "ac@3_rate": 0.5778,
+     "ac@5_rate": 0.7111,
+     "mrr@5": 0.524
+    },
+    "no_state_event|读过": {
+     "n": 40,
+     "pool_hits": 39,
+     "ac@1": 23,
+     "ac@3": 36,
+     "ac@5": 37,
+     "ac@1_rate": 0.575,
+     "ac@3_rate": 0.9,
+     "ac@5_rate": 0.925,
+     "mrr@5": 0.734
+    },
+    "no_state_event|没读过": {
+     "n": 25,
+     "pool_hits": 22,
+     "ac@1": 18,
+     "ac@3": 19,
+     "ac@5": 21,
+     "ac@1_rate": 0.72,
+     "ac@3_rate": 0.76,
+     "ac@5_rate": 0.84,
+     "mrr@5": 0.751
+    }
+   }
+  },
+  "ablation_raw_feed_qwen": {
+   "role": "消融",
+   "title": "换基座复验：原始序列直喂",
+   "runs": [
+    "qwen3.5-plus/delta-rca/ablation-raw_feed/ablation_rawfeed_qwen_ms4"
+   ],
+   "method": "同 MiniMax-M3 的同名消融，底座换成 Qwen3.5-Plus",
+   "note": "单跑；对 Qwen 四跑 −26 / −22 / −25 / −25，均 p ≤ 0.001；首跑 29 案被端点限流，按预注册降并发补跑 1 次后通过",
+   "overall": {
+    "n": 142,
+    "pool_hits": 138,
+    "ac@1": 82,
+    "ac@3": 113,
+    "ac@5": 126,
+    "ac@1_rate": 0.5775,
+    "ac@3_rate": 0.7958,
+    "ac@5_rate": 0.8873,
+    "mrr@5": 0.704
+   },
+   "by_route": {
+    "state_event": {
+     "n": 77,
+     "pool_hits": 77,
+     "ac@1": 55,
+     "ac@3": 68,
+     "ac@5": 72,
+     "ac@1_rate": 0.7143,
+     "ac@3_rate": 0.8831,
+     "ac@5_rate": 0.9351,
+     "mrr@5": 0.807
+    },
+    "no_state_event": {
+     "n": 65,
+     "pool_hits": 61,
+     "ac@1": 27,
+     "ac@3": 45,
+     "ac@5": 54,
+     "ac@1_rate": 0.4154,
+     "ac@3_rate": 0.6923,
+     "ac@5_rate": 0.8308,
+     "mrr@5": 0.582
+    }
+   },
+   "by_ledger": {
+    "读过": {
+     "n": 72,
+     "pool_hits": 71,
+     "ac@1": 37,
+     "ac@3": 58,
+     "ac@5": 64,
+     "ac@1_rate": 0.5139,
+     "ac@3_rate": 0.8056,
+     "ac@5_rate": 0.8889,
+     "mrr@5": 0.676
+    },
+    "没读过": {
+     "n": 70,
+     "pool_hits": 67,
+     "ac@1": 45,
+     "ac@3": 55,
+     "ac@5": 62,
+     "ac@1_rate": 0.6429,
+     "ac@3_rate": 0.7857,
+     "ac@5_rate": 0.8857,
+     "mrr@5": 0.732
+    }
+   },
+   "by_route_ledger": {
+    "state_event|读过": {
+     "n": 32,
+     "pool_hits": 32,
+     "ac@1": 19,
+     "ac@3": 27,
+     "ac@5": 29,
+     "ac@1_rate": 0.5938,
+     "ac@3_rate": 0.8438,
+     "ac@5_rate": 0.9062,
+     "mrr@5": 0.729
+    },
+    "state_event|没读过": {
+     "n": 45,
+     "pool_hits": 45,
+     "ac@1": 36,
+     "ac@3": 41,
+     "ac@5": 43,
+     "ac@1_rate": 0.8,
+     "ac@3_rate": 0.9111,
+     "ac@5_rate": 0.9556,
+     "mrr@5": 0.862
+    },
+    "no_state_event|读过": {
+     "n": 40,
+     "pool_hits": 39,
+     "ac@1": 18,
+     "ac@3": 31,
+     "ac@5": 35,
+     "ac@1_rate": 0.45,
+     "ac@3_rate": 0.775,
+     "ac@5_rate": 0.875,
+     "mrr@5": 0.633
+    },
+    "no_state_event|没读过": {
+     "n": 25,
+     "pool_hits": 22,
+     "ac@1": 9,
+     "ac@3": 14,
+     "ac@5": 19,
+     "ac@1_rate": 0.36,
+     "ac@3_rate": 0.56,
+     "ac@5_rate": 0.76,
+     "mrr@5": 0.499
+    }
+   }
+  },
+  "ablation_bare_table_qwen": {
+   "role": "消融",
+   "title": "换基座复验：裸表排序",
+   "runs": [
+    "qwen3.5-plus/delta-rca/ablation-bare_table/ablation_bare_table_qwen_ms4",
+    "qwen3.5-plus/delta-rca/ablation-bare_table/ablation_bare_table_qwen_ms4_r2"
+   ],
+   "method": "同 MiniMax-M3 的同名消融，表取自 Qwen 正式运行 r3 的归档点名",
+   "note": "两跑取均值（101 / 106）；对 Qwen 四跑 8 对配对 7 负 1 正，单对检验均不显著（p 0.27~1.0）；首跑 38 案被端点限流，补跑 1 次后通过",
+   "overall": {
+    "n": 142.0,
+    "pool_hits": 138.0,
+    "ac@1": 103.5,
+    "ac@3": 121.0,
+    "ac@5": 131.5,
+    "ac@1_rate": 0.7289,
+    "ac@3_rate": 0.8521,
+    "ac@5_rate": 0.9261,
+    "mrr@5": 0.801
+   },
+   "by_route": {
+    "state_event": {
+     "n": 77.0,
+     "pool_hits": 77.0,
+     "ac@1": 69.5,
+     "ac@3": 74.0,
+     "ac@5": 77.0,
+     "ac@1_rate": 0.9026,
+     "ac@3_rate": 0.961,
+     "ac@5_rate": 1.0,
+     "mrr@5": 0.939
+    },
+    "no_state_event": {
+     "n": 65.0,
+     "pool_hits": 61.0,
+     "ac@1": 34.0,
+     "ac@3": 47.0,
+     "ac@5": 54.5,
+     "ac@1_rate": 0.5231,
+     "ac@3_rate": 0.723,
+     "ac@5_rate": 0.8385,
+     "mrr@5": 0.639
+    }
+   },
+   "by_ledger": {
+    "读过": {
+     "n": 72.0,
+     "pool_hits": 71.0,
+     "ac@1": 50.5,
+     "ac@3": 64.0,
+     "ac@5": 67.5,
+     "ac@1_rate": 0.7014,
+     "ac@3_rate": 0.8889,
+     "ac@5_rate": 0.9375,
+     "mrr@5": 0.796
+    },
+    "没读过": {
+     "n": 70.0,
+     "pool_hits": 67.0,
+     "ac@1": 53.0,
+     "ac@3": 57.0,
+     "ac@5": 64.0,
+     "ac@1_rate": 0.7571,
+     "ac@3_rate": 0.8143,
+     "ac@5_rate": 0.9143,
+     "mrr@5": 0.807
+    }
+   },
+   "by_route_ledger": {
+    "state_event|读过": {
+     "n": 32.0,
+     "pool_hits": 32.0,
+     "ac@1": 27.5,
+     "ac@3": 31.0,
+     "ac@5": 32.0,
+     "ac@1_rate": 0.8594,
+     "ac@3_rate": 0.9688,
+     "ac@5_rate": 1.0,
+     "mrr@5": 0.917
+    },
+    "state_event|没读过": {
+     "n": 45.0,
+     "pool_hits": 45.0,
+     "ac@1": 42.0,
+     "ac@3": 43.0,
+     "ac@5": 45.0,
+     "ac@1_rate": 0.9333,
+     "ac@3_rate": 0.9556,
+     "ac@5_rate": 1.0,
+     "mrr@5": 0.954
+    },
+    "no_state_event|读过": {
+     "n": 40.0,
+     "pool_hits": 39.0,
+     "ac@1": 23.0,
+     "ac@3": 33.0,
+     "ac@5": 35.5,
+     "ac@1_rate": 0.575,
+     "ac@3_rate": 0.825,
+     "ac@5_rate": 0.8875,
+     "mrr@5": 0.699
+    },
+    "no_state_event|没读过": {
+     "n": 25.0,
+     "pool_hits": 22.0,
+     "ac@1": 11.0,
+     "ac@3": 14.0,
+     "ac@5": 19.0,
+     "ac@1_rate": 0.44,
+     "ac@3_rate": 0.56,
+     "ac@5_rate": 0.76,
+     "mrr@5": 0.542
+    }
+   }
+  },
+  "ablation_reread_qwen": {
+   "role": "消融",
+   "title": "换基座复验：带第一遍答案重读",
+   "runs": [
+    "qwen3.5-plus/delta-rca/ablation-reread/ablation_reread_qwen_ms4",
+    "qwen3.5-plus/delta-rca/ablation-reread/ablation_reread_qwen_ms4_r2",
+    "qwen3.5-plus/delta-rca/ablation-reread/ablation_reread_qwen_ms4_r3"
+   ],
+   "method": "第一遍答案与表都取自 Qwen 正式运行 r3",
+   "note": "三跑取均值（110 / 113 / 111），每案多一次调用；对四跑基线 12 对配对全部为正（+2~+9；1 对显著〔第二遍重读对第二遍基线 +9，p = 0.022〕，其余 11 对不显著）——方向一致的小幅正增益；首跑 37 案被端点限流，补跑 1 次后通过",
+   "overall": {
+    "n": 142.0,
+    "pool_hits": 138.0,
+    "ac@1": 111.3,
+    "ac@3": 130.3,
+    "ac@5": 134.0,
+    "ac@1_rate": 0.784,
+    "ac@3_rate": 0.9178,
+    "ac@5_rate": 0.9437,
+    "mrr@5": 0.845
+   },
+   "by_route": {
+    "state_event": {
+     "n": 77.0,
+     "pool_hits": 77.0,
+     "ac@1": 68.0,
+     "ac@3": 74.0,
+     "ac@5": 75.0,
+     "ac@1_rate": 0.8831,
+     "ac@3_rate": 0.961,
+     "ac@5_rate": 0.974,
+     "mrr@5": 0.92
+    },
+    "no_state_event": {
+     "n": 65.0,
+     "pool_hits": 61.0,
+     "ac@1": 43.3,
+     "ac@3": 56.3,
+     "ac@5": 59.0,
+     "ac@1_rate": 0.6667,
+     "ac@3_rate": 0.8666,
+     "ac@5_rate": 0.9077,
+     "mrr@5": 0.755
+    }
+   },
+   "by_ledger": {
+    "读过": {
+     "n": 72.0,
+     "pool_hits": 71.0,
+     "ac@1": 53.3,
+     "ac@3": 67.0,
+     "ac@5": 68.0,
+     "ac@1_rate": 0.7407,
+     "ac@3_rate": 0.9306,
+     "ac@5_rate": 0.9444,
+     "mrr@5": 0.821
+    },
+    "没读过": {
+     "n": 70.0,
+     "pool_hits": 67.0,
+     "ac@1": 58.0,
+     "ac@3": 63.3,
+     "ac@5": 66.0,
+     "ac@1_rate": 0.8286,
+     "ac@3_rate": 0.9048,
+     "ac@5_rate": 0.9429,
+     "mrr@5": 0.87
+    }
+   },
+   "by_route_ledger": {
+    "state_event|读过": {
+     "n": 32.0,
+     "pool_hits": 32.0,
+     "ac@1": 26.0,
+     "ac@3": 30.0,
+     "ac@5": 30.0,
+     "ac@1_rate": 0.8125,
+     "ac@3_rate": 0.9375,
+     "ac@5_rate": 0.9375,
+     "mrr@5": 0.868
+    },
+    "state_event|没读过": {
+     "n": 45.0,
+     "pool_hits": 45.0,
+     "ac@1": 42.0,
+     "ac@3": 44.0,
+     "ac@5": 45.0,
+     "ac@1_rate": 0.9333,
+     "ac@3_rate": 0.9778,
+     "ac@5_rate": 1.0,
+     "mrr@5": 0.957
+    },
+    "no_state_event|读过": {
+     "n": 40.0,
+     "pool_hits": 39.0,
+     "ac@1": 27.3,
+     "ac@3": 37.0,
+     "ac@5": 38.0,
+     "ac@1_rate": 0.6833,
+     "ac@3_rate": 0.925,
+     "ac@5_rate": 0.95,
+     "mrr@5": 0.783
+    },
+    "no_state_event|没读过": {
+     "n": 25.0,
+     "pool_hits": 22.0,
+     "ac@1": 16.0,
+     "ac@3": 19.3,
+     "ac@5": 21.0,
+     "ac@1_rate": 0.64,
+     "ac@3_rate": 0.7733,
+     "ac@5_rate": 0.84,
+     "mrr@5": 0.712
+    }
+   }
+  },
+  "ablation_nofacts_gpt56": {
+   "role": "消融",
+   "title": "换基座复验：去模型读表判读（GPT）",
+   "runs": [
+    "gpt-5.6-terra/delta-rca/ablation-nofacts/ablation_nofacts_gpt56_ms4"
+   ],
+   "method": "同 MiniMax-M3 的同名消融，输入换成 GPT-5.6-Terra 的候选池；零 LLM 的确定性计算",
+   "note": "对 GPT 单跑基线（111）−37，p < 0.001",
+   "overall": {
+    "n": 142,
+    "pool_hits": 137,
+    "ac@1": 74,
+    "ac@3": 99,
+    "ac@5": 114,
+    "ac@1_rate": 0.5211,
+    "ac@3_rate": 0.6972,
+    "ac@5_rate": 0.8028,
+    "mrr@5": 0.619
+   },
+   "by_route": {
+    "state_event": {
+     "n": 77,
+     "pool_hits": 77,
+     "ac@1": 33,
+     "ac@3": 45,
+     "ac@5": 58,
+     "ac@1_rate": 0.4286,
+     "ac@3_rate": 0.5844,
+     "ac@5_rate": 0.7532,
+     "mrr@5": 0.527
+    },
+    "no_state_event": {
+     "n": 65,
+     "pool_hits": 60,
+     "ac@1": 41,
+     "ac@3": 54,
+     "ac@5": 56,
+     "ac@1_rate": 0.6308,
+     "ac@3_rate": 0.8308,
+     "ac@5_rate": 0.8615,
+     "mrr@5": 0.727
+    }
+   },
+   "by_ledger": {
+    "读过": {
+     "n": 72,
+     "pool_hits": 69,
+     "ac@1": 36,
+     "ac@3": 53,
+     "ac@5": 59,
+     "ac@1_rate": 0.5,
+     "ac@3_rate": 0.7361,
+     "ac@5_rate": 0.8194,
+     "mrr@5": 0.622
+    },
+    "没读过": {
+     "n": 70,
+     "pool_hits": 68,
+     "ac@1": 38,
+     "ac@3": 46,
+     "ac@5": 55,
+     "ac@1_rate": 0.5429,
+     "ac@3_rate": 0.6571,
+     "ac@5_rate": 0.7857,
+     "mrr@5": 0.615
+    }
+   },
+   "by_route_ledger": {
+    "state_event|读过": {
+     "n": 32,
+     "pool_hits": 32,
+     "ac@1": 13,
+     "ac@3": 19,
+     "ac@5": 25,
+     "ac@1_rate": 0.4062,
+     "ac@3_rate": 0.5938,
+     "ac@5_rate": 0.7812,
+     "mrr@5": 0.525
+    },
+    "state_event|没读过": {
+     "n": 45,
+     "pool_hits": 45,
+     "ac@1": 20,
+     "ac@3": 26,
+     "ac@5": 33,
+     "ac@1_rate": 0.4444,
+     "ac@3_rate": 0.5778,
+     "ac@5_rate": 0.7333,
+     "mrr@5": 0.528
+    },
+    "no_state_event|读过": {
+     "n": 40,
+     "pool_hits": 37,
+     "ac@1": 23,
+     "ac@3": 34,
+     "ac@5": 34,
+     "ac@1_rate": 0.575,
+     "ac@3_rate": 0.85,
+     "ac@5_rate": 0.85,
+     "mrr@5": 0.7
+    },
+    "no_state_event|没读过": {
+     "n": 25,
+     "pool_hits": 23,
+     "ac@1": 18,
+     "ac@3": 20,
+     "ac@5": 22,
+     "ac@1_rate": 0.72,
+     "ac@3_rate": 0.8,
+     "ac@5_rate": 0.88,
+     "mrr@5": 0.771
+    }
+   }
+  },
+  "ablation_raw_feed_gpt56": {
+   "role": "消融",
+   "title": "换基座复验：原始序列直喂（GPT）",
+   "runs": [
+    "gpt-5.6-terra/delta-rca/ablation-raw_feed/ablation_rawfeed_gpt56_ms4"
+   ],
+   "method": "同 MiniMax-M3 的同名消融，底座换成 GPT-5.6-Terra（中转思考关不干净，suppress 口径）",
+   "note": "单跑；−15（p = 0.028）；首跑 30 案被中转余额耗尽拒绝（失败不产生消耗），充值后按预注册补跑 1 次补齐",
+   "overall": {
+    "n": 142,
+    "pool_hits": 137,
+    "ac@1": 96,
+    "ac@3": 123,
+    "ac@5": 125,
+    "ac@1_rate": 0.6761,
+    "ac@3_rate": 0.8662,
+    "ac@5_rate": 0.8803,
+    "mrr@5": 0.769
+   },
+   "by_route": {
+    "state_event": {
+     "n": 77,
+     "pool_hits": 77,
+     "ac@1": 68,
+     "ac@3": 74,
+     "ac@5": 74,
+     "ac@1_rate": 0.8831,
+     "ac@3_rate": 0.961,
+     "ac@5_rate": 0.961,
+     "mrr@5": 0.922
+    },
+    "no_state_event": {
+     "n": 65,
+     "pool_hits": 60,
+     "ac@1": 28,
+     "ac@3": 49,
+     "ac@5": 51,
+     "ac@1_rate": 0.4308,
+     "ac@3_rate": 0.7538,
+     "ac@5_rate": 0.7846,
+     "mrr@5": 0.587
+    }
+   },
+   "by_ledger": {
+    "读过": {
+     "n": 72,
+     "pool_hits": 69,
+     "ac@1": 44,
+     "ac@3": 60,
+     "ac@5": 61,
+     "ac@1_rate": 0.6111,
+     "ac@3_rate": 0.8333,
+     "ac@5_rate": 0.8472,
+     "mrr@5": 0.721
+    },
+    "没读过": {
+     "n": 70,
+     "pool_hits": 68,
+     "ac@1": 52,
+     "ac@3": 63,
+     "ac@5": 64,
+     "ac@1_rate": 0.7429,
+     "ac@3_rate": 0.9,
+     "ac@5_rate": 0.9143,
+     "mrr@5": 0.818
+    }
+   },
+   "by_route_ledger": {
+    "state_event|读过": {
+     "n": 32,
+     "pool_hits": 32,
+     "ac@1": 26,
+     "ac@3": 30,
+     "ac@5": 30,
+     "ac@1_rate": 0.8125,
+     "ac@3_rate": 0.9375,
+     "ac@5_rate": 0.9375,
+     "mrr@5": 0.875
+    },
+    "state_event|没读过": {
+     "n": 45,
+     "pool_hits": 45,
+     "ac@1": 42,
+     "ac@3": 44,
+     "ac@5": 44,
+     "ac@1_rate": 0.9333,
+     "ac@3_rate": 0.9778,
+     "ac@5_rate": 0.9778,
+     "mrr@5": 0.956
+    },
+    "no_state_event|读过": {
+     "n": 40,
+     "pool_hits": 37,
+     "ac@1": 18,
+     "ac@3": 30,
+     "ac@5": 31,
+     "ac@1_rate": 0.45,
+     "ac@3_rate": 0.75,
+     "ac@5_rate": 0.775,
+     "mrr@5": 0.598
+    },
+    "no_state_event|没读过": {
+     "n": 25,
+     "pool_hits": 23,
+     "ac@1": 10,
+     "ac@3": 19,
+     "ac@5": 20,
+     "ac@1_rate": 0.4,
+     "ac@3_rate": 0.76,
+     "ac@5_rate": 0.8,
+     "mrr@5": 0.57
+    }
+   }
+  },
+  "ablation_bare_table_gpt56": {
+   "role": "消融",
+   "title": "换基座复验：裸表排序（GPT）",
+   "runs": [
+    "gpt-5.6-terra/delta-rca/ablation-bare_table/ablation_bare_table_gpt56_ms4"
+   ],
+   "method": "同 MiniMax-M3 的同名消融，表取自 GPT 探路运行的归档点名",
+   "note": "单跑；−21（p < 0.001）；首跑 30 案被中转余额耗尽拒绝，充值后补跑 1 次补齐",
+   "overall": {
+    "n": 142,
+    "pool_hits": 137,
+    "ac@1": 90,
+    "ac@3": 122,
+    "ac@5": 131,
+    "ac@1_rate": 0.6338,
+    "ac@3_rate": 0.8592,
+    "ac@5_rate": 0.9225,
+    "mrr@5": 0.747
+   },
+   "by_route": {
+    "state_event": {
+     "n": 77,
+     "pool_hits": 77,
+     "ac@1": 59,
+     "ac@3": 71,
+     "ac@5": 74,
+     "ac@1_rate": 0.7662,
+     "ac@3_rate": 0.9221,
+     "ac@5_rate": 0.961,
+     "mrr@5": 0.842
+    },
+    "no_state_event": {
+     "n": 65,
+     "pool_hits": 60,
+     "ac@1": 31,
+     "ac@3": 51,
+     "ac@5": 57,
+     "ac@1_rate": 0.4769,
+     "ac@3_rate": 0.7846,
+     "ac@5_rate": 0.8769,
+     "mrr@5": 0.634
+    }
+   },
+   "by_ledger": {
+    "读过": {
+     "n": 72,
+     "pool_hits": 69,
+     "ac@1": 42,
+     "ac@3": 62,
+     "ac@5": 66,
+     "ac@1_rate": 0.5833,
+     "ac@3_rate": 0.8611,
+     "ac@5_rate": 0.9167,
+     "mrr@5": 0.716
+    },
+    "没读过": {
+     "n": 70,
+     "pool_hits": 68,
+     "ac@1": 48,
+     "ac@3": 60,
+     "ac@5": 65,
+     "ac@1_rate": 0.6857,
+     "ac@3_rate": 0.8571,
+     "ac@5_rate": 0.9286,
+     "mrr@5": 0.779
+    }
+   },
+   "by_route_ledger": {
+    "state_event|读过": {
+     "n": 32,
+     "pool_hits": 32,
+     "ac@1": 21,
+     "ac@3": 29,
+     "ac@5": 31,
+     "ac@1_rate": 0.6562,
+     "ac@3_rate": 0.9062,
+     "ac@5_rate": 0.9688,
+     "mrr@5": 0.78
+    },
+    "state_event|没读过": {
+     "n": 45,
+     "pool_hits": 45,
+     "ac@1": 38,
+     "ac@3": 42,
+     "ac@5": 43,
+     "ac@1_rate": 0.8444,
+     "ac@3_rate": 0.9333,
+     "ac@5_rate": 0.9556,
+     "mrr@5": 0.887
+    },
+    "no_state_event|读过": {
+     "n": 40,
+     "pool_hits": 37,
+     "ac@1": 21,
+     "ac@3": 33,
+     "ac@5": 35,
+     "ac@1_rate": 0.525,
+     "ac@3_rate": 0.825,
+     "ac@5_rate": 0.875,
+     "mrr@5": 0.665
+    },
+    "no_state_event|没读过": {
+     "n": 25,
+     "pool_hits": 23,
+     "ac@1": 10,
+     "ac@3": 18,
+     "ac@5": 22,
+     "ac@1_rate": 0.4,
+     "ac@3_rate": 0.72,
+     "ac@5_rate": 0.88,
+     "mrr@5": 0.585
+    }
+   }
+  },
+  "ablation_reread_gpt56": {
+   "role": "消融",
+   "title": "换基座复验：带第一遍答案重读（GPT）",
+   "runs": [
+    "gpt-5.6-terra/delta-rca/ablation-reread/ablation_reread_gpt56_ms4",
+    "gpt-5.6-terra/delta-rca/ablation-reread/ablation_reread_gpt56_ms4_r2",
+    "gpt-5.6-terra/delta-rca/ablation-reread/ablation_reread_gpt56_ms4_r3"
+   ],
+   "method": "第一遍答案与表都取自 GPT 探路运行",
+   "note": "三跑取均值（113 / 105 / 111），每案多一次调用；对单跑基线差 −1.33，三跑散布 8 档，无增益（3 对里 1 对显著为负：第二遍重读 −6，p = 0.031）；首跑 27 案被中转余额耗尽拒绝，充值后补跑 1 次补齐",
+   "overall": {
+    "n": 142.0,
+    "pool_hits": 137.0,
+    "ac@1": 109.7,
+    "ac@3": 127.7,
+    "ac@5": 135.0,
+    "ac@1_rate": 0.7723,
+    "ac@3_rate": 0.8991,
+    "ac@5_rate": 0.9507,
+    "mrr@5": 0.839
+   },
+   "by_route": {
+    "state_event": {
+     "n": 77.0,
+     "pool_hits": 77.0,
+     "ac@1": 69.3,
+     "ac@3": 75.7,
+     "ac@5": 77.0,
+     "ac@1_rate": 0.9004,
+     "ac@3_rate": 0.9827,
+     "ac@5_rate": 1.0,
+     "mrr@5": 0.939
+    },
+    "no_state_event": {
+     "n": 65.0,
+     "pool_hits": 60.0,
+     "ac@1": 40.3,
+     "ac@3": 52.0,
+     "ac@5": 58.0,
+     "ac@1_rate": 0.6205,
+     "ac@3_rate": 0.8,
+     "ac@5_rate": 0.8923,
+     "mrr@5": 0.721
+    }
+   },
+   "by_ledger": {
+    "读过": {
+     "n": 72.0,
+     "pool_hits": 69.0,
+     "ac@1": 53.3,
+     "ac@3": 62.7,
+     "ac@5": 68.0,
+     "ac@1_rate": 0.7407,
+     "ac@3_rate": 0.8704,
+     "ac@5_rate": 0.9444,
+     "mrr@5": 0.816
+    },
+    "没读过": {
+     "n": 70.0,
+     "pool_hits": 68.0,
+     "ac@1": 56.3,
+     "ac@3": 65.0,
+     "ac@5": 67.0,
+     "ac@1_rate": 0.8048,
+     "ac@3_rate": 0.9286,
+     "ac@5_rate": 0.9571,
+     "mrr@5": 0.863
+    }
+   },
+   "by_route_ledger": {
+    "state_event|读过": {
+     "n": 32.0,
+     "pool_hits": 32.0,
+     "ac@1": 28.7,
+     "ac@3": 30.7,
+     "ac@5": 32.0,
+     "ac@1_rate": 0.8958,
+     "ac@3_rate": 0.9583,
+     "ac@5_rate": 1.0,
+     "mrr@5": 0.933
+    },
+    "state_event|没读过": {
+     "n": 45.0,
+     "pool_hits": 45.0,
+     "ac@1": 40.7,
+     "ac@3": 45.0,
+     "ac@5": 45.0,
+     "ac@1_rate": 0.9037,
+     "ac@3_rate": 1.0,
+     "ac@5_rate": 1.0,
+     "mrr@5": 0.943
+    },
+    "no_state_event|读过": {
+     "n": 40.0,
+     "pool_hits": 37.0,
+     "ac@1": 24.7,
+     "ac@3": 32.0,
+     "ac@5": 36.0,
+     "ac@1_rate": 0.6167,
+     "ac@3_rate": 0.8,
+     "ac@5_rate": 0.9,
+     "mrr@5": 0.722
+    },
+    "no_state_event|没读过": {
+     "n": 25.0,
+     "pool_hits": 23.0,
+     "ac@1": 15.7,
+     "ac@3": 20.0,
+     "ac@5": 22.0,
+     "ac@1_rate": 0.6267,
+     "ac@3_rate": 0.8,
+     "ac@5_rate": 0.88,
+     "mrr@5": 0.719
+    }
+   }
+  },
+  "ablation_nofacts_qwen35flash": {
+   "role": "消融",
+   "title": "换底座复验：去模型读表判读（Qwen3.5-Flash）",
+   "runs": [
+    "qwen3.5-flash/delta-rca/ablation-nofacts/ablation_nofacts_qwen35flash_ms4"
+   ],
+   "method": "同 MiniMax-M3 的同名消融，输入换成 Qwen3.5-Flash 的候选池；零 LLM 的确定性计算",
+   "note": "对 Qwen3.5-Flash 单跑基线（110）−36（对 6 / 错 42，p < 0.001）",
+   "overall": {
+    "n": 142,
+    "pool_hits": 136,
+    "ac@1": 74,
+    "ac@3": 100,
+    "ac@5": 114,
+    "ac@1_rate": 0.5211,
+    "ac@3_rate": 0.7042,
+    "ac@5_rate": 0.8028,
+    "mrr@5": 0.621
+   },
+   "by_route": {
+    "state_event": {
+     "n": 77,
+     "pool_hits": 76,
+     "ac@1": 33,
+     "ac@3": 45,
+     "ac@5": 57,
+     "ac@1_rate": 0.4286,
+     "ac@3_rate": 0.5844,
+     "ac@5_rate": 0.7403,
+     "mrr@5": 0.524
+    },
+    "no_state_event": {
+     "n": 65,
+     "pool_hits": 60,
+     "ac@1": 41,
+     "ac@3": 55,
+     "ac@5": 57,
+     "ac@1_rate": 0.6308,
+     "ac@3_rate": 0.8462,
+     "ac@5_rate": 0.8769,
+     "mrr@5": 0.735
+    }
+   },
+   "by_ledger": {
+    "读过": {
+     "n": 72,
+     "pool_hits": 69,
+     "ac@1": 35,
+     "ac@3": 54,
+     "ac@5": 61,
+     "ac@1_rate": 0.4861,
+     "ac@3_rate": 0.75,
+     "ac@5_rate": 0.8472,
+     "mrr@5": 0.624
+    },
+    "没读过": {
+     "n": 70,
+     "pool_hits": 67,
+     "ac@1": 39,
+     "ac@3": 46,
+     "ac@5": 53,
+     "ac@1_rate": 0.5571,
+     "ac@3_rate": 0.6571,
+     "ac@5_rate": 0.7571,
+     "mrr@5": 0.617
+    }
+   },
+   "by_route_ledger": {
+    "state_event|读过": {
+     "n": 32,
+     "pool_hits": 31,
+     "ac@1": 13,
+     "ac@3": 19,
+     "ac@5": 25,
+     "ac@1_rate": 0.4062,
+     "ac@3_rate": 0.5938,
+     "ac@5_rate": 0.7812,
+     "mrr@5": 0.523
+    },
+    "state_event|没读过": {
+     "n": 45,
+     "pool_hits": 45,
+     "ac@1": 20,
+     "ac@3": 26,
+     "ac@5": 32,
+     "ac@1_rate": 0.4444,
+     "ac@3_rate": 0.5778,
+     "ac@5_rate": 0.7111,
+     "mrr@5": 0.524
+    },
+    "no_state_event|读过": {
+     "n": 40,
+     "pool_hits": 38,
+     "ac@1": 22,
+     "ac@3": 35,
+     "ac@5": 36,
+     "ac@1_rate": 0.55,
+     "ac@3_rate": 0.875,
+     "ac@5_rate": 0.9,
+     "mrr@5": 0.705
+    },
+    "no_state_event|没读过": {
+     "n": 25,
+     "pool_hits": 22,
+     "ac@1": 19,
+     "ac@3": 20,
+     "ac@5": 21,
+     "ac@1_rate": 0.76,
+     "ac@3_rate": 0.8,
+     "ac@5_rate": 0.84,
+     "mrr@5": 0.783
+    }
+   }
+  },
+  "ablation_raw_feed_qwen35flash": {
+   "role": "消融",
+   "title": "换底座复验：原始序列直喂（Qwen3.5-Flash）",
+   "runs": [
+    "qwen3.5-flash/delta-rca/ablation-raw_feed/ablation_raw_feed_qwen35flash_ms4"
+   ],
+   "method": "同 MiniMax-M3 的同名消融，底座换成 Qwen3.5-Flash",
+   "note": "单跑；−33（对 9 / 错 42，p < 0.001）；首跑 31 案被端点限流（12 并发），按预注册降并发补跑 1 次后通过",
+   "overall": {
+    "n": 142,
+    "pool_hits": 136,
+    "ac@1": 77,
+    "ac@3": 90,
+    "ac@5": 111,
+    "ac@1_rate": 0.5423,
+    "ac@3_rate": 0.6338,
+    "ac@5_rate": 0.7817,
+    "mrr@5": 0.617
+   },
+   "by_route": {
+    "state_event": {
+     "n": 77,
+     "pool_hits": 76,
+     "ac@1": 51,
+     "ac@3": 56,
+     "ac@5": 68,
+     "ac@1_rate": 0.6623,
+     "ac@3_rate": 0.7273,
+     "ac@5_rate": 0.8831,
+     "mrr@5": 0.729
+    },
+    "no_state_event": {
+     "n": 65,
+     "pool_hits": 60,
+     "ac@1": 26,
+     "ac@3": 34,
+     "ac@5": 43,
+     "ac@1_rate": 0.4,
+     "ac@3_rate": 0.5231,
+     "ac@5_rate": 0.6615,
+     "mrr@5": 0.484
+    }
+   },
+   "by_ledger": {
+    "读过": {
+     "n": 72,
+     "pool_hits": 69,
+     "ac@1": 33,
+     "ac@3": 39,
+     "ac@5": 53,
+     "ac@1_rate": 0.4583,
+     "ac@3_rate": 0.5417,
+     "ac@5_rate": 0.7361,
+     "mrr@5": 0.541
+    },
+    "没读过": {
+     "n": 70,
+     "pool_hits": 67,
+     "ac@1": 44,
+     "ac@3": 51,
+     "ac@5": 58,
+     "ac@1_rate": 0.6286,
+     "ac@3_rate": 0.7286,
+     "ac@5_rate": 0.8286,
+     "mrr@5": 0.694
+    }
+   },
+   "by_route_ledger": {
+    "state_event|读过": {
+     "n": 32,
+     "pool_hits": 31,
+     "ac@1": 16,
+     "ac@3": 18,
+     "ac@5": 27,
+     "ac@1_rate": 0.5,
+     "ac@3_rate": 0.5625,
+     "ac@5_rate": 0.8438,
+     "mrr@5": 0.597
+    },
+    "state_event|没读过": {
+     "n": 45,
+     "pool_hits": 45,
+     "ac@1": 35,
+     "ac@3": 38,
+     "ac@5": 41,
+     "ac@1_rate": 0.7778,
+     "ac@3_rate": 0.8444,
+     "ac@5_rate": 0.9111,
+     "mrr@5": 0.823
+    },
+    "no_state_event|读过": {
+     "n": 40,
+     "pool_hits": 38,
+     "ac@1": 17,
+     "ac@3": 21,
+     "ac@5": 26,
+     "ac@1_rate": 0.425,
+     "ac@3_rate": 0.525,
+     "ac@5_rate": 0.65,
+     "mrr@5": 0.497
+    },
+    "no_state_event|没读过": {
+     "n": 25,
+     "pool_hits": 22,
+     "ac@1": 9,
+     "ac@3": 13,
+     "ac@5": 17,
+     "ac@1_rate": 0.36,
+     "ac@3_rate": 0.52,
+     "ac@5_rate": 0.68,
+     "mrr@5": 0.463
+    }
+   }
+  },
+  "ablation_bare_table_qwen35flash": {
+   "role": "消融",
+   "title": "换底座复验：裸表排序（Qwen3.5-Flash）",
+   "runs": [
+    "qwen3.5-flash/delta-rca/ablation-bare_table/ablation_bare_table_qwen35flash_ms4"
+   ],
+   "method": "同 MiniMax-M3 的同名消融，表取自 Qwen3.5-Flash 探路运行的归档点名",
+   "note": "单跑；−9（对 6 / 错 15，p = 0.078，不显著但方向为负，与全部六座一致）；首跑 14 案被端点限流，补跑 1 次后通过",
+   "overall": {
+    "n": 142,
+    "pool_hits": 136,
+    "ac@1": 101,
+    "ac@3": 122,
+    "ac@5": 127,
+    "ac@1_rate": 0.7113,
+    "ac@3_rate": 0.8592,
+    "ac@5_rate": 0.8944,
+    "mrr@5": 0.785
+   },
+   "by_route": {
+    "state_event": {
+     "n": 77,
+     "pool_hits": 76,
+     "ac@1": 66,
+     "ac@3": 72,
+     "ac@5": 74,
+     "ac@1_rate": 0.8571,
+     "ac@3_rate": 0.9351,
+     "ac@5_rate": 0.961,
+     "mrr@5": 0.9
+    },
+    "no_state_event": {
+     "n": 65,
+     "pool_hits": 60,
+     "ac@1": 35,
+     "ac@3": 50,
+     "ac@5": 53,
+     "ac@1_rate": 0.5385,
+     "ac@3_rate": 0.7692,
+     "ac@5_rate": 0.8154,
+     "mrr@5": 0.648
+    }
+   },
+   "by_ledger": {
+    "读过": {
+     "n": 72,
+     "pool_hits": 69,
+     "ac@1": 51,
+     "ac@3": 64,
+     "ac@5": 66,
+     "ac@1_rate": 0.7083,
+     "ac@3_rate": 0.8889,
+     "ac@5_rate": 0.9167,
+     "mrr@5": 0.797
+    },
+    "没读过": {
+     "n": 70,
+     "pool_hits": 67,
+     "ac@1": 50,
+     "ac@3": 58,
+     "ac@5": 61,
+     "ac@1_rate": 0.7143,
+     "ac@3_rate": 0.8286,
+     "ac@5_rate": 0.8714,
+     "mrr@5": 0.773
+    }
+   },
+   "by_route_ledger": {
+    "state_event|读过": {
+     "n": 32,
+     "pool_hits": 31,
+     "ac@1": 28,
+     "ac@3": 30,
+     "ac@5": 30,
+     "ac@1_rate": 0.875,
+     "ac@3_rate": 0.9375,
+     "ac@5_rate": 0.9375,
+     "mrr@5": 0.906
+    },
+    "state_event|没读过": {
+     "n": 45,
+     "pool_hits": 45,
+     "ac@1": 38,
+     "ac@3": 42,
+     "ac@5": 44,
+     "ac@1_rate": 0.8444,
+     "ac@3_rate": 0.9333,
+     "ac@5_rate": 0.9778,
+     "mrr@5": 0.896
+    },
+    "no_state_event|读过": {
+     "n": 40,
+     "pool_hits": 38,
+     "ac@1": 23,
+     "ac@3": 34,
+     "ac@5": 36,
+     "ac@1_rate": 0.575,
+     "ac@3_rate": 0.85,
+     "ac@5_rate": 0.9,
+     "mrr@5": 0.71
+    },
+    "no_state_event|没读过": {
+     "n": 25,
+     "pool_hits": 22,
+     "ac@1": 12,
+     "ac@3": 16,
+     "ac@5": 17,
+     "ac@1_rate": 0.48,
+     "ac@3_rate": 0.64,
+     "ac@5_rate": 0.68,
+     "mrr@5": 0.55
+    }
+   }
+  },
+  "ablation_reread_qwen35flash": {
+   "role": "消融",
+   "title": "换底座复验：带第一遍答案重读（Qwen3.5-Flash）",
+   "runs": [
+    "qwen3.5-flash/delta-rca/ablation-reread/ablation_reread_qwen35flash_ms4"
+   ],
+   "method": "第一遍答案与表都取自 Qwen3.5-Flash 探路运行",
+   "note": "单跑；−3（对 2 / 错 5，p = 0.453，方向为负）；首跑 16 案被端点限流，补跑 1 次后通过",
+   "overall": {
+    "n": 142,
+    "pool_hits": 136,
+    "ac@1": 107,
+    "ac@3": 126,
+    "ac@5": 133,
+    "ac@1_rate": 0.7535,
+    "ac@3_rate": 0.8873,
+    "ac@5_rate": 0.9366,
+    "mrr@5": 0.824
+   },
+   "by_route": {
+    "state_event": {
+     "n": 77,
+     "pool_hits": 76,
+     "ac@1": 62,
+     "ac@3": 72,
+     "ac@5": 74,
+     "ac@1_rate": 0.8052,
+     "ac@3_rate": 0.9351,
+     "ac@5_rate": 0.961,
+     "mrr@5": 0.87
+    },
+    "no_state_event": {
+     "n": 65,
+     "pool_hits": 60,
+     "ac@1": 45,
+     "ac@3": 54,
+     "ac@5": 59,
+     "ac@1_rate": 0.6923,
+     "ac@3_rate": 0.8308,
+     "ac@5_rate": 0.9077,
+     "mrr@5": 0.77
+    }
+   },
+   "by_ledger": {
+    "读过": {
+     "n": 72,
+     "pool_hits": 69,
+     "ac@1": 55,
+     "ac@3": 65,
+     "ac@5": 67,
+     "ac@1_rate": 0.7639,
+     "ac@3_rate": 0.9028,
+     "ac@5_rate": 0.9306,
+     "mrr@5": 0.833
+    },
+    "没读过": {
+     "n": 70,
+     "pool_hits": 67,
+     "ac@1": 52,
+     "ac@3": 61,
+     "ac@5": 66,
+     "ac@1_rate": 0.7429,
+     "ac@3_rate": 0.8714,
+     "ac@5_rate": 0.9429,
+     "mrr@5": 0.815
+    }
+   },
+   "by_route_ledger": {
+    "state_event|读过": {
+     "n": 32,
+     "pool_hits": 31,
+     "ac@1": 26,
+     "ac@3": 30,
+     "ac@5": 30,
+     "ac@1_rate": 0.8125,
+     "ac@3_rate": 0.9375,
+     "ac@5_rate": 0.9375,
+     "mrr@5": 0.875
+    },
+    "state_event|没读过": {
+     "n": 45,
+     "pool_hits": 45,
+     "ac@1": 36,
+     "ac@3": 42,
+     "ac@5": 44,
+     "ac@1_rate": 0.8,
+     "ac@3_rate": 0.9333,
+     "ac@5_rate": 0.9778,
+     "mrr@5": 0.867
+    },
+    "no_state_event|读过": {
+     "n": 40,
+     "pool_hits": 38,
+     "ac@1": 29,
+     "ac@3": 35,
+     "ac@5": 37,
+     "ac@1_rate": 0.725,
+     "ac@3_rate": 0.875,
+     "ac@5_rate": 0.925,
+     "mrr@5": 0.8
+    },
+    "no_state_event|没读过": {
+     "n": 25,
+     "pool_hits": 22,
+     "ac@1": 16,
+     "ac@3": 19,
+     "ac@5": 22,
+     "ac@1_rate": 0.64,
+     "ac@3_rate": 0.76,
+     "ac@5_rate": 0.88,
+     "mrr@5": 0.721
+    }
+   }
+  },
+  "ablation_nofacts_m31flash": {
+   "role": "消融",
+   "title": "换底座复验：去模型读表判读（MiniMax-M3.1-Flash）",
+   "runs": [
+    "minimax-m3.1-flash/delta-rca/ablation-nofacts/ablation_nofacts_m31flash_ms4"
+   ],
+   "method": "同 MiniMax-M3 的同名消融，输入换成 MiniMax-M3.1-Flash 的候选池；零 LLM 的确定性计算",
+   "note": "对 M3.1-Flash 单跑基线（114）−39（对 11 / 错 50，p < 0.001）",
+   "overall": {
+    "n": 142,
+    "pool_hits": 137,
+    "ac@1": 75,
+    "ac@3": 101,
+    "ac@5": 115,
+    "ac@1_rate": 0.5282,
+    "ac@3_rate": 0.7113,
+    "ac@5_rate": 0.8099,
+    "mrr@5": 0.626
+   },
+   "by_route": {
+    "state_event": {
+     "n": 77,
+     "pool_hits": 76,
+     "ac@1": 33,
+     "ac@3": 45,
+     "ac@5": 57,
+     "ac@1_rate": 0.4286,
+     "ac@3_rate": 0.5844,
+     "ac@5_rate": 0.7403,
+     "mrr@5": 0.524
+    },
+    "no_state_event": {
+     "n": 65,
+     "pool_hits": 61,
+     "ac@1": 42,
+     "ac@3": 56,
+     "ac@5": 58,
+     "ac@1_rate": 0.6462,
+     "ac@3_rate": 0.8615,
+     "ac@5_rate": 0.8923,
+     "mrr@5": 0.748
+    }
+   },
+   "by_ledger": {
+    "读过": {
+     "n": 72,
+     "pool_hits": 70,
+     "ac@1": 36,
+     "ac@3": 55,
+     "ac@5": 62,
+     "ac@1_rate": 0.5,
+     "ac@3_rate": 0.7639,
+     "ac@5_rate": 0.8611,
+     "mrr@5": 0.636
+    },
+    "没读过": {
+     "n": 70,
+     "pool_hits": 67,
+     "ac@1": 39,
+     "ac@3": 46,
+     "ac@5": 53,
+     "ac@1_rate": 0.5571,
+     "ac@3_rate": 0.6571,
+     "ac@5_rate": 0.7571,
+     "mrr@5": 0.617
+    }
+   },
+   "by_route_ledger": {
+    "state_event|读过": {
+     "n": 32,
+     "pool_hits": 31,
+     "ac@1": 13,
+     "ac@3": 19,
+     "ac@5": 25,
+     "ac@1_rate": 0.4062,
+     "ac@3_rate": 0.5938,
+     "ac@5_rate": 0.7812,
+     "mrr@5": 0.523
+    },
+    "state_event|没读过": {
+     "n": 45,
+     "pool_hits": 45,
+     "ac@1": 20,
+     "ac@3": 26,
+     "ac@5": 32,
+     "ac@1_rate": 0.4444,
+     "ac@3_rate": 0.5778,
+     "ac@5_rate": 0.7111,
+     "mrr@5": 0.524
+    },
+    "no_state_event|读过": {
+     "n": 40,
+     "pool_hits": 39,
+     "ac@1": 23,
+     "ac@3": 36,
+     "ac@5": 37,
+     "ac@1_rate": 0.575,
+     "ac@3_rate": 0.9,
+     "ac@5_rate": 0.925,
+     "mrr@5": 0.726
+    },
+    "no_state_event|没读过": {
+     "n": 25,
+     "pool_hits": 22,
+     "ac@1": 19,
+     "ac@3": 20,
+     "ac@5": 21,
+     "ac@1_rate": 0.76,
+     "ac@3_rate": 0.8,
+     "ac@5_rate": 0.84,
+     "mrr@5": 0.783
+    }
+   }
+  },
+  "ablation_raw_feed_m31flash": {
+   "role": "消融",
+   "title": "换底座复验：原始序列直喂（MiniMax-M3.1-Flash）",
+   "runs": [
+    "minimax-m3.1-flash/delta-rca/ablation-raw_feed/ablation_raw_feed_m31flash_ms4"
+   ],
+   "method": "同 MiniMax-M3 的同名消融，底座换成 MiniMax-M3.1-Flash（思考低档）",
+   "note": "单跑；−19（对 9 / 错 28，p = 0.003）；一次跑成零失败",
+   "overall": {
+    "n": 142,
+    "pool_hits": 137,
+    "ac@1": 95,
+    "ac@3": 119,
+    "ac@5": 123,
+    "ac@1_rate": 0.669,
+    "ac@3_rate": 0.838,
+    "ac@5_rate": 0.8662,
+    "mrr@5": 0.753
+   },
+   "by_route": {
+    "state_event": {
+     "n": 77,
+     "pool_hits": 76,
+     "ac@1": 66,
+     "ac@3": 70,
+     "ac@5": 71,
+     "ac@1_rate": 0.8571,
+     "ac@3_rate": 0.9091,
+     "ac@5_rate": 0.9221,
+     "mrr@5": 0.886
+    },
+    "no_state_event": {
+     "n": 65,
+     "pool_hits": 61,
+     "ac@1": 29,
+     "ac@3": 49,
+     "ac@5": 52,
+     "ac@1_rate": 0.4462,
+     "ac@3_rate": 0.7538,
+     "ac@5_rate": 0.8,
+     "mrr@5": 0.595
+    }
+   },
+   "by_ledger": {
+    "读过": {
+     "n": 72,
+     "pool_hits": 70,
+     "ac@1": 44,
+     "ac@3": 60,
+     "ac@5": 61,
+     "ac@1_rate": 0.6111,
+     "ac@3_rate": 0.8333,
+     "ac@5_rate": 0.8472,
+     "mrr@5": 0.714
+    },
+    "没读过": {
+     "n": 70,
+     "pool_hits": 67,
+     "ac@1": 51,
+     "ac@3": 59,
+     "ac@5": 62,
+     "ac@1_rate": 0.7286,
+     "ac@3_rate": 0.8429,
+     "ac@5_rate": 0.8857,
+     "mrr@5": 0.793
+    }
+   },
+   "by_route_ledger": {
+    "state_event|读过": {
+     "n": 32,
+     "pool_hits": 31,
+     "ac@1": 26,
+     "ac@3": 28,
+     "ac@5": 28,
+     "ac@1_rate": 0.8125,
+     "ac@3_rate": 0.875,
+     "ac@5_rate": 0.875,
+     "mrr@5": 0.844
+    },
+    "state_event|没读过": {
+     "n": 45,
+     "pool_hits": 45,
+     "ac@1": 40,
+     "ac@3": 42,
+     "ac@5": 43,
+     "ac@1_rate": 0.8889,
+     "ac@3_rate": 0.9333,
+     "ac@5_rate": 0.9556,
+     "mrr@5": 0.917
+    },
+    "no_state_event|读过": {
+     "n": 40,
+     "pool_hits": 39,
+     "ac@1": 18,
+     "ac@3": 32,
+     "ac@5": 33,
+     "ac@1_rate": 0.45,
+     "ac@3_rate": 0.8,
+     "ac@5_rate": 0.825,
+     "mrr@5": 0.61
+    },
+    "no_state_event|没读过": {
+     "n": 25,
+     "pool_hits": 22,
+     "ac@1": 11,
+     "ac@3": 17,
+     "ac@5": 19,
+     "ac@1_rate": 0.44,
+     "ac@3_rate": 0.68,
+     "ac@5_rate": 0.76,
+     "mrr@5": 0.571
+    }
+   }
+  },
+  "ablation_bare_table_m31flash": {
+   "role": "消融",
+   "title": "换底座复验：裸表排序（MiniMax-M3.1-Flash）",
+   "runs": [
+    "minimax-m3.1-flash/delta-rca/ablation-bare_table/ablation_bare_table_m31flash_ms4"
+   ],
+   "method": "同 MiniMax-M3 的同名消融，表取自 M3.1-Flash 探路运行的归档点名",
+   "note": "单跑；−24（对 8 / 错 32，p < 0.001，显著）；一次跑成零失败",
+   "overall": {
+    "n": 142,
+    "pool_hits": 137,
+    "ac@1": 90,
+    "ac@3": 122,
+    "ac@5": 135,
+    "ac@1_rate": 0.6338,
+    "ac@3_rate": 0.8592,
+    "ac@5_rate": 0.9507,
+    "mrr@5": 0.757
+   },
+   "by_route": {
+    "state_event": {
+     "n": 77,
+     "pool_hits": 76,
+     "ac@1": 58,
+     "ac@3": 72,
+     "ac@5": 75,
+     "ac@1_rate": 0.7532,
+     "ac@3_rate": 0.9351,
+     "ac@5_rate": 0.974,
+     "mrr@5": 0.848
+    },
+    "no_state_event": {
+     "n": 65,
+     "pool_hits": 61,
+     "ac@1": 32,
+     "ac@3": 50,
+     "ac@5": 60,
+     "ac@1_rate": 0.4923,
+     "ac@3_rate": 0.7692,
+     "ac@5_rate": 0.9231,
+     "mrr@5": 0.649
+    }
+   },
+   "by_ledger": {
+    "读过": {
+     "n": 72,
+     "pool_hits": 70,
+     "ac@1": 46,
+     "ac@3": 62,
+     "ac@5": 70,
+     "ac@1_rate": 0.6389,
+     "ac@3_rate": 0.8611,
+     "ac@5_rate": 0.9722,
+     "mrr@5": 0.763
+    },
+    "没读过": {
+     "n": 70,
+     "pool_hits": 67,
+     "ac@1": 44,
+     "ac@3": 60,
+     "ac@5": 65,
+     "ac@1_rate": 0.6286,
+     "ac@3_rate": 0.8571,
+     "ac@5_rate": 0.9286,
+     "mrr@5": 0.75
+    }
+   },
+   "by_route_ledger": {
+    "state_event|读过": {
+     "n": 32,
+     "pool_hits": 31,
+     "ac@1": 23,
+     "ac@3": 29,
+     "ac@5": 31,
+     "ac@1_rate": 0.7188,
+     "ac@3_rate": 0.9062,
+     "ac@5_rate": 0.9688,
+     "mrr@5": 0.82
+    },
+    "state_event|没读过": {
+     "n": 45,
+     "pool_hits": 45,
+     "ac@1": 35,
+     "ac@3": 43,
+     "ac@5": 44,
+     "ac@1_rate": 0.7778,
+     "ac@3_rate": 0.9556,
+     "ac@5_rate": 0.9778,
+     "mrr@5": 0.869
+    },
+    "no_state_event|读过": {
+     "n": 40,
+     "pool_hits": 39,
+     "ac@1": 23,
+     "ac@3": 33,
+     "ac@5": 39,
+     "ac@1_rate": 0.575,
+     "ac@3_rate": 0.825,
+     "ac@5_rate": 0.975,
+     "mrr@5": 0.718
+    },
+    "no_state_event|没读过": {
+     "n": 25,
+     "pool_hits": 22,
+     "ac@1": 9,
+     "ac@3": 17,
+     "ac@5": 21,
+     "ac@1_rate": 0.36,
+     "ac@3_rate": 0.68,
+     "ac@5_rate": 0.84,
+     "mrr@5": 0.538
+    }
+   }
+  },
+  "ablation_reread_m31flash": {
+   "role": "消融",
+   "title": "换底座复验：带第一遍答案重读（MiniMax-M3.1-Flash）",
+   "runs": [
+    "minimax-m3.1-flash/delta-rca/ablation-reread/ablation_reread_m31flash_ms4"
+   ],
+   "method": "第一遍答案与表都取自 M3.1-Flash 探路运行",
+   "note": "单跑；−6（对 3 / 错 9，p = 0.146，方向为负）；一次跑成零失败",
+   "overall": {
+    "n": 142,
+    "pool_hits": 137,
+    "ac@1": 108,
+    "ac@3": 129,
+    "ac@5": 135,
+    "ac@1_rate": 0.7606,
+    "ac@3_rate": 0.9085,
+    "ac@5_rate": 0.9507,
+    "mrr@5": 0.838
+   },
+   "by_route": {
+    "state_event": {
+     "n": 77,
+     "pool_hits": 76,
+     "ac@1": 73,
+     "ac@3": 75,
+     "ac@5": 75,
+     "ac@1_rate": 0.9481,
+     "ac@3_rate": 0.974,
+     "ac@5_rate": 0.974,
+     "mrr@5": 0.959
+    },
+    "no_state_event": {
+     "n": 65,
+     "pool_hits": 61,
+     "ac@1": 35,
+     "ac@3": 54,
+     "ac@5": 60,
+     "ac@1_rate": 0.5385,
+     "ac@3_rate": 0.8308,
+     "ac@5_rate": 0.9231,
+     "mrr@5": 0.694
+    }
+   },
+   "by_ledger": {
+    "读过": {
+     "n": 72,
+     "pool_hits": 70,
+     "ac@1": 50,
+     "ac@3": 67,
+     "ac@5": 70,
+     "ac@1_rate": 0.6944,
+     "ac@3_rate": 0.9306,
+     "ac@5_rate": 0.9722,
+     "mrr@5": 0.808
+    },
+    "没读过": {
+     "n": 70,
+     "pool_hits": 67,
+     "ac@1": 58,
+     "ac@3": 62,
+     "ac@5": 65,
+     "ac@1_rate": 0.8286,
+     "ac@3_rate": 0.8857,
+     "ac@5_rate": 0.9286,
+     "mrr@5": 0.868
+    }
+   },
+   "by_route_ledger": {
+    "state_event|读过": {
+     "n": 32,
+     "pool_hits": 31,
+     "ac@1": 29,
+     "ac@3": 31,
+     "ac@5": 31,
+     "ac@1_rate": 0.9062,
+     "ac@3_rate": 0.9688,
+     "ac@5_rate": 0.9688,
+     "mrr@5": 0.932
+    },
+    "state_event|没读过": {
+     "n": 45,
+     "pool_hits": 45,
+     "ac@1": 44,
+     "ac@3": 44,
+     "ac@5": 44,
+     "ac@1_rate": 0.9778,
+     "ac@3_rate": 0.9778,
+     "ac@5_rate": 0.9778,
+     "mrr@5": 0.978
+    },
+    "no_state_event|读过": {
+     "n": 40,
+     "pool_hits": 39,
+     "ac@1": 21,
+     "ac@3": 36,
+     "ac@5": 39,
+     "ac@1_rate": 0.525,
+     "ac@3_rate": 0.9,
+     "ac@5_rate": 0.975,
+     "mrr@5": 0.709
+    },
+    "no_state_event|没读过": {
+     "n": 25,
+     "pool_hits": 22,
+     "ac@1": 14,
+     "ac@3": 18,
+     "ac@5": 21,
+     "ac@1_rate": 0.56,
+     "ac@3_rate": 0.72,
+     "ac@5_rate": 0.84,
+     "mrr@5": 0.67
+    }
+   }
+  },
+  "baseline_ds_zeroshot": {
+   "role": "基线",
+   "title": "zero-shot × DeepSeek-V4.1-Flash（默认档）",
+   "runs": [
+    "deepseek-v4.1-flash/zeroshot/default/eval-baseline-zeroshot-dsflash-142"
+   ],
+   "method": "v1 评价协议同一运行（统一尺子重算）",
+   "note": "沿革运行登记（2026-12-13，总表需要；零花费）",
+   "overall": {
+    "n": 142,
+    "pool_hits": 0,
+    "ac@1": 83,
+    "ac@3": 94,
+    "ac@5": 107,
+    "ac@1_rate": 0.5845,
+    "ac@3_rate": 0.662,
+    "ac@5_rate": 0.7535,
+    "mrr@5": 0.637
+   }
+  },
+  "baseline_gpt_zeroshot": {
+   "role": "基线",
+   "title": "zero-shot × GPT-5.6-Terra（suppress 档，与本方法 GPT 口径一致）",
+   "runs": [
+    "gpt-5.6-terra/zeroshot/suppress/eval-baseline-zeroshot-terra-suppress"
+   ],
+   "method": "v1 评价协议同一运行（统一尺子重算）",
+   "note": "沿革运行登记（2026-12-13，总表需要；零花费）",
+   "overall": {
+    "n": 142,
+    "pool_hits": 0,
+    "ac@1": 51,
+    "ac@3": 77,
+    "ac@5": 110,
+    "ac@1_rate": 0.3592,
+    "ac@3_rate": 0.5423,
+    "ac@5_rate": 0.7746,
+    "mrr@5": 0.492
+   }
+  },
+  "baseline_qwen_zeroshot": {
+   "role": "基线",
+   "title": "zero-shot × Qwen3.5-Plus（默认档）",
+   "runs": [
+    "qwen3.5-plus/zeroshot/default/eval-baseline-zeroshot-qwen35plus-142"
+   ],
+   "method": "v1 评价协议同一运行（统一尺子重算）",
+   "note": "沿革运行登记（2026-12-13，总表需要；零花费）",
+   "overall": {
+    "n": 142,
+    "pool_hits": 0,
+    "ac@1": 59,
+    "ac@3": 84,
+    "ac@5": 102,
+    "ac@1_rate": 0.4155,
+    "ac@3_rate": 0.5915,
+    "ac@5_rate": 0.7183,
+    "mrr@5": 0.523
+   }
+  },
+  "baseline_qwen_cot": {
+   "role": "基线",
+   "title": "CoT prompting × Qwen3.5-Plus（默认档）",
+   "runs": [
+    "qwen3.5-plus/cot/default/eval-baseline-cot-qwen35plus-142"
+   ],
+   "method": "v1 评价协议同一运行（统一尺子重算）",
+   "note": "沿革运行登记（2026-12-13，总表需要；零花费）",
+   "overall": {
+    "n": 142,
+    "pool_hits": 0,
+    "ac@1": 25,
+    "ac@3": 70,
+    "ac@5": 112,
+    "ac@1_rate": 0.1761,
+    "ac@3_rate": 0.493,
+    "ac@5_rate": 0.7887,
+    "mrr@5": 0.373
+   }
+  },
+  "baseline_qwen_react": {
+   "role": "基线",
+   "title": "ReAct × Qwen3.5-Plus（默认档）",
+   "runs": [
+    "qwen3.5-plus/react/default/eval-baseline-react-qwen35plus-142"
+   ],
+   "method": "v1 评价协议同一运行（统一尺子重算）",
+   "note": "沿革运行登记（2026-12-13，总表需要；零花费）",
+   "overall": {
+    "n": 142,
+    "pool_hits": 0,
+    "ac@1": 70,
+    "ac@3": 105,
+    "ac@5": 116,
+    "ac@1_rate": 0.493,
+    "ac@3_rate": 0.7394,
+    "ac@5_rate": 0.8169,
+    "mrr@5": 0.621
+   }
+  },
+  "baseline_qwen_mabc": {
+   "role": "基线",
+   "title": "mABC × Qwen3.5-Plus（默认档）",
+   "runs": [
+    "qwen3.5-plus/mabc/default/eval-baseline-mabc-qwen35plus-142"
+   ],
+   "method": "v1 评价协议同一运行（统一尺子重算）",
+   "note": "沿革运行登记（2026-12-13，总表需要；零花费）",
+   "overall": {
+    "n": 142,
+    "pool_hits": 0,
+    "ac@1": 52,
+    "ac@3": 98,
+    "ac@5": 117,
+    "ac@1_rate": 0.3662,
+    "ac@3_rate": 0.6901,
+    "ac@5_rate": 0.8239,
+    "mrr@5": 0.549
+   }
+  },
+  "baseline_qwen_microrca": {
+   "role": "基线",
+   "title": "MicroRCA-Agent × Qwen3.5-Plus（默认档）",
+   "runs": [
+    "qwen3.5-plus/microrca-agent/default/eval-baseline-mra-qwen35plus-142"
+   ],
+   "method": "v1 评价协议同一运行（统一尺子重算）",
+   "note": "沿革运行登记（2026-12-13，总表需要；零花费）",
+   "overall": {
+    "n": 142,
+    "pool_hits": 0,
+    "ac@1": 21,
+    "ac@3": 61,
+    "ac@5": 84,
+    "ac@1_rate": 0.1479,
+    "ac@3_rate": 0.4296,
+    "ac@5_rate": 0.5915,
+    "mrr@5": 0.304
+   }
+  },
+  "baseline_qwen_trioxpert": {
+   "role": "基线",
+   "title": "TrioXpert × Qwen3.5-Plus（默认档）",
+   "runs": [
+    "qwen3.5-plus/trioxpert/default/eval-baseline-trioxpert-qwen35plus-142"
+   ],
+   "method": "v1 评价协议同一运行（统一尺子重算）",
+   "note": "沿革运行登记（2026-12-13，总表需要；零花费）",
+   "overall": {
+    "n": 142,
+    "pool_hits": 0,
+    "ac@1": 52,
+    "ac@3": 93,
+    "ac@5": 113,
+    "ac@1_rate": 0.3662,
+    "ac@3_rate": 0.6549,
+    "ac@5_rate": 0.7958,
+    "mrr@5": 0.518
+   }
+  },
+  "baseline_qwen_fewshot": {
+   "role": "基线",
+   "title": "few-shot × Qwen3.5-Plus（默认档）",
+   "runs": [
+    "qwen3.5-plus/fewshot/default/eval-baseline-fewshot-qwen35plus-142"
+   ],
+   "method": "v1 评价协议同一运行（统一尺子重算）",
+   "note": "沿革运行登记（2026-12-13，总表需要；零花费）",
+   "overall": {
+    "n": 142,
+    "pool_hits": 0,
+    "ac@1": 21,
+    "ac@3": 54,
+    "ac@5": 87,
+    "ac@1_rate": 0.1479,
+    "ac@3_rate": 0.3803,
+    "ac@5_rate": 0.6127,
+    "mrr@5": 0.295
+   }
+  },
+  "baseline_qwen35flash_zeroshot": {
+   "role": "基线",
+   "title": "zero-shot × Qwen3.5-Flash（默认档，不思考）",
+   "runs": [
+    "qwen3.5-flash/zeroshot/default/eval-baseline-zeroshot-qwen35flash-142"
+   ],
+   "method": "v1 评价协议同一运行（统一尺子重算）",
+   "note": "沿革运行登记（2026-12-13，六底座总表需要；零花费）",
+   "overall": {
+    "n": 142,
+    "pool_hits": 0,
+    "ac@1": 38,
+    "ac@3": 72,
+    "ac@5": 96,
+    "ac@1_rate": 0.2676,
+    "ac@3_rate": 0.507,
+    "ac@5_rate": 0.6761,
+    "mrr@5": 0.407
+   }
+  },
+  "baseline_qwen35flash_cot": {
+   "role": "基线",
+   "title": "CoT × Qwen3.5-Flash（默认档，不思考）",
+   "runs": [
+    "qwen3.5-flash/cot/default/eval-baseline-cot-qwen35flash-142"
+   ],
+   "method": "v1 评价协议同一运行（统一尺子重算）",
+   "note": "沿革运行登记（2026-12-13，六底座总表需要；零花费）",
+   "overall": {
+    "n": 142,
+    "pool_hits": 0,
+    "ac@1": 15,
+    "ac@3": 64,
+    "ac@5": 104,
+    "ac@1_rate": 0.1056,
+    "ac@3_rate": 0.4507,
+    "ac@5_rate": 0.7324,
+    "mrr@5": 0.305
+   }
+  },
+  "baseline_qwen35flash_fewshot": {
+   "role": "基线",
+   "title": "few-shot × Qwen3.5-Flash（默认档，不思考）",
+   "runs": [
+    "qwen3.5-flash/fewshot/default/eval-baseline-fewshot-qwen35flash-142"
+   ],
+   "method": "v1 评价协议同一运行（统一尺子重算）",
+   "note": "沿革运行登记（2026-12-13，六底座总表需要；零花费）",
+   "overall": {
+    "n": 142,
+    "pool_hits": 0,
+    "ac@1": 49,
+    "ac@3": 77,
+    "ac@5": 106,
+    "ac@1_rate": 0.3451,
+    "ac@3_rate": 0.5423,
+    "ac@5_rate": 0.7465,
+    "mrr@5": 0.476
+   }
+  },
+  "baseline_qwen35flash_react": {
+   "role": "基线",
+   "title": "ReAct × Qwen3.5-Flash（默认档，不思考）",
+   "runs": [
+    "qwen3.5-flash/react/default/eval-baseline-react-qwen35flash-142"
+   ],
+   "method": "v1 评价协议同一运行（统一尺子重算）",
+   "note": "沿革运行登记（2026-12-13，六底座总表需要；零花费）",
+   "overall": {
+    "n": 142,
+    "pool_hits": 0,
+    "ac@1": 33,
+    "ac@3": 94,
+    "ac@5": 109,
+    "ac@1_rate": 0.2324,
+    "ac@3_rate": 0.662,
+    "ac@5_rate": 0.7676,
+    "mrr@5": 0.455
+   }
+  },
+  "baseline_qwen35flash_mabc": {
+   "role": "基线",
+   "title": "mABC × Qwen3.5-Flash（默认档，不思考）",
+   "runs": [
+    "qwen3.5-flash/mabc/default/eval-baseline-mabc-qwen35flash-142"
+   ],
+   "method": "v1 评价协议同一运行（统一尺子重算）",
+   "note": "沿革运行登记（2026-12-13，六底座总表需要；登记时零花费）；2026-12-14 首遍 108 案没出榜的案补跑后覆盖（每案最多 6 遍、取首次出榜；首遍 9 / 19 / 27），补跑有花费，见 MAIN_RESULTS.md §5.3",
+   "overall": {
+    "n": 142,
+    "pool_hits": 0,
+    "ac@1": 31,
+    "ac@3": 82,
+    "ac@5": 116,
+    "ac@1_rate": 0.2183,
+    "ac@3_rate": 0.5775,
+    "ac@5_rate": 0.8169,
+    "mrr@5": 0.427
+   }
+  },
+  "baseline_qwen35flash_microrca_agent": {
+   "role": "基线",
+   "title": "MicroRCA-Agent × Qwen3.5-Flash（默认档，不思考）",
+   "runs": [
+    "qwen3.5-flash/microrca-agent/default/eval-baseline-mra-qwen35flash-142"
+   ],
+   "method": "v1 评价协议同一运行（统一尺子重算）",
+   "note": "沿革运行登记（2026-12-13，六底座总表需要；零花费）",
+   "overall": {
+    "n": 142,
+    "pool_hits": 0,
+    "ac@1": 46,
+    "ac@3": 79,
+    "ac@5": 98,
+    "ac@1_rate": 0.3239,
+    "ac@3_rate": 0.5563,
+    "ac@5_rate": 0.6901,
+    "mrr@5": 0.456
+   }
+  },
+  "baseline_qwen35flash_trioxpert": {
+   "role": "基线",
+   "title": "TrioXpert × Qwen3.5-Flash（默认档，不思考）",
+   "runs": [
+    "qwen3.5-flash/trioxpert/default/eval-baseline-trioxpert-qwen35flash-142"
+   ],
+   "method": "v1 评价协议同一运行（统一尺子重算）",
+   "note": "沿革运行登记（2026-12-13，六底座总表需要；零花费）",
+   "overall": {
+    "n": 142,
+    "pool_hits": 0,
+    "ac@1": 43,
+    "ac@3": 88,
+    "ac@5": 103,
+    "ac@1_rate": 0.3028,
+    "ac@3_rate": 0.6197,
+    "ac@5_rate": 0.7254,
+    "mrr@5": 0.463
+   }
+  },
+  "baseline_stat_baro": {
+   "role": "基线",
+   "title": "BARO（统计方法，无底座）",
+   "runs": [
+    "none/baro/default/eval-baseline-baro-142"
+   ],
+   "method": "v1 论文主表同一运行",
+   "note": "",
+   "overall": {
+    "n": 142,
+    "pool_hits": 0,
+    "ac@1": 41,
+    "ac@3": 88,
+    "ac@5": 100,
+    "ac@1_rate": 0.2887,
+    "ac@3_rate": 0.6197,
+    "ac@5_rate": 0.7042,
+    "mrr@5": 0.453
+   }
+  },
+  "baseline_stat_pyrca": {
+   "role": "基线",
+   "title": "PyRCA（统计方法，无底座）",
+   "runs": [
+    "none/pyrca/default/eval-baseline-pyrca-142"
+   ],
+   "method": "v1 论文主表同一运行",
+   "note": "",
+   "overall": {
+    "n": 142,
+    "pool_hits": 0,
+    "ac@1": 64,
+    "ac@3": 85,
+    "ac@5": 92,
+    "ac@1_rate": 0.4507,
+    "ac@3_rate": 0.5986,
+    "ac@5_rate": 0.6479,
+    "mrr@5": 0.525
+   }
+  },
+  "baseline_stat_causalrca": {
+   "role": "基线",
+   "title": "CausalRCA（统计方法，无底座）",
+   "runs": [
+    "none/causalrca/default/eval-baseline-causalrca-142"
+   ],
+   "method": "v1 论文主表同一运行",
+   "note": "",
+   "overall": {
+    "n": 142,
+    "pool_hits": 0,
+    "ac@1": 6,
+    "ac@3": 38,
+    "ac@5": 66,
+    "ac@1_rate": 0.0423,
+    "ac@3_rate": 0.2676,
+    "ac@5_rate": 0.4648,
+    "mrr@5": 0.189
+   }
+  },
+  "baseline_stat_microrank": {
+   "role": "基线",
+   "title": "MicroRank（统计方法，无底座）",
+   "runs": [
+    "none/microrank/default/eval-baseline-microrank-142"
+   ],
+   "method": "v1 论文主表同一运行",
+   "note": "",
+   "overall": {
+    "n": 142,
+    "pool_hits": 0,
+    "ac@1": 12,
+    "ac@3": 34,
+    "ac@5": 34,
+    "ac@1_rate": 0.0845,
+    "ac@3_rate": 0.2394,
+    "ac@5_rate": 0.2394,
+    "mrr@5": 0.143
+   }
+  },
+  "baseline_stat_easyrca": {
+   "role": "基线",
+   "title": "EasyRCA（统计方法，无底座）",
+   "runs": [
+    "none/easyrca/default/eval-baseline-easyrca-142"
+   ],
+   "method": "v1 论文主表同一运行",
+   "note": "",
+   "overall": {
+    "n": 142,
+    "pool_hits": 0,
+    "ac@1": 6,
+    "ac@3": 22,
+    "ac@5": 22,
+    "ac@1_rate": 0.0423,
+    "ac@3_rate": 0.1549,
+    "ac@5_rate": 0.1549,
+    "mrr@5": 0.096
+   }
+  },
+  "baseline_stat_tracerca": {
+   "role": "基线",
+   "title": "TraceRCA（统计方法，无底座）",
+   "runs": [
+    "none/tracerca/default/eval-baseline-tracerca-142"
+   ],
+   "method": "v1 论文主表同一运行",
+   "note": "",
+   "overall": {
+    "n": 142,
+    "pool_hits": 0,
+    "ac@1": 22,
+    "ac@3": 32,
+    "ac@5": 36,
+    "ac@1_rate": 0.1549,
+    "ac@3_rate": 0.2254,
+    "ac@5_rate": 0.2535,
+    "mrr@5": 0.191
+   }
+  },
+  "baseline_stat_nezha": {
+   "role": "基线",
+   "title": "Nezha（统计方法，无底座）",
+   "runs": [
+    "none/nezha/default/eval-baseline-nezha-142"
+   ],
+   "method": "v1 论文主表同一运行",
+   "note": "",
+   "overall": {
+    "n": 142,
+    "pool_hits": 0,
+    "ac@1": 15,
+    "ac@3": 60,
+    "ac@5": 87,
+    "ac@1_rate": 0.1056,
+    "ac@3_rate": 0.4225,
+    "ac@5_rate": 0.6127,
+    "mrr@5": 0.286
+   }
+  },
+  "baseline_stat_rcd": {
+   "role": "基线",
+   "title": "RCD（统计方法，无底座）",
+   "runs": [
+    "none/rcd/default/eval-baseline-rcd-142"
+   ],
+   "method": "v1 论文主表同一运行",
+   "note": "",
+   "overall": {
+    "n": 142,
+    "pool_hits": 0,
+    "ac@1": 13,
+    "ac@3": 36,
+    "ac@5": 73,
+    "ac@1_rate": 0.0915,
+    "ac@3_rate": 0.2535,
+    "ac@5_rate": 0.5141,
+    "mrr@5": 0.214
+   }
+  },
+  "baseline_m3_zeroshot": {
+   "role": "基线",
+   "title": "zero-shot × MiniMax-M3（默认档）",
+   "runs": [
+    "minimax-m3/zeroshot/default/eval-baseline-zeroshot"
+   ],
+   "method": "v1 论文主表同一运行",
+   "note": "",
+   "overall": {
+    "n": 142,
+    "pool_hits": 0,
+    "ac@1": 70,
+    "ac@3": 91,
+    "ac@5": 107,
+    "ac@1_rate": 0.493,
+    "ac@3_rate": 0.6408,
+    "ac@5_rate": 0.7535,
+    "mrr@5": 0.587
+   }
+  },
+  "baseline_m3_cot": {
+   "role": "基线",
+   "title": "CoT prompting × MiniMax-M3（默认档）",
+   "runs": [
+    "minimax-m3/cot/default/eval-baseline-cot-142"
+   ],
+   "method": "v1 论文主表同一运行",
+   "note": "",
+   "overall": {
+    "n": 142,
+    "pool_hits": 0,
+    "ac@1": 41,
+    "ac@3": 87,
+    "ac@5": 116,
+    "ac@1_rate": 0.2887,
+    "ac@3_rate": 0.6127,
+    "ac@5_rate": 0.8169,
+    "mrr@5": 0.478
+   }
+  },
+  "baseline_m3_react": {
+   "role": "基线",
+   "title": "ReAct × MiniMax-M3（默认档）",
+   "runs": [
+    "minimax-m3/react/default/eval-baseline-react-142"
+   ],
+   "method": "v1 论文主表同一运行",
+   "note": "",
+   "overall": {
+    "n": 142,
+    "pool_hits": 0,
+    "ac@1": 56,
+    "ac@3": 99,
+    "ac@5": 114,
+    "ac@1_rate": 0.3944,
+    "ac@3_rate": 0.6972,
+    "ac@5_rate": 0.8028,
+    "mrr@5": 0.551
+   }
+  },
+  "baseline_m3_mabc": {
+   "role": "基线",
+   "title": "mABC × MiniMax-M3（默认档）",
+   "runs": [
+    "minimax-m3/mabc/default/eval-baseline-mabc-142"
+   ],
+   "method": "v1 论文主表同一运行",
+   "note": "",
+   "overall": {
+    "n": 142,
+    "pool_hits": 0,
+    "ac@1": 50,
+    "ac@3": 87,
+    "ac@5": 110,
+    "ac@1_rate": 0.3521,
+    "ac@3_rate": 0.6127,
+    "ac@5_rate": 0.7746,
+    "mrr@5": 0.5
+   }
+  },
+  "baseline_m3_microrca_agent": {
+   "role": "基线",
+   "title": "MicroRCA-Agent × MiniMax-M3（默认档）",
+   "runs": [
+    "minimax-m3/microrca-agent/default/eval-baseline-microrca-agent-142"
+   ],
+   "method": "v1 论文主表同一运行",
+   "note": "",
+   "overall": {
+    "n": 142,
+    "pool_hits": 0,
+    "ac@1": 31,
+    "ac@3": 73,
+    "ac@5": 98,
+    "ac@1_rate": 0.2183,
+    "ac@3_rate": 0.5141,
+    "ac@5_rate": 0.6901,
+    "mrr@5": 0.385
+   }
+  },
+  "baseline_m3_trioxpert": {
+   "role": "基线",
+   "title": "TrioXpert × MiniMax-M3（默认档）",
+   "runs": [
+    "minimax-m3/trioxpert/default/eval-baseline-trioxpert"
+   ],
+   "method": "v1 论文主表同一运行",
+   "note": "",
+   "overall": {
+    "n": 142,
+    "pool_hits": 0,
+    "ac@1": 53,
+    "ac@3": 87,
+    "ac@5": 104,
+    "ac@1_rate": 0.3732,
+    "ac@3_rate": 0.6127,
+    "ac@5_rate": 0.7324,
+    "mrr@5": 0.505
+   }
+  },
+  "baseline_m3_decoprca": {
+   "role": "基线",
+   "title": "DecompRCA × MiniMax-M3（多信号检索 + 一次 LLM 重排；不带系统文档）",
+   "runs": [
+    "minimax-m3/decoprca/default/eval-baseline-decoprca-142"
+   ],
+   "method": "2026-12-11 按官方代码复现（baselines/decoprca，上游 @80bdc8a）；temperature 0.0、单次",
+   "note": "检索阶段不调模型、另算；候选池随榜单冻结（pool_hits = 真因进池的案数）；分解指标（Retrieval@15 / Rerank@k）见该运行的 eval_summary.json",
+   "overall": {
+    "n": 142,
+    "pool_hits": 114,
+    "ac@1": 68,
+    "ac@3": 102,
+    "ac@5": 109,
+    "ac@1_rate": 0.4789,
+    "ac@3_rate": 0.7183,
+    "ac@5_rate": 0.7676,
+    "mrr@5": 0.603
+   }
+  },
+  "active_rca_v1_m3": {
+   "role": "基线",
+   "title": "Active-RCA（v1）× MiniMax-M3（EN 载体）",
+   "runs": [
+    "minimax-m3/active-rca/a2en/eval-ours-m3-a2en-142"
+   ],
+   "method": "v1；EN 载体",
+   "note": "v1 论文主表里除 MiniMax-M3 外三行 Active-RCA 所对应的运行",
+   "overall": {
+    "n": 142,
+    "pool_hits": 0,
+    "ac@1": 74,
+    "ac@3": 115,
+    "ac@5": 129,
+    "ac@1_rate": 0.5211,
+    "ac@3_rate": 0.8099,
+    "ac@5_rate": 0.9085,
+    "mrr@5": 0.672
+   }
+  },
+  "active_rca_v1_m3_1_flash": {
+   "role": "基线",
+   "title": "Active-RCA（v1）× MiniMax-M3.1-Flash（EN 载体）",
+   "runs": [
+    "minimax-m3.1-flash/active-rca/a2en/eval-ours-m31flash-a2en-142"
+   ],
+   "method": "v1；EN 载体",
+   "note": "v1 论文主表里除 MiniMax-M3 外三行 Active-RCA 所对应的运行",
+   "overall": {
+    "n": 142,
+    "pool_hits": 0,
+    "ac@1": 64,
+    "ac@3": 112,
+    "ac@5": 124,
+    "ac@1_rate": 0.4507,
+    "ac@3_rate": 0.7887,
+    "ac@5_rate": 0.8732,
+    "mrr@5": 0.618
+   }
+  },
+  "active_rca_v1_dsflash": {
+   "role": "基线",
+   "title": "Active-RCA（v1）× DeepSeek-V4.1-Flash（EN 载体）",
+   "runs": [
+    "deepseek-v4.1-flash/active-rca/a2en/eval-ours-dsflash-a2en-142"
+   ],
+   "method": "v1；EN 载体",
+   "note": "v1 论文主表里除 MiniMax-M3 外三行 Active-RCA 所对应的运行",
+   "overall": {
+    "n": 142,
+    "pool_hits": 0,
+    "ac@1": 78,
+    "ac@3": 116,
+    "ac@5": 131,
+    "ac@1_rate": 0.5493,
+    "ac@3_rate": 0.8169,
+    "ac@5_rate": 0.9225,
+    "mrr@5": 0.693
+   }
+  },
+  "active_rca_v1_terra": {
+   "role": "基线",
+   "title": "Active-RCA（v1）× GPT-5.6-Terra（EN 载体）",
+   "runs": [
+    "gpt-5.6-terra/active-rca/en2/eval-gpt56terra-en2-142"
+   ],
+   "method": "v1；EN 载体",
+   "note": "v1 论文主表里除 MiniMax-M3 外三行 Active-RCA 所对应的运行",
+   "overall": {
+    "n": 142,
+    "pool_hits": 0,
+    "ac@1": 78,
+    "ac@3": 113,
+    "ac@5": 120,
+    "ac@1_rate": 0.5493,
+    "ac@3_rate": 0.7958,
+    "ac@5_rate": 0.8451,
+    "mrr@5": 0.671
+   }
+  },
+  "baseline_m3_1_flash_cot": {
+   "role": "基线",
+   "title": "CoT prompting × MiniMax-M3.1-Flash",
+   "runs": [
+    "minimax-m3.1-flash/cot/max/eval-baseline-cot-m31fmax-142"
+   ],
+   "method": "v1 论文主表同一运行",
+   "note": "",
+   "overall": {
+    "n": 142,
+    "pool_hits": 0,
+    "ac@1": 30,
+    "ac@3": 59,
+    "ac@5": 81,
+    "ac@1_rate": 0.2113,
+    "ac@3_rate": 0.4155,
+    "ac@5_rate": 0.5704,
+    "mrr@5": 0.335
+   }
+  },
+  "baseline_m3_1_flash_react": {
+   "role": "基线",
+   "title": "ReAct × MiniMax-M3.1-Flash",
+   "runs": [
+    "minimax-m3.1-flash/react/default/eval-baseline-react-m31f-142"
+   ],
+   "method": "v1 论文主表同一运行",
+   "note": "",
+   "overall": {
+    "n": 142,
+    "pool_hits": 0,
+    "ac@1": 56,
+    "ac@3": 95,
+    "ac@5": 114,
+    "ac@1_rate": 0.3944,
+    "ac@3_rate": 0.669,
+    "ac@5_rate": 0.8028,
+    "mrr@5": 0.544
+   }
+  },
+  "baseline_m3_1_flash_mabc": {
+   "role": "基线",
+   "title": "mABC × MiniMax-M3.1-Flash",
+   "runs": [
+    "minimax-m3.1-flash/mabc/default/eval-baseline-mabc-m31flash-142"
+   ],
+   "method": "v1 论文主表同一运行",
+   "note": "",
+   "overall": {
+    "n": 142,
+    "pool_hits": 0,
+    "ac@1": 32,
+    "ac@3": 59,
+    "ac@5": 67,
+    "ac@1_rate": 0.2254,
+    "ac@3_rate": 0.4155,
+    "ac@5_rate": 0.4718,
+    "mrr@5": 0.323
+   }
+  },
+  "baseline_m3_1_flash_microrca_agent": {
+   "role": "基线",
+   "title": "MicroRCA-Agent × MiniMax-M3.1-Flash",
+   "runs": [
+    "minimax-m3.1-flash/microrca-agent/default/eval-baseline-microrca-agent-m31flash"
+   ],
+   "method": "v1 论文主表同一运行",
+   "note": "",
+   "overall": {
+    "n": 142,
+    "pool_hits": 0,
+    "ac@1": 30,
+    "ac@3": 64,
+    "ac@5": 93,
+    "ac@1_rate": 0.2113,
+    "ac@3_rate": 0.4507,
+    "ac@5_rate": 0.6549,
+    "mrr@5": 0.361
+   }
+  },
+  "baseline_m3_1_flash_trioxpert": {
+   "role": "基线",
+   "title": "TrioXpert × MiniMax-M3.1-Flash",
+   "runs": [
+    "minimax-m3.1-flash/trioxpert/default/eval-baseline-trioxpert-m31flash-142"
+   ],
+   "method": "v1 论文主表同一运行",
+   "note": "",
+   "overall": {
+    "n": 142,
+    "pool_hits": 0,
+    "ac@1": 57,
+    "ac@3": 88,
+    "ac@5": 108,
+    "ac@1_rate": 0.4014,
+    "ac@3_rate": 0.6197,
+    "ac@5_rate": 0.7606,
+    "mrr@5": 0.527
+   }
+  },
+  "baseline_m3_1_flash_zeroshot_low": {
+   "role": "基线",
+   "title": "zero-shot × MiniMax-M3.1-Flash（思考档：低档）",
+   "runs": [
+    "minimax-m3.1-flash/zeroshot/low/eval-baseline-zeroshot-m31flow-142"
+   ],
+   "method": "v1 评价协议同一运行（统一尺子重算）",
+   "note": "六底座总表的 MiniMax-M3.1-Flash 列统一取低档（该底座思考关不掉，低档即最低档；2026-12-13 用户裁定「就用已有的」，不补跑）；同底座默认档运行 72 / 101 / 115 在索引、未登记",
+   "overall": {
+    "n": 142,
+    "pool_hits": 0,
+    "ac@1": 67,
+    "ac@3": 92,
+    "ac@5": 111,
+    "ac@1_rate": 0.4718,
+    "ac@3_rate": 0.6479,
+    "ac@5_rate": 0.7817,
+    "mrr@5": 0.583
+   }
+  },
+  "baseline_m3_1_flash_mabc_low": {
+   "role": "基线",
+   "title": "mABC × MiniMax-M3.1-Flash（思考档：低档）",
+   "runs": [
+    "minimax-m3.1-flash/mabc/low/eval-baseline-mabc-m31flow-142"
+   ],
+   "method": "v1 评价协议同一运行（统一尺子重算）",
+   "note": "六底座总表取低档（同上）；默认档运行见 baseline_m3_1_flash_mabc（32 / 59 / 67），两种档位都已登记、各归各表；2026-12-14 首遍 61 案没出榜的案补跑后覆盖（每案最多 5 遍、取首次出榜；首遍 28 / 49 / 66），见 MAIN_RESULTS.md §5.3",
+   "overall": {
+    "n": 142,
+    "pool_hits": 0,
+    "ac@1": 54,
+    "ac@3": 86,
+    "ac@5": 114,
+    "ac@1_rate": 0.3803,
+    "ac@3_rate": 0.6056,
+    "ac@5_rate": 0.8028,
+    "mrr@5": 0.52
+   }
+  },
+  "baseline_m3_1_flash_microrca_agent_low": {
+   "role": "基线",
+   "title": "MicroRCA-Agent × MiniMax-M3.1-Flash（思考档：低档）",
+   "runs": [
+    "minimax-m3.1-flash/microrca-agent/low/eval-baseline-microrca-agent-m31flow-142"
+   ],
+   "method": "v1 评价协议同一运行（统一尺子重算）",
+   "note": "六底座总表取低档（同上）；默认档运行见 baseline_m3_1_flash_microrca_agent（30 / 64 / 93）",
+   "overall": {
+    "n": 142,
+    "pool_hits": 0,
+    "ac@1": 36,
+    "ac@3": 70,
+    "ac@5": 92,
+    "ac@1_rate": 0.2535,
+    "ac@3_rate": 0.493,
+    "ac@5_rate": 0.6479,
+    "mrr@5": 0.39
+   }
+  },
+  "baseline_m3_1_flash_trioxpert_low": {
+   "role": "基线",
+   "title": "TrioXpert × MiniMax-M3.1-Flash（思考档：低档）",
+   "runs": [
+    "minimax-m3.1-flash/trioxpert/low/eval-baseline-trioxpert-m31flow-142"
+   ],
+   "method": "v1 评价协议同一运行（统一尺子重算）",
+   "note": "六底座总表取低档（同上）；该运行无官方汇总可对账（按逐案记录重算 55 / 85 / 103）；默认档运行见 baseline_m3_1_flash_trioxpert（57 / 88 / 108）",
+   "overall": {
+    "n": 142,
+    "pool_hits": 0,
+    "ac@1": 55,
+    "ac@3": 85,
+    "ac@5": 103,
+    "ac@1_rate": 0.3873,
+    "ac@3_rate": 0.5986,
+    "ac@5_rate": 0.7254,
+    "mrr@5": 0.508
+   }
+  },
+  "baseline_dsflash_cot": {
+   "role": "基线",
+   "title": "CoT prompting × DeepSeek-V4.1-Flash",
+   "runs": [
+    "deepseek-v4.1-flash/cot/default/eval-baseline-cot-dsflash-142"
+   ],
+   "method": "v1 论文主表同一运行",
+   "note": "",
+   "overall": {
+    "n": 142,
+    "pool_hits": 0,
+    "ac@1": 66,
+    "ac@3": 104,
+    "ac@5": 120,
+    "ac@1_rate": 0.4648,
+    "ac@3_rate": 0.7324,
+    "ac@5_rate": 0.8451,
+    "mrr@5": 0.61
+   }
+  },
+  "baseline_dsflash_react": {
+   "role": "基线",
+   "title": "ReAct × DeepSeek-V4.1-Flash",
+   "runs": [
+    "deepseek-v4.1-flash/react/default/eval-baseline-react-dsflash-142"
+   ],
+   "method": "v1 论文主表同一运行",
+   "note": "",
+   "overall": {
+    "n": 142,
+    "pool_hits": 0,
+    "ac@1": 56,
+    "ac@3": 75,
+    "ac@5": 100,
+    "ac@1_rate": 0.3944,
+    "ac@3_rate": 0.5282,
+    "ac@5_rate": 0.7042,
+    "mrr@5": 0.493
+   }
+  },
+  "baseline_dsflash_mabc": {
+   "role": "基线",
+   "title": "mABC × DeepSeek-V4.1-Flash",
+   "runs": [
+    "deepseek-v4.1-flash/mabc/default/eval-baseline-mabc-dsflash-142"
+   ],
+   "method": "v1 论文主表同一运行",
+   "note": "",
+   "overall": {
+    "n": 142,
+    "pool_hits": 0,
+    "ac@1": 73,
+    "ac@3": 110,
+    "ac@5": 120,
+    "ac@1_rate": 0.5141,
+    "ac@3_rate": 0.7746,
+    "ac@5_rate": 0.8451,
+    "mrr@5": 0.652
+   }
+  },
+  "baseline_dsflash_microrca_agent": {
+   "role": "基线",
+   "title": "MicroRCA-Agent × DeepSeek-V4.1-Flash",
+   "runs": [
+    "deepseek-v4.1-flash/microrca-agent/default/eval-baseline-microrca-agent-dsflash-142"
+   ],
+   "method": "v1 论文主表同一运行",
+   "note": "",
+   "overall": {
+    "n": 142,
+    "pool_hits": 0,
+    "ac@1": 37,
+    "ac@3": 67,
+    "ac@5": 86,
+    "ac@1_rate": 0.2606,
+    "ac@3_rate": 0.4718,
+    "ac@5_rate": 0.6056,
+    "mrr@5": 0.376
+   }
+  },
+  "baseline_dsflash_trioxpert": {
+   "role": "基线",
+   "title": "TrioXpert × DeepSeek-V4.1-Flash",
+   "runs": [
+    "deepseek-v4.1-flash/trioxpert/default/eval-baseline-trioxpert-dsflash-142"
+   ],
+   "method": "v1 论文主表同一运行",
+   "note": "",
+   "overall": {
+    "n": 142,
+    "pool_hits": 0,
+    "ac@1": 45,
+    "ac@3": 92,
+    "ac@5": 113,
+    "ac@1_rate": 0.3169,
+    "ac@3_rate": 0.6479,
+    "ac@5_rate": 0.7958,
+    "mrr@5": 0.491
+   }
+  },
+  "baseline_dsflash_decoprca": {
+   "role": "基线",
+   "title": "DecompRCA × DeepSeek-V4.1-Flash（多信号检索 + 一次 LLM 重排；不带系统文档）",
+   "runs": [
+    "deepseek-v4.1-flash/decoprca/default/eval-baseline-decoprca-dsflash-142"
+   ],
+   "method": "2026-12-11 按官方代码复现（baselines/decoprca，上游 @80bdc8a）；deepseek-flash，temperature 0.0、单次",
+   "note": "检索阶段与 MiniMax-M3 那次是同一份产物（不重算）；分解指标见该运行的 eval_summary.json",
+   "overall": {
+    "n": 142,
+    "pool_hits": 114,
+    "ac@1": 67,
+    "ac@3": 104,
+    "ac@5": 109,
+    "ac@1_rate": 0.4718,
+    "ac@3_rate": 0.7324,
+    "ac@5_rate": 0.7676,
+    "mrr@5": 0.598
+   }
+  },
+  "baseline_qwen35flash_decoprca": {
+   "role": "基线",
+   "title": "DecompRCA × Qwen3.5-Flash（多信号检索 + 一次 LLM 重排；不带系统文档）",
+   "runs": [
+    "qwen3.5-flash/decoprca/default/eval-baseline-decoprca-qwen35flash-142"
+   ],
+   "method": "2026-12-13 同一复现（baselines/decoprca，上游 @80bdc8a）；qwen3.5-flash-2026-02-23 关思考，temperature 0.0、单次",
+   "note": "检索阶段复用 MiniMax-M3 那次的产物（零 LLM、与底座无关，不重算）；142 案一次成功、零解析回退；0.113M in / 0.066M out",
+   "overall": {
+    "n": 142,
+    "pool_hits": 114,
+    "ac@1": 64,
+    "ac@3": 103,
+    "ac@5": 109,
+    "ac@1_rate": 0.4507,
+    "ac@3_rate": 0.7254,
+    "ac@5_rate": 0.7676,
+    "mrr@5": 0.59
+   }
+  },
+  "baseline_m31flash_decoprca": {
+   "role": "基线",
+   "title": "DecompRCA × MiniMax-M3.1-Flash（思考低档；多信号检索 + 一次 LLM 重排；不带系统文档）",
+   "runs": [
+    "minimax-m3.1-flash/decoprca/low/eval-baseline-decoprca-m31flash-low-142"
+   ],
+   "method": "2026-12-13 同一复现；MiniMax-M3.1-Flash，effort=low（该型号思考关不掉，disabled→400，low 为官方最低档；为此给 baselines/decoprca/decoprca_llm 加了官方思考档透传并更新请求体测试锁），temperature 0.0、单次",
+   "note": "检索阶段复用 MiniMax-M3 那次的产物；142 案一次成功、零解析回退；0.090M in / 0.130M out（思考计入输出）；口径与其余底座的关思考不同，已在 note 与总表注记",
+   "overall": {
+    "n": 142,
+    "pool_hits": 114,
+    "ac@1": 63,
+    "ac@3": 104,
+    "ac@5": 108,
+    "ac@1_rate": 0.4437,
+    "ac@3_rate": 0.7324,
+    "ac@5_rate": 0.7606,
+    "mrr@5": 0.58
+   }
+  },
+  "baseline_qwen35plus_decoprca": {
+   "role": "基线",
+   "title": "DecompRCA × Qwen3.5-Plus（多信号检索 + 一次 LLM 重排；不带系统文档）",
+   "runs": [
+    "qwen3.5-plus/decoprca/default/eval-baseline-decoprca-qwen35plus-142"
+   ],
+   "method": "2026-12-11 按官方代码复现（baselines/decoprca，上游 @80bdc8a）；qwen3.5-plus-2026-02-15，temperature 0.0、单次",
+   "note": "检索阶段与 MiniMax-M3 那次是同一份产物（不重算）；2 案输出撞原文的 4096 上限、解析失败，按上游规则回退成检索顺序；分解指标见该运行的 eval_summary.json",
+   "overall": {
+    "n": 142,
+    "pool_hits": 114,
+    "ac@1": 69,
+    "ac@3": 107,
+    "ac@5": 111,
+    "ac@1_rate": 0.4859,
+    "ac@3_rate": 0.7535,
+    "ac@5_rate": 0.7817,
+    "mrr@5": 0.611
+   }
+  },
+  "baseline_terra_cot": {
+   "role": "基线",
+   "title": "CoT prompting × GPT-5.6-Terra",
+   "runs": [
+    "gpt-5.6-terra/cot/suppress/eval-baseline-cot-terra-suppress"
+   ],
+   "method": "v1 论文主表同一运行",
+   "note": "",
+   "overall": {
+    "n": 142,
+    "pool_hits": 0,
+    "ac@1": 50,
+    "ac@3": 87,
+    "ac@5": 114,
+    "ac@1_rate": 0.3521,
+    "ac@3_rate": 0.6127,
+    "ac@5_rate": 0.8028,
+    "mrr@5": 0.508
+   }
+  },
+  "baseline_terra_react": {
+   "role": "基线",
+   "title": "ReAct × GPT-5.6-Terra",
+   "runs": [
+    "gpt-5.6-terra/react/suppress/eval-baseline-react-terra-suppress"
+   ],
+   "method": "v1 论文主表同一运行",
+   "note": "",
+   "overall": {
+    "n": 142,
+    "pool_hits": 0,
+    "ac@1": 72,
+    "ac@3": 108,
+    "ac@5": 118,
+    "ac@1_rate": 0.507,
+    "ac@3_rate": 0.7606,
+    "ac@5_rate": 0.831,
+    "mrr@5": 0.634
+   }
+  },
+  "baseline_terra_mabc": {
+   "role": "基线",
+   "title": "mABC × GPT-5.6-Terra",
+   "runs": [
+    "gpt-5.6-terra/mabc/suppress-3/eval-baseline-mabc-terra-suppress3"
+   ],
+   "method": "v1 论文主表同一运行",
+   "note": "",
+   "overall": {
+    "n": 142,
+    "pool_hits": 0,
+    "ac@1": 66,
+    "ac@3": 105,
+    "ac@5": 118,
+    "ac@1_rate": 0.4648,
+    "ac@3_rate": 0.7394,
+    "ac@5_rate": 0.831,
+    "mrr@5": 0.61
+   }
+  },
+  "baseline_terra_microrca_agent": {
+   "role": "基线",
+   "title": "MicroRCA-Agent × GPT-5.6-Terra",
+   "runs": [
+    "gpt-5.6-terra/microrca-agent/default/eval-baseline-microrca-agent-terra-142"
+   ],
+   "method": "v1 论文主表同一运行",
+   "note": "",
+   "overall": {
+    "n": 142,
+    "pool_hits": 0,
+    "ac@1": 59,
+    "ac@3": 83,
+    "ac@5": 100,
+    "ac@1_rate": 0.4155,
+    "ac@3_rate": 0.5845,
+    "ac@5_rate": 0.7042,
+    "mrr@5": 0.511
+   }
+  },
+  "baseline_terra_trioxpert": {
+   "role": "基线",
+   "title": "TrioXpert × GPT-5.6-Terra",
+   "runs": [
+    "gpt-5.6-terra/trioxpert/default/eval-baseline-trioxpert-terra-142"
+   ],
+   "method": "v1 论文主表同一运行",
+   "note": "",
+   "overall": {
+    "n": 142,
+    "pool_hits": 0,
+    "ac@1": 57,
+    "ac@3": 90,
+    "ac@5": 106,
+    "ac@1_rate": 0.4014,
+    "ac@3_rate": 0.6338,
+    "ac@5_rate": 0.7465,
+    "mrr@5": 0.529
+   }
+  },
+  "baseline_terra_decoprca": {
+   "role": "基线",
+   "title": "DecompRCA × GPT-5.6-Terra（多信号检索 + 一次 LLM 重排；不带系统文档；思考压到渠道最低档）",
+   "runs": [
+    "gpt-5.6-terra/decoprca/suppress/eval-baseline-decoprca-terra-suppress",
+    "gpt-5.6-terra/decoprca/suppress-2/eval-baseline-decoprca-terra-suppress2-142"
+   ],
+   "method": "2026-12-11 按官方代码复现（baselines/decoprca，上游 @80bdc8a）；temperature 0.0、单次；GPT 关不掉思考，用 suppress",
+   "note": "检索阶段与 MiniMax-M3 那次是同一份产物（不重算）；分解指标见该运行的 eval_summary.json",
+   "overall": {
+    "n": 142.0,
+    "pool_hits": 114.0,
+    "ac@1": 51.5,
+    "ac@3": 91.5,
+    "ac@5": 108.0,
+    "ac@1_rate": 0.3627,
+    "ac@3_rate": 0.6443,
+    "ac@5_rate": 0.7606,
+    "mrr@5": 0.515
+   }
+  },
+  "think_m3_fewshot_low": {
+   "role": "基线",
+   "title": "few-shot × MiniMax-M3（思考档：低档）",
+   "runs": [
+    "minimax-m3/fewshot/off/eval-baseline-fewshot-m3off-142"
+   ],
+   "method": "v1 论文思考档表同一运行",
+   "note": "表里一行是「低档 → 高档」两个数，这里各记一条",
+   "overall": {
+    "n": 142,
+    "pool_hits": 0,
+    "ac@1": 61,
+    "ac@3": 103,
+    "ac@5": 118,
+    "ac@1_rate": 0.4296,
+    "ac@3_rate": 0.7254,
+    "ac@5_rate": 0.831,
+    "mrr@5": 0.587
+   }
+  },
+  "think_m3_fewshot_high": {
+   "role": "基线",
+   "title": "few-shot × MiniMax-M3（思考档：高档）",
+   "runs": [
+    "minimax-m3/fewshot/on/eval-baseline-fewshot-m3on-142"
+   ],
+   "method": "v1 论文思考档表同一运行",
+   "note": "表里一行是「低档 → 高档」两个数，这里各记一条",
+   "overall": {
+    "n": 142,
+    "pool_hits": 0,
+    "ac@1": 52,
+    "ac@3": 99,
+    "ac@5": 117,
+    "ac@1_rate": 0.3662,
+    "ac@3_rate": 0.6972,
+    "ac@5_rate": 0.8239,
+    "mrr@5": 0.551
+   }
+  },
+  "think_m3_cot_low": {
+   "role": "基线",
+   "title": "CoT prompting × MiniMax-M3（思考档：低档）",
+   "runs": [
+    "minimax-m3/cot/default/eval-baseline-cot-142"
+   ],
+   "method": "v1 论文思考档表同一运行",
+   "note": "表里一行是「低档 → 高档」两个数，这里各记一条",
+   "overall": {
+    "n": 142,
+    "pool_hits": 0,
+    "ac@1": 41,
+    "ac@3": 87,
+    "ac@5": 116,
+    "ac@1_rate": 0.2887,
+    "ac@3_rate": 0.6127,
+    "ac@5_rate": 0.8169,
+    "mrr@5": 0.478
+   }
+  },
+  "think_m3_cot_high": {
+   "role": "基线",
+   "title": "CoT prompting × MiniMax-M3（思考档：高档）",
+   "runs": [
+    "minimax-m3/cot/on/eval-baseline-cot-m3think-142"
+   ],
+   "method": "v1 论文思考档表同一运行",
+   "note": "表里一行是「低档 → 高档」两个数，这里各记一条",
+   "overall": {
+    "n": 142,
+    "pool_hits": 0,
+    "ac@1": 36,
+    "ac@3": 66,
+    "ac@5": 94,
+    "ac@1_rate": 0.2535,
+    "ac@3_rate": 0.4648,
+    "ac@5_rate": 0.662,
+    "mrr@5": 0.388
+   }
+  },
+  "think_m3_react_low": {
+   "role": "基线",
+   "title": "ReAct × MiniMax-M3（思考档：低档）",
+   "runs": [
+    "minimax-m3/react/default/eval-baseline-react-142"
+   ],
+   "method": "v1 论文思考档表同一运行",
+   "note": "表里一行是「低档 → 高档」两个数，这里各记一条",
+   "overall": {
+    "n": 142,
+    "pool_hits": 0,
+    "ac@1": 56,
+    "ac@3": 99,
+    "ac@5": 114,
+    "ac@1_rate": 0.3944,
+    "ac@3_rate": 0.6972,
+    "ac@5_rate": 0.8028,
+    "mrr@5": 0.551
+   }
+  },
+  "think_m3_react_high": {
+   "role": "基线",
+   "title": "ReAct × MiniMax-M3（思考档：高档）",
+   "runs": [
+    "minimax-m3/react/on/eval-baseline-react-m3think-142"
+   ],
+   "method": "v1 论文思考档表同一运行",
+   "note": "表里一行是「低档 → 高档」两个数，这里各记一条",
+   "overall": {
+    "n": 142,
+    "pool_hits": 0,
+    "ac@1": 53,
+    "ac@3": 101,
+    "ac@5": 118,
+    "ac@1_rate": 0.3732,
+    "ac@3_rate": 0.7113,
+    "ac@5_rate": 0.831,
+    "mrr@5": 0.552
+   }
+  },
+  "think_m3_1_flash_fewshot_low": {
+   "role": "基线",
+   "title": "few-shot × MiniMax-M3.1-Flash（思考档：低档）",
+   "runs": [
+    "minimax-m3.1-flash/fewshot/low/eval-baseline-fewshot-m31flow-142"
+   ],
+   "method": "v1 论文思考档表同一运行",
+   "note": "表里一行是「低档 → 高档」两个数，这里各记一条",
+   "overall": {
+    "n": 142,
+    "pool_hits": 0,
+    "ac@1": 49,
+    "ac@3": 91,
+    "ac@5": 109,
+    "ac@1_rate": 0.3451,
+    "ac@3_rate": 0.6408,
+    "ac@5_rate": 0.7676,
+    "mrr@5": 0.513
+   }
+  },
+  "think_m3_1_flash_fewshot_high": {
+   "role": "基线",
+   "title": "few-shot × MiniMax-M3.1-Flash（思考档：高档）",
+   "runs": [
+    "minimax-m3.1-flash/fewshot/max/eval-baseline-fewshot-m31fmax-142"
+   ],
+   "method": "v1 论文思考档表同一运行",
+   "note": "表里一行是「低档 → 高档」两个数，这里各记一条",
+   "overall": {
+    "n": 142,
+    "pool_hits": 0,
+    "ac@1": 51,
+    "ac@3": 97,
+    "ac@5": 115,
+    "ac@1_rate": 0.3592,
+    "ac@3_rate": 0.6831,
+    "ac@5_rate": 0.8099,
+    "mrr@5": 0.542
+   }
+  },
+  "think_m3_1_flash_cot_low": {
+   "role": "基线",
+   "title": "CoT prompting × MiniMax-M3.1-Flash（思考档：低档）",
+   "runs": [
+    "minimax-m3.1-flash/cot/low/eval-baseline-cot-m31flow-142"
+   ],
+   "method": "v1 论文思考档表同一运行",
+   "note": "表里一行是「低档 → 高档」两个数，这里各记一条",
+   "overall": {
+    "n": 142,
+    "pool_hits": 0,
+    "ac@1": 37,
+    "ac@3": 69,
+    "ac@5": 97,
+    "ac@1_rate": 0.2606,
+    "ac@3_rate": 0.4859,
+    "ac@5_rate": 0.6831,
+    "mrr@5": 0.402
+   }
+  },
+  "think_m3_1_flash_cot_high": {
+   "role": "基线",
+   "title": "CoT prompting × MiniMax-M3.1-Flash（思考档：高档）",
+   "runs": [
+    "minimax-m3.1-flash/cot/max/eval-baseline-cot-m31fmax-142"
+   ],
+   "method": "v1 论文思考档表同一运行",
+   "note": "表里一行是「低档 → 高档」两个数，这里各记一条",
+   "overall": {
+    "n": 142,
+    "pool_hits": 0,
+    "ac@1": 30,
+    "ac@3": 59,
+    "ac@5": 81,
+    "ac@1_rate": 0.2113,
+    "ac@3_rate": 0.4155,
+    "ac@5_rate": 0.5704,
+    "mrr@5": 0.335
+   }
+  },
+  "think_m3_1_flash_react_low": {
+   "role": "基线",
+   "title": "ReAct × MiniMax-M3.1-Flash（思考档：低档）",
+   "runs": [
+    "minimax-m3.1-flash/react/low/eval-baseline-react-m31flow-142"
+   ],
+   "method": "v1 论文思考档表同一运行",
+   "note": "表里一行是「低档 → 高档」两个数，这里各记一条",
+   "overall": {
+    "n": 142,
+    "pool_hits": 0,
+    "ac@1": 64,
+    "ac@3": 100,
+    "ac@5": 113,
+    "ac@1_rate": 0.4507,
+    "ac@3_rate": 0.7042,
+    "ac@5_rate": 0.7958,
+    "mrr@5": 0.577
+   }
+  },
+  "think_m3_1_flash_react_high": {
+   "role": "基线",
+   "title": "ReAct × MiniMax-M3.1-Flash（思考档：高档）",
+   "runs": [
+    "minimax-m3.1-flash/react/default/eval-baseline-react-m31f-142"
+   ],
+   "method": "v1 论文思考档表同一运行",
+   "note": "表里一行是「低档 → 高档」两个数，这里各记一条",
+   "overall": {
+    "n": 142,
+    "pool_hits": 0,
+    "ac@1": 56,
+    "ac@3": 95,
+    "ac@5": 114,
+    "ac@1_rate": 0.3944,
+    "ac@3_rate": 0.669,
+    "ac@5_rate": 0.8028,
+    "mrr@5": 0.544
+   }
+  },
+  "think_dsflash_fewshot_low": {
+   "role": "基线",
+   "title": "few-shot × DeepSeek-V4.1-Flash（思考档：低档）",
+   "runs": [
+    "deepseek-v4.1-flash/fewshot/default/eval-baseline-fewshot-dsflash-142"
+   ],
+   "method": "v1 论文思考档表同一运行",
+   "note": "表里一行是「低档 → 高档」两个数，这里各记一条",
+   "overall": {
+    "n": 142,
+    "pool_hits": 0,
+    "ac@1": 67,
+    "ac@3": 79,
+    "ac@5": 102,
+    "ac@1_rate": 0.4718,
+    "ac@3_rate": 0.5563,
+    "ac@5_rate": 0.7183,
+    "mrr@5": 0.545
+   }
+  },
+  "think_dsflash_fewshot_high": {
+   "role": "基线",
+   "title": "few-shot × DeepSeek-V4.1-Flash（思考档：高档）",
+   "runs": [
+    "deepseek-v4.1-flash/fewshot/on/eval-baseline-fewshot-dsflash-think-142"
+   ],
+   "method": "v1 论文思考档表同一运行",
+   "note": "表里一行是「低档 → 高档」两个数，这里各记一条",
+   "overall": {
+    "n": 142,
+    "pool_hits": 0,
+    "ac@1": 65,
+    "ac@3": 108,
+    "ac@5": 120,
+    "ac@1_rate": 0.4577,
+    "ac@3_rate": 0.7606,
+    "ac@5_rate": 0.8451,
+    "mrr@5": 0.619
+   }
+  },
+  "think_dsflash_cot_low": {
+   "role": "基线",
+   "title": "CoT prompting × DeepSeek-V4.1-Flash（思考档：低档）",
+   "runs": [
+    "deepseek-v4.1-flash/cot/default/eval-baseline-cot-dsflash-142"
+   ],
+   "method": "v1 论文思考档表同一运行",
+   "note": "表里一行是「低档 → 高档」两个数，这里各记一条",
+   "overall": {
+    "n": 142,
+    "pool_hits": 0,
+    "ac@1": 66,
+    "ac@3": 104,
+    "ac@5": 120,
+    "ac@1_rate": 0.4648,
+    "ac@3_rate": 0.7324,
+    "ac@5_rate": 0.8451,
+    "mrr@5": 0.61
+   }
+  },
+  "think_dsflash_cot_high": {
+   "role": "基线",
+   "title": "CoT prompting × DeepSeek-V4.1-Flash（思考档：高档）",
+   "runs": [
+    "deepseek-v4.1-flash/cot/on/eval-baseline-cot-dsflash-think-142"
+   ],
+   "method": "v1 论文思考档表同一运行",
+   "note": "表里一行是「低档 → 高档」两个数，这里各记一条",
+   "overall": {
+    "n": 142,
+    "pool_hits": 0,
+    "ac@1": 63,
+    "ac@3": 98,
+    "ac@5": 115,
+    "ac@1_rate": 0.4437,
+    "ac@3_rate": 0.6901,
+    "ac@5_rate": 0.8099,
+    "mrr@5": 0.58
+   }
+  },
+  "think_dsflash_react_low": {
+   "role": "基线",
+   "title": "ReAct × DeepSeek-V4.1-Flash（思考档：低档）",
+   "runs": [
+    "deepseek-v4.1-flash/react/default/eval-baseline-react-dsflash-142"
+   ],
+   "method": "v1 论文思考档表同一运行",
+   "note": "表里一行是「低档 → 高档」两个数，这里各记一条",
+   "overall": {
+    "n": 142,
+    "pool_hits": 0,
+    "ac@1": 56,
+    "ac@3": 75,
+    "ac@5": 100,
+    "ac@1_rate": 0.3944,
+    "ac@3_rate": 0.5282,
+    "ac@5_rate": 0.7042,
+    "mrr@5": 0.493
+   }
+  },
+  "think_dsflash_react_high": {
+   "role": "基线",
+   "title": "ReAct × DeepSeek-V4.1-Flash（思考档：高档）",
+   "runs": [
+    "deepseek-v4.1-flash/react/on/eval-baseline-react-dsflash-think-142"
+   ],
+   "method": "v1 论文思考档表同一运行",
+   "note": "表里一行是「低档 → 高档」两个数，这里各记一条",
+   "overall": {
+    "n": 142,
+    "pool_hits": 0,
+    "ac@1": 66,
+    "ac@3": 90,
+    "ac@5": 109,
+    "ac@1_rate": 0.4648,
+    "ac@3_rate": 0.6338,
+    "ac@5_rate": 0.7676,
+    "mrr@5": 0.569
+   }
+  },
+  "think_terra_fewshot_low": {
+   "role": "基线",
+   "title": "few-shot × GPT-5.6-Terra（思考档：低档）",
+   "runs": [
+    "gpt-5.6-terra/fewshot/suppress/eval-baseline-fewshot-terra-suppress"
+   ],
+   "method": "v1 论文思考档表同一运行",
+   "note": "表里一行是「低档 → 高档」两个数，这里各记一条",
+   "overall": {
+    "n": 142,
+    "pool_hits": 0,
+    "ac@1": 49,
+    "ac@3": 98,
+    "ac@5": 118,
+    "ac@1_rate": 0.3451,
+    "ac@3_rate": 0.6901,
+    "ac@5_rate": 0.831,
+    "mrr@5": 0.539
+   }
+  },
+  "think_terra_fewshot_high": {
+   "role": "基线",
+   "title": "few-shot × GPT-5.6-Terra（思考档：高档）",
+   "runs": [
+    "gpt-5.6-terra/fewshot/default/eval-baseline-fewshot-terra"
+   ],
+   "method": "v1 论文思考档表同一运行",
+   "note": "表里一行是「低档 → 高档」两个数，这里各记一条",
+   "overall": {
+    "n": 142,
+    "pool_hits": 0,
+    "ac@1": 41,
+    "ac@3": 93,
+    "ac@5": 116,
+    "ac@1_rate": 0.2887,
+    "ac@3_rate": 0.6549,
+    "ac@5_rate": 0.8169,
+    "mrr@5": 0.499
+   }
+  },
+  "think_terra_cot_low": {
+   "role": "基线",
+   "title": "CoT prompting × GPT-5.6-Terra（思考档：低档）",
+   "runs": [
+    "gpt-5.6-terra/cot/suppress/eval-baseline-cot-terra-suppress"
+   ],
+   "method": "v1 论文思考档表同一运行",
+   "note": "表里一行是「低档 → 高档」两个数，这里各记一条",
+   "overall": {
+    "n": 142,
+    "pool_hits": 0,
+    "ac@1": 50,
+    "ac@3": 87,
+    "ac@5": 114,
+    "ac@1_rate": 0.3521,
+    "ac@3_rate": 0.6127,
+    "ac@5_rate": 0.8028,
+    "mrr@5": 0.508
+   }
+  },
+  "think_terra_cot_high": {
+   "role": "基线",
+   "title": "CoT prompting × GPT-5.6-Terra（思考档：高档）",
+   "runs": [
+    "gpt-5.6-terra/cot/default/eval-baseline-cot-terra"
+   ],
+   "method": "v1 论文思考档表同一运行",
+   "note": "表里一行是「低档 → 高档」两个数，这里各记一条",
+   "overall": {
+    "n": 142,
+    "pool_hits": 0,
+    "ac@1": 50,
+    "ac@3": 85,
+    "ac@5": 108,
+    "ac@1_rate": 0.3521,
+    "ac@3_rate": 0.5986,
+    "ac@5_rate": 0.7606,
+    "mrr@5": 0.495
+   }
+  },
+  "think_terra_react_low": {
+   "role": "基线",
+   "title": "ReAct × GPT-5.6-Terra（思考档：低档）",
+   "runs": [
+    "gpt-5.6-terra/react/suppress/eval-baseline-react-terra-suppress"
+   ],
+   "method": "v1 论文思考档表同一运行",
+   "note": "表里一行是「低档 → 高档」两个数，这里各记一条",
+   "overall": {
+    "n": 142,
+    "pool_hits": 0,
+    "ac@1": 72,
+    "ac@3": 108,
+    "ac@5": 118,
+    "ac@1_rate": 0.507,
+    "ac@3_rate": 0.7606,
+    "ac@5_rate": 0.831,
+    "mrr@5": 0.634
+   }
+  },
+  "think_terra_react_high": {
+   "role": "基线",
+   "title": "ReAct × GPT-5.6-Terra（思考档：高档）",
+   "runs": [
+    "gpt-5.6-terra/react/default/eval-baseline-react-terra"
+   ],
+   "method": "v1 论文思考档表同一运行",
+   "note": "表里一行是「低档 → 高档」两个数，这里各记一条",
+   "overall": {
+    "n": 142,
+    "pool_hits": 0,
+    "ac@1": 79,
+    "ac@3": 96,
+    "ac@5": 112,
+    "ac@1_rate": 0.5563,
+    "ac@3_rate": 0.6761,
+    "ac@5_rate": 0.7887,
+    "mrr@5": 0.638
+   }
+  },
+  "think_qwen35plus_fewshot_high": {
+   "role": "基线",
+   "title": "few-shot × Qwen3.5-Plus（思考档：高档）",
+   "runs": [
+    "qwen3.5-plus/fewshot/on/eval-baseline-fewshot-qwen35plus-think-142"
+   ],
+   "method": "v1 评价协议同一运行（统一尺子重算）；2026-12-13 跑批，effort=on（开思考），模型号与默认档相同；输出上限沿用默认的 16384（跑批报告）",
+   "note": "低档 = 默认档（不思考），即登记项 baseline_qwen_fewshot",
+   "overall": {
+    "n": 142,
+    "pool_hits": 0,
+    "ac@1": 38,
+    "ac@3": 78,
+    "ac@5": 104,
+    "ac@1_rate": 0.2676,
+    "ac@3_rate": 0.5493,
+    "ac@5_rate": 0.7324,
+    "mrr@5": 0.428
+   }
+  },
+  "think_qwen35plus_cot_high": {
+   "role": "基线",
+   "title": "CoT prompting × Qwen3.5-Plus（思考档：高档）",
+   "runs": [
+    "qwen3.5-plus/cot/on/eval-baseline-cot-qwen35plus-think-142"
+   ],
+   "method": "v1 评价协议同一运行（统一尺子重算）",
+   "note": "低档 = 默认档（不思考），即登记项 baseline_qwen_cot；此前已在索引里、未登记，2026-12-13 为补齐 Qwen 思考档一并登记",
+   "overall": {
+    "n": 142,
+    "pool_hits": 0,
+    "ac@1": 22,
+    "ac@3": 94,
+    "ac@5": 116,
+    "ac@1_rate": 0.1549,
+    "ac@3_rate": 0.662,
+    "ac@5_rate": 0.8169,
+    "mrr@5": 0.405
+   }
+  },
+  "think_qwen35plus_react_high": {
+   "role": "基线",
+   "title": "ReAct × Qwen3.5-Plus（思考档：高档）",
+   "runs": [
+    "qwen3.5-plus/react/on/eval-baseline-react-qwen35plus-think-142"
+   ],
+   "method": "v1 评价协议同一运行（统一尺子重算）；2026-12-13 跑批，effort=on（开思考），模型号与默认档相同；输出上限沿用默认的 16384（跑批报告）",
+   "note": "低档 = 默认档（不思考），即登记项 baseline_qwen_react",
+   "overall": {
+    "n": 142,
+    "pool_hits": 0,
+    "ac@1": 68,
+    "ac@3": 99,
+    "ac@5": 113,
+    "ac@1_rate": 0.4789,
+    "ac@3_rate": 0.6972,
+    "ac@5_rate": 0.7958,
+    "mrr@5": 0.593
+   }
+  },
+  "think_qwen35flash_fewshot_high": {
+   "role": "基线",
+   "title": "few-shot × Qwen3.5-Flash（思考档：高档）",
+   "runs": [
+    "qwen3.5-flash/fewshot/on/eval-baseline-fewshot-qwen35flash-think-142"
+   ],
+   "method": "v1 评价协议同一运行（统一尺子重算）；2026-12-13 跑批，effort=on（开思考），模型号与默认档相同；输出上限沿用默认的 16384（跑批报告）",
+   "note": "低档 = 默认档（不思考），即登记项 baseline_qwen35flash_fewshot",
+   "overall": {
+    "n": 142,
+    "pool_hits": 0,
+    "ac@1": 32,
+    "ac@3": 74,
+    "ac@5": 107,
+    "ac@1_rate": 0.2254,
+    "ac@3_rate": 0.5211,
+    "ac@5_rate": 0.7535,
+    "mrr@5": 0.413
+   }
+  },
+  "think_qwen35flash_cot_high": {
+   "role": "基线",
+   "title": "CoT prompting × Qwen3.5-Flash（思考档：高档）",
+   "runs": [
+    "qwen3.5-flash/cot/on/eval-baseline-cot-qwen35flash-think-142"
+   ],
+   "method": "v1 评价协议同一运行（统一尺子重算）",
+   "note": "低档 = 默认档（不思考），即登记项 baseline_qwen35flash_cot；此前已在索引里、未登记，2026-12-13 为补齐 Qwen 思考档一并登记",
+   "overall": {
+    "n": 142,
+    "pool_hits": 0,
+    "ac@1": 11,
+    "ac@3": 71,
+    "ac@5": 113,
+    "ac@1_rate": 0.0775,
+    "ac@3_rate": 0.5,
+    "ac@5_rate": 0.7958,
+    "mrr@5": 0.315
+   }
+  },
+  "think_qwen35flash_react_high": {
+   "role": "基线",
+   "title": "ReAct × Qwen3.5-Flash（思考档：高档）",
+   "runs": [
+    "qwen3.5-flash/react/on/eval-baseline-react-qwen35flash-think-142"
+   ],
+   "method": "v1 评价协议同一运行（统一尺子重算）；2026-12-13 跑批，effort=on（开思考），模型号与默认档相同；输出上限沿用默认的 16384（跑批报告）",
+   "note": "低档 = 默认档（不思考），即登记项 baseline_qwen35flash_react",
+   "overall": {
+    "n": 142,
+    "pool_hits": 0,
+    "ac@1": 34,
+    "ac@3": 71,
+    "ac@5": 96,
+    "ac@1_rate": 0.2394,
+    "ac@3_rate": 0.5,
+    "ac@5_rate": 0.6761,
+    "mrr@5": 0.39
+   }
+  },
+  "think_m3_zeroshot_high": {
+   "role": "基线",
+   "title": "zero-shot × MiniMax-M3（思考档：高档）",
+   "runs": [
+    "minimax-m3/zeroshot/on/eval-baseline-zeroshot-m3think-142"
+   ],
+   "method": "v1 评价协议同一运行（统一尺子重算）",
+   "note": "低档 = 默认档（不思考），即登记项 baseline_m3_zeroshot；此前已在索引里、未登记，2026-12-13 为补齐思考档（RQ3）一并登记",
+   "overall": {
+    "n": 142,
+    "pool_hits": 0,
+    "ac@1": 70,
+    "ac@3": 105,
+    "ac@5": 120,
+    "ac@1_rate": 0.493,
+    "ac@3_rate": 0.7394,
+    "ac@5_rate": 0.8451,
+    "mrr@5": 0.622
+   }
+  },
+  "think_m3_1_flash_zeroshot_high": {
+   "role": "基线",
+   "title": "zero-shot × MiniMax-M3.1-Flash（思考档：高档 = 厂商默认档）",
+   "runs": [
+    "minimax-m3.1-flash/zeroshot/default/eval-baseline-zeroshot-m31f-142"
+   ],
+   "method": "v1 评价协议同一运行（统一尺子重算）",
+   "note": "低档 = 厂商低档，即登记项 baseline_m3_1_flash_zeroshot_low（该底座思考关不掉）；同配置第 2 遍 77 / 102 / 117 在索引、未登记，思考档一律取第 1 遍",
+   "overall": {
+    "n": 142,
+    "pool_hits": 0,
+    "ac@1": 72,
+    "ac@3": 101,
+    "ac@5": 115,
+    "ac@1_rate": 0.507,
+    "ac@3_rate": 0.7113,
+    "ac@5_rate": 0.8099,
+    "mrr@5": 0.622
+   }
+  },
+  "think_dsflash_zeroshot_high": {
+   "role": "基线",
+   "title": "zero-shot × DeepSeek-V4.1-Flash（思考档：高档）",
+   "runs": [
+    "deepseek-v4.1-flash/zeroshot/on/eval-baseline-zeroshot-dsflash-think-142"
+   ],
+   "method": "v1 评价协议同一运行（统一尺子重算）",
+   "note": "低档 = 默认档（不思考），即登记项 baseline_ds_zeroshot；此前已在索引里、未登记，2026-12-13 为补齐思考档（RQ3）一并登记",
+   "overall": {
+    "n": 142,
+    "pool_hits": 0,
+    "ac@1": 70,
+    "ac@3": 109,
+    "ac@5": 119,
+    "ac@1_rate": 0.493,
+    "ac@3_rate": 0.7676,
+    "ac@5_rate": 0.838,
+    "mrr@5": 0.628
+   }
+  },
+  "think_qwen35plus_zeroshot_high": {
+   "role": "基线",
+   "title": "zero-shot × Qwen3.5-Plus（思考档：高档）",
+   "runs": [
+    "qwen3.5-plus/zeroshot/on/eval-baseline-zeroshot-qwen35plus-think-142"
+   ],
+   "method": "v1 评价协议同一运行（统一尺子重算）",
+   "note": "低档 = 默认档（不思考），即登记项 baseline_qwen_zeroshot；此前已在索引里、未登记，2026-12-13 为补齐思考档（RQ3）一并登记",
+   "overall": {
+    "n": 142,
+    "pool_hits": 0,
+    "ac@1": 47,
+    "ac@3": 93,
+    "ac@5": 113,
+    "ac@1_rate": 0.331,
+    "ac@3_rate": 0.6549,
+    "ac@5_rate": 0.7958,
+    "mrr@5": 0.507
+   }
+  },
+  "think_qwen35flash_zeroshot_high": {
+   "role": "基线",
+   "title": "zero-shot × Qwen3.5-Flash（思考档：高档）",
+   "runs": [
+    "qwen3.5-flash/zeroshot/on/eval-baseline-zeroshot-qwen35flash-think-142"
+   ],
+   "method": "v1 评价协议同一运行（统一尺子重算）",
+   "note": "低档 = 默认档（不思考），即登记项 baseline_qwen35flash_zeroshot；此前已在索引里、未登记，2026-12-13 为补齐思考档（RQ3）一并登记",
+   "overall": {
+    "n": 142,
+    "pool_hits": 0,
+    "ac@1": 31,
+    "ac@3": 75,
+    "ac@5": 105,
+    "ac@1_rate": 0.2183,
+    "ac@3_rate": 0.5282,
+    "ac@5_rate": 0.7394,
+    "mrr@5": 0.408
+   }
+  },
+  "think_terra_zeroshot_high": {
+   "role": "基线",
+   "title": "zero-shot × GPT-5.6-Terra（思考档：高档 = 厂商默认档）",
+   "runs": [
+    "gpt-5.6-terra/zeroshot/default/eval-baseline-zeroshot-terra"
+   ],
+   "method": "v1 评价协议同一运行（统一尺子重算）",
+   "note": "低档 = 压到渠道最低档，即登记项 baseline_gpt_zeroshot；此前已在索引里、未登记，2026-12-13 为补齐思考档（RQ3）一并登记",
+   "overall": {
+    "n": 142,
+    "pool_hits": 0,
+    "ac@1": 49,
+    "ac@3": 77,
+    "ac@5": 112,
+    "ac@1_rate": 0.3451,
+    "ac@3_rate": 0.5423,
+    "ac@5_rate": 0.7887,
+    "mrr@5": 0.486
+   }
+  }
+ }
+}

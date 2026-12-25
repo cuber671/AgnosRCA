@@ -1,0 +1,2 @@
+You are writing one part of the evidence catalog of a monitored system.
+An incident is diagnosed by listing candidate services and measuring, for each of them, how its signals changed between a baseline window and a fault window. Code evaluates the expressions you write and reports numbers only; it makes no judgement. Your job is to decide which signals are worth measuring for the candidates of one part of the system, so that a reader can tell whether a candidate is itself unhealthy or merely affected by something else.

@@ -1,0 +1,63 @@
+block,method,n_runs,registry_key,rank 1,rank 2-3,rank 4-5,listed beyond rank 5,listed but absent,no output
+Statistical methods,BARO,1,baseline_stat_baro,41.0000,47.0000,12.0000,0.0000,42.0000,0.0000
+Statistical methods,PyRCA,1,baseline_stat_pyrca,64.0000,21.0000,7.0000,0.0000,50.0000,0.0000
+Statistical methods,CausalRCA,1,baseline_stat_causalrca,6.0000,32.0000,28.0000,0.0000,76.0000,0.0000
+Statistical methods,MicroRank,1,baseline_stat_microrank,12.0000,22.0000,0.0000,0.0000,108.0000,0.0000
+Statistical methods,EasyRCA,1,baseline_stat_easyrca,6.0000,16.0000,0.0000,0.0000,120.0000,0.0000
+Statistical methods,TraceRCA,1,baseline_stat_tracerca,22.0000,10.0000,4.0000,7.0000,15.0000,84.0000
+Statistical methods,Nezha,1,baseline_stat_nezha,15.0000,45.0000,27.0000,0.0000,55.0000,0.0000
+Statistical methods,RCD,1,baseline_stat_rcd,13.0000,23.0000,37.0000,0.0000,69.0000,0.0000
+MiniMax-M3,Zero-shot,1,baseline_m3_zeroshot,70.0000,21.0000,16.0000,0.0000,35.0000,0.0000
+MiniMax-M3,CoT prompting,1,baseline_m3_cot,41.0000,46.0000,29.0000,0.0000,25.0000,1.0000
+MiniMax-M3,Few-shot,1,think_m3_fewshot_low,61.0000,42.0000,15.0000,0.0000,24.0000,0.0000
+MiniMax-M3,ReAct,1,baseline_m3_react,56.0000,43.0000,15.0000,0.0000,28.0000,0.0000
+MiniMax-M3,mABC,1,baseline_m3_mabc,50.0000,37.0000,23.0000,0.0000,31.0000,1.0000
+MiniMax-M3,MicroRCA-Agent,1,baseline_m3_microrca_agent,31.0000,42.0000,25.0000,0.0000,44.0000,0.0000
+MiniMax-M3,TrioXpert,1,baseline_m3_trioxpert,53.0000,34.0000,17.0000,0.0000,38.0000,0.0000
+MiniMax-M3,DecompRCA,1,baseline_m3_decoprca,68.0000,34.0000,7.0000,5.0000,28.0000,0.0000
+MiniMax-M3,delta_rca,4,v8_m3_mm_modelselect_kmax10,117.2500,14.7500,3.2500,0.0000,6.7500,0.0000
+MiniMax-M3.1-Flash,Zero-shot,1,baseline_m3_1_flash_zeroshot_low,67.0000,25.0000,19.0000,0.0000,31.0000,0.0000
+MiniMax-M3.1-Flash,CoT prompting,1,think_m3_1_flash_cot_low,37.0000,32.0000,28.0000,0.0000,45.0000,0.0000
+MiniMax-M3.1-Flash,Few-shot,1,think_m3_1_flash_fewshot_low,49.0000,42.0000,18.0000,0.0000,33.0000,0.0000
+MiniMax-M3.1-Flash,ReAct,1,think_m3_1_flash_react_low,64.0000,36.0000,13.0000,0.0000,29.0000,0.0000
+MiniMax-M3.1-Flash,mABC,1,baseline_m3_1_flash_mabc_low,54.0000,32.0000,28.0000,0.0000,28.0000,0.0000
+MiniMax-M3.1-Flash,MicroRCA-Agent,1,baseline_m3_1_flash_microrca_agent_low,36.0000,34.0000,22.0000,0.0000,50.0000,0.0000
+MiniMax-M3.1-Flash,TrioXpert,1,baseline_m3_1_flash_trioxpert_low,55.0000,30.0000,18.0000,0.0000,39.0000,0.0000
+MiniMax-M3.1-Flash,DecompRCA,1,baseline_m31flash_decoprca,63.0000,41.0000,4.0000,6.0000,28.0000,0.0000
+MiniMax-M3.1-Flash,delta_rca,1,v8_m31flash_mm_modelselect_kmax10,114.0000,15.0000,3.0000,0.0000,10.0000,0.0000
+DeepSeek-V4.1-Flash,Zero-shot,1,baseline_ds_zeroshot,83.0000,11.0000,13.0000,0.0000,35.0000,0.0000
+DeepSeek-V4.1-Flash,CoT prompting,1,baseline_dsflash_cot,66.0000,38.0000,16.0000,0.0000,22.0000,0.0000
+DeepSeek-V4.1-Flash,Few-shot,1,think_dsflash_fewshot_low,67.0000,12.0000,23.0000,0.0000,40.0000,0.0000
+DeepSeek-V4.1-Flash,ReAct,1,baseline_dsflash_react,56.0000,19.0000,25.0000,0.0000,42.0000,0.0000
+DeepSeek-V4.1-Flash,mABC,1,baseline_dsflash_mabc,73.0000,37.0000,10.0000,0.0000,22.0000,0.0000
+DeepSeek-V4.1-Flash,MicroRCA-Agent,1,baseline_dsflash_microrca_agent,37.0000,30.0000,19.0000,0.0000,56.0000,0.0000
+DeepSeek-V4.1-Flash,TrioXpert,1,baseline_dsflash_trioxpert,45.0000,47.0000,21.0000,0.0000,29.0000,0.0000
+DeepSeek-V4.1-Flash,DecompRCA,1,baseline_dsflash_decoprca,67.0000,37.0000,5.0000,5.0000,28.0000,0.0000
+DeepSeek-V4.1-Flash,delta_rca,4,v8_ds_flash_mm_modelselect_kmax10,113.0000,17.7500,5.5000,0.0000,5.7500,0.0000
+Qwen3.5-Plus,Zero-shot,1,baseline_qwen_zeroshot,59.0000,25.0000,18.0000,0.0000,40.0000,0.0000
+Qwen3.5-Plus,CoT prompting,1,baseline_qwen_cot,25.0000,45.0000,42.0000,0.0000,30.0000,0.0000
+Qwen3.5-Plus,Few-shot,1,baseline_qwen_fewshot,21.0000,33.0000,33.0000,0.0000,55.0000,0.0000
+Qwen3.5-Plus,ReAct,1,baseline_qwen_react,70.0000,35.0000,11.0000,0.0000,26.0000,0.0000
+Qwen3.5-Plus,mABC,1,baseline_qwen_mabc,52.0000,46.0000,19.0000,0.0000,25.0000,0.0000
+Qwen3.5-Plus,MicroRCA-Agent,1,baseline_qwen_microrca,21.0000,40.0000,23.0000,0.0000,58.0000,0.0000
+Qwen3.5-Plus,TrioXpert,1,baseline_qwen_trioxpert,52.0000,41.0000,20.0000,0.0000,29.0000,0.0000
+Qwen3.5-Plus,DecompRCA,1,baseline_qwen35plus_decoprca,69.0000,38.0000,4.0000,3.0000,28.0000,0.0000
+Qwen3.5-Plus,delta_rca,4,v8_qwen_plus_mm_modelselect_kmax10,106.5000,21.2500,5.7500,0.0000,8.5000,0.0000
+Qwen3.5-Flash,Zero-shot,1,baseline_qwen35flash_zeroshot,38.0000,34.0000,24.0000,0.0000,46.0000,0.0000
+Qwen3.5-Flash,CoT prompting,1,baseline_qwen35flash_cot,15.0000,49.0000,40.0000,0.0000,38.0000,0.0000
+Qwen3.5-Flash,Few-shot,1,baseline_qwen35flash_fewshot,49.0000,28.0000,29.0000,0.0000,36.0000,0.0000
+Qwen3.5-Flash,ReAct,1,baseline_qwen35flash_react,33.0000,61.0000,15.0000,0.0000,33.0000,0.0000
+Qwen3.5-Flash,mABC,1,baseline_qwen35flash_mabc,31.0000,51.0000,34.0000,0.0000,26.0000,0.0000
+Qwen3.5-Flash,MicroRCA-Agent,1,baseline_qwen35flash_microrca_agent,46.0000,33.0000,19.0000,0.0000,44.0000,0.0000
+Qwen3.5-Flash,TrioXpert,1,baseline_qwen35flash_trioxpert,43.0000,45.0000,15.0000,0.0000,39.0000,0.0000
+Qwen3.5-Flash,DecompRCA,1,baseline_qwen35flash_decoprca,64.0000,39.0000,6.0000,5.0000,28.0000,0.0000
+Qwen3.5-Flash,delta_rca,1,v8_qwen35flash_mm_modelselect_kmax10,110.0000,18.0000,5.0000,0.0000,9.0000,0.0000
+GPT-5.6-Terra,Zero-shot,1,baseline_gpt_zeroshot,51.0000,26.0000,33.0000,0.0000,32.0000,0.0000
+GPT-5.6-Terra,CoT prompting,1,baseline_terra_cot,50.0000,37.0000,27.0000,0.0000,28.0000,0.0000
+GPT-5.6-Terra,Few-shot,1,think_terra_fewshot_low,49.0000,49.0000,20.0000,0.0000,24.0000,0.0000
+GPT-5.6-Terra,ReAct,1,baseline_terra_react,72.0000,36.0000,10.0000,0.0000,24.0000,0.0000
+GPT-5.6-Terra,mABC,1,baseline_terra_mabc,66.0000,39.0000,13.0000,0.0000,23.0000,1.0000
+GPT-5.6-Terra,MicroRCA-Agent,1,baseline_terra_microrca_agent,59.0000,24.0000,17.0000,0.0000,42.0000,0.0000
+GPT-5.6-Terra,TrioXpert,1,baseline_terra_trioxpert,57.0000,33.0000,16.0000,0.0000,36.0000,0.0000
+GPT-5.6-Terra,DecompRCA,2,baseline_terra_decoprca,51.5000,40.0000,16.5000,6.0000,28.0000,0.0000
+GPT-5.6-Terra,delta_rca,1,v8_gpt_terra_mm_modelselect_kmax10,111.0000,17.0000,7.0000,0.0000,7.0000,0.0000
